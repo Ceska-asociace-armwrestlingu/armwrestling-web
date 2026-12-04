@@ -21,7 +21,7 @@ Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (
 | `build_site.py` | Generátor: data klubů (`CLUBS`), menu (`NAV`, `SUB`), stránky, články, výsledky, Challenger (z xlsx), stránky klubů. Na konci spouští `features.py`. |
 | `posts_lib.py` | Načtení a čištění článků z exportu WordPressu (`data/posts.json`), převod výsledků na tabulky. |
 | `antidoping_ext.py` | Rozšíření stránky Antidoping: **aktuální tresty (`SANCTIONS`)**, záložky „Co dělat, když…“, novinky Kodexu 2027, nástroje. |
-| `features.py` | Profily závodníků, kalendář .ics (`EV_FULL`), OG/sdílení, JSON-LD, sitemap, lokální písma. Na konci post-processing všech stránek. |
+| `features.py` | Profily závodníků, kalendář .ics (`EV_FULL`), OG/sdílení, JSON-LD, sitemap, lokální písma, převod plakátů a loga do WebP (na stránkách se používá WebP, pro sdílení zůstává JPG/PNG). Na konci post-processing všech stránek. |
 | `clubs_partners.py` | Mapa klubů (`GEO` souřadnice), „Jak začít“, stránka Partneři (`OFFER`). |
 | `results.json` | Strukturované výsledky soutěží (generuje `build_results.py` z `results_data.txt`). |
 | `data/posts.json` | Export článků z původního WordPressu (wp-json). |

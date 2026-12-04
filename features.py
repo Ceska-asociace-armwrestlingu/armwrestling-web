@@ -317,6 +317,22 @@ open(f'{OUT}/zavodnici.html', 'w', encoding='utf-8').write(_zp)
 
 exec(open('clubs_partners.py', encoding='utf-8').read())
 
+# ---------- 5b) obrázky ve formátu WebP (menší přenos dat) ----------
+def _webp():
+    from PIL import Image
+    saved = 0
+    for name, q in [('vanocni.jpg', 65), ('seminar.jpg', 65), ('golem.jpg', 65), ('podivin.jpg', 65), ('logo.png', 88)]:
+        src = f'{OUT}/assets/img/{name}'; dst = src.rsplit('.', 1)[0] + '.webp'
+        im = Image.open(src)
+        im.save(dst, 'WEBP', quality=q, method=6)
+        saved += os.path.getsize(src) - os.path.getsize(dst)
+    return saved
+WEBP_SAVED = _webp()
+WEBP_RE = re.compile(r'((?:src|data-full)=")assets/img/(vanocni|seminar|golem|podivin|logo)\.(?:jpg|png)"')
+with open(f'{OUT}/assets/app.js', encoding='utf-8') as f: _a = f.read()
+_a = re.sub(r"assets/img/(vanocni|seminar|golem|podivin)\.jpg", r"assets/img/\1.webp", _a)
+open(f'{OUT}/assets/app.js', 'w', encoding='utf-8').write(_a)
+
 # ---------- 6) post-processing všech stránek ----------
 def _alink(name_html):
     nm = html.unescape(name_html); s = aslug(nm)
@@ -345,6 +361,8 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     # písma: Inter lokálně, z Googlu jen Teko
     h = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', h)
     h = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', h)
+    # obrázky na stránce ve WebP (meta/OG zůstávají JPG/PNG)
+    h = WEBP_RE.sub(lambda m: m.group(1) + 'assets/img/' + m.group(2) + '.webp"', h)
     # patička: odkaz na Závodníky
     fi = h.find('<footer')
     if fi > 0 and 'href="zavodnici.html">Závodníci' not in h[fi:]:
@@ -396,4 +414,4 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     SITEMAP.append(f'  <url><loc>{url}</loc><lastmod>{TODAY}</lastmod><priority>{pri}</priority></url>')
 open(f'{OUT}/sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(SITEMAP) + '\n</urlset>\n')
 open(f'{OUT}/robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
-print('features ok:', N_ATH, 'závodníků,', N_RES, 'výsledků,', len(SITEMAP), 'stránek v sitemap')
+print('webp úspora KB:', WEBP_SAVED // 1024); print('features ok:', N_ATH, 'závodníků,', N_RES, 'výsledků,', len(SITEMAP), 'stránek v sitemap')
