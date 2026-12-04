@@ -734,6 +734,14 @@
   .soc a[aria-label*="Facebook"]:hover{background:#1877f2;border-color:#1877f2}
   .soc a[aria-label*="Instagram"]:hover{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);border-color:#dd2a7b}
   .soc a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .fed{display:flex;gap:6px}
+  .fed a{height:36px;padding:0 10px;border-radius:999px;display:grid;place-items:center;font-family:var(--head);font-size:19px;font-weight:600;letter-spacing:.04em;padding-top:3px;color:var(--blue);background:var(--blue-lt);border:1px solid transparent;transition:background .2s,color .2s,transform .2s}
+  .fed a:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+  .fed a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .kicker a{color:inherit;border-bottom:1px solid currentColor}
+  .kicker a:hover{color:#fff}
+  @media (min-width:1081px) and (max-width:1199px){.fed{display:none}}
+  @media (max-width:560px){.fed{display:none}}
   @media (min-width:1081px) and (max-width:1300px){.nav{gap:10px}nav>ul{gap:0}nav>ul>li>a{padding:8px 7px;font-size:19px}.nav-right{gap:8px}.nav-right .btn{padding:10px 14px}.brand small{font-size:10px}}
   @media (max-width:1080px){.nav-right .btn-red{display:none}.nav-right{gap:8px}}
   @media (max-width:400px){.soc a{width:32px;height:32px}.brand small{display:none}}
