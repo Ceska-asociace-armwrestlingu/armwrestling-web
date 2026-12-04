@@ -6,6 +6,18 @@ Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 ## Čeká na zveřejnění
 - [ ] **Soutěžní řád ČAWA 2027:** PDF je v `dokumenty/Soutezni-rad-CAWA-2027.pdf` a odkazy v Ke stažení i u rozhodčích jsou přepsané (zdroje hotové, čeká na zveřejnění). Starý PDF z roku 2024 se ruší (pravidla zápasu = pravidla WAF 2026).
 
+## Před vypnutím starého hostingu (soubory ze starého WordPressu)
+Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
+- [ ] Stanovy ČAWA 2024 (`2024/10/CAWA-STANOVY-2024.pdf`) – Ke stažení
+- [ ] Evidence členů klubu (`2024/09/CAWA-evidence-clenu-klubu.xlsx`) – Ke stažení + články Členské příspěvky 2025/2026/2027
+- [ ] Informace pro pořadatele soutěže (`2026/03/…`) – Ke stažení
+- [ ] Pravidla pro pořádání MČR (`2026/03/…`) – Ke stažení
+- [ ] Koncepce vzdělávání trenérů (`2024/09/cawa-koncepce-treneri.pdf`) – Ke stažení + Trenéři
+- [ ] Pořadí Golemova ruka 2026 levá/pravá (`2026/02/Standings-*-2026-done.pdf`) – výsledky Golem 2026
+- [ ] Pozvánka na konferenci 2024 (`2024/04/…`) – článek
+- [ ] 4 fotky z ME 2025 (`2025/06/Obrazek-WhatsApp-…`) – článek Úspěšné mistrovství Evropy
+- [ ] Logo Jihomoravského kraje (`2022/06/…`) – článek MČR 2022
+
 ## Hotovo
 - 4. 12. 2026 (2): klidnější karta antidopingového trestu, Pravidla WAF 2026 a nová Koncepce vzdělávání rozhodčích (2027) v `dokumenty/`, technický ředitel Jakub Dulawa, 7 nových rozhodčích (23 celkem).
 - 4. 12. 2026: jednotná typografie, nové karty soutěží, EAF/WAF a sociální sítě v liště, obrázky WebP.
