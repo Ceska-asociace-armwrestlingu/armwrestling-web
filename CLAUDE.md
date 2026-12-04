@@ -48,8 +48,5 @@ Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (
 - Odkazy na `https://www.armwrestling.cz/wp-content/uploads/…` vedou na soubory starého WordPressu. **Před vypnutím starého hostingu je stáhnout do `site/` a odkazy přepsat.**
 - Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).
 
-## Rozpracováno (k 4. 12. 2026)
-- Převzetí domény: držitel Milan Svoboda (soukromá osoba) → změna držitele na ČAWA, z. s. u Subregu (Gransy), převod do účtu ČAWA. Expirace 21. 3. 2027.
-- DIRECTIVE (současný správce, web běží na server.directive.cz, faktura „Webhosting NoLimit Extra“ 1 200 Kč/rok bez DPH): super admin v Google Workspace, záloha webu + složka uploads, výpis DNS, podmínky ukončení hostingu.
-- Hosting nového webu: Netlify (zdarma), později propojení s GitHubem.
-- Soutěžní řád: návrh v Claude Doc, čeká na schválení výborem (8 bodů „Doplnit“).
+## Interní poznámky
+Stav jednání o doméně, hostingu a přístupech **nepatří do tohoto veřejného repozitáře**. Vede je ČAWA v soukromém souboru `interni-poznamky.md`. Pokud je potřebuješ, požádej o něj.
