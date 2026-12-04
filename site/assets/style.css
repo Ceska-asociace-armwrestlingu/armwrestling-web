@@ -635,20 +635,19 @@
   /* ===== Antidoping ===== */
   .ad-bans .sec-head p{max-width:60ch}
   .ban-list{display:grid;gap:18px}
-  .ban{position:relative;background:var(--ink);color:#fff;border-radius:18px;padding:26px 28px 22px;overflow:hidden;border-left:8px solid var(--red)}
-  .ban::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(204,34,41,.35),transparent 70%);pointer-events:none}
-  .ban-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .ban-pill{background:var(--red);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
-  .ban-left{font-size:14px;color:#c4c9d6}.ban-left b{font-family:var(--head);font-size:32px;font-weight:600;color:#fff;margin-right:4px;vertical-align:-4px}
-  .ban h3{font-family:var(--head);font-size:clamp(36px,4.4vw,54px);line-height:1;font-weight:600;text-transform:uppercase;margin:14px 0 18px}
-  .ban-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
-  .ban-meta dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8d94a5;margin-bottom:4px}
-  .ban-meta dd{font-weight:600;overflow-wrap:anywhere}.ban-meta small{display:block;font-weight:400;color:#c4c9d6;font-size:13px}
+  .ban{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:4px solid #d9a3a6;border-radius:12px;padding:16px 20px 14px}
+  .ban-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .ban-pill{background:#f4f5f8;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+  .ban-left{font-size:13px;color:var(--muted)}.ban-left b{font-weight:700;color:var(--ink);margin-right:3px}
+  .ban h3{font-family:inherit;letter-spacing:0;font-size:18px;line-height:1.3;font-weight:700;text-transform:none;margin:10px 0 12px}
+  .ban-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+  .ban-meta dt{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .ban-meta dd{font-weight:600;overflow-wrap:anywhere}.ban-meta small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
   .ban-meta ul{list-style:none;display:grid;gap:2px}
-  .ban-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:22px;overflow:hidden}
-  .ban-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff5a5f);border-radius:inherit;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
-  .ban-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#c4c9d6}
-  .ban-foot a{color:#fff;font-weight:700;border-bottom:1px solid currentColor}
+  .ban-bar{height:4px;border-radius:99px;background:#eef0f4;margin-top:14px;overflow:hidden}
+  .ban-bar span{display:block;height:100%;width:0;background:#9aa3b5;border-radius:inherit;transition:width 1.2s ease}
+  .ban-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .ban-foot a{color:var(--blue);font-weight:600}
   .ban-empty{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
   .ban-note{margin-top:18px;font-size:14px;color:var(--muted);max-width:80ch}
   .ad-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
@@ -690,7 +689,7 @@
   .tool b{font-size:16px}.tool b em{font-style:normal;color:var(--blue)}
   .tool span:last-child{font-size:14px;color:var(--muted)}
   @media (max-width:980px){.ban-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-tabs{grid-template-columns:1fr}.ad-tablist{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-2027 .wrap{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:600px){.ban{padding:22px 20px}.ban-meta{grid-template-columns:1fr}.ad-tablist{grid-template-columns:1fr}.y27-grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.ad-panel{padding:22px}}
+  @media (max-width:600px){.ban{padding:14px 16px}.ban-meta{grid-template-columns:1fr}.ad-tablist{grid-template-columns:1fr}.y27-grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.ad-panel{padding:22px}}
   @media (prefers-reduced-motion:reduce){.ban-bar span,.ad-panel,.tool,.ad-tablist button{transition:none;animation:none}}
 
   .ch-wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
