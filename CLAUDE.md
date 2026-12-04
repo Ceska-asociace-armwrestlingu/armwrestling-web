@@ -30,6 +30,7 @@ Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (
 | `fonts_src/` | Teko (OFL). Inter se bere ze systému `/usr/share/fonts/opentype/inter/` – pokud chybí, nainstalovat `fonts-inter`. |
 
 ## Jak udělat běžné změny
+- **Nejdřív se podívej do `UPRAVY.md`** – seznam úprav, které čekají na zveřejnění. Zveřejňuj je spolu s novou změnou, ať se šetří kredity Netlify (15 kreditů za zveřejnění). Změny mimo složku `site/` zveřejnění nespouštějí.
 - **Nový článek / novinka:** přidat záznam do seznamu článků v `build_site.py` (vzor: článek „Členské příspěvky 2027“, který se vkládá jako kopie článku 2026 s úpravami). Text v HTML, štítek (Výsledky, Reprezentace, Antidoping, Vzdělávání…), datum, autor. Objeví se v Novinkách, na úvodní stránce a dostane vlastní stránku `clanek-<slug>.html`.
 - **Nová soutěž v kalendáři:** upravit `const EVENTS` v šabloně (odpočet na úvodní stránce), kartu v sekci SOUTĚŽE (`<article class="ev">`) a `EV_FULL` ve `features.py` (soubory .ics a data pro Google). Plakát do `posters/` a do seznamu kopírovaných obrázků na začátku `build_site.py`.
 - **Nové výsledky:** doplnit do `results_data.txt` a spustit `build_results.py`, nebo přidat záznam přímo do `results.json` (formát: `{"id","n","d","u","cats":[{"g","h","w","o","r":[[jméno, klub],…]}],"teams":[],"sup":[]}`). Pořadí v `r` = umístění.
