@@ -48,3 +48,5 @@ Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (
 - Odkazy na `https://www.armwrestling.cz/wp-content/uploads/…` vedou na soubory starého WordPressu. **Před vypnutím starého hostingu je stáhnout do `site/` a odkazy přepsat.**
 - Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).
 
+## Interní poznámky
+Stav jednání o doméně, hostingu a přístupech **nepatří do tohoto veřejného repozitáře**. Vede je ČAWA v soukromém souboru `interni-poznamky.md`. Pokud je potřebuješ, požádej o něj.
