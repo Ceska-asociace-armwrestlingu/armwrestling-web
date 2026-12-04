@@ -9,7 +9,7 @@ Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
 - [ ] Stanovy ČAWA 2024 (`2024/10/CAWA-STANOVY-2024.pdf`) – Ke stažení
-- [ ] Evidence členů klubu (`2024/09/CAWA-evidence-clenu-klubu.xlsx`) – Ke stažení + články Členské příspěvky 2025/2026/2027
+- [x] Evidence členů klubu (převzato 4. 12., `OLD_FILES` ve `features.py`) (`2024/09/CAWA-evidence-clenu-klubu.xlsx`) – Ke stažení + články Členské příspěvky 2025/2026/2027
 - [ ] Informace pro pořadatele soutěže (`2026/03/…`) – Ke stažení
 - [ ] Pravidla pro pořádání MČR (`2026/03/…`) – Ke stažení
 - [ ] Koncepce vzdělávání trenérů (`2024/09/cawa-koncepce-treneri.pdf`) – Ke stažení + Trenéři
