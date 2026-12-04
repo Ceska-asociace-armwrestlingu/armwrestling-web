@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CAWA//Souteze//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Visegrad GP
+X-WR-TIMEZONE:Europe/Prague
+BEGIN:VEVENT
+UID:visegrad-gp-2027@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20270320T090000Z
+DTEND:20270320T170000Z
+SUMMARY:Visegrad GP
+LOCATION:Ajka\, Maďarsko
+DESCRIPTION:Mezinárodní soutěž. Čas konce je orientační. Více na h
+ ttps://www.armwrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+END:VCALENDAR

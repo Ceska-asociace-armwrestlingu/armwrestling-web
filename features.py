@@ -1,0 +1,399 @@
+# Rozšíření webu: profily závodníků, kalendář .ics, OG náhledy, sitemap, JSON-LD, lokální písma.
+# Spouští se z build_site.py přes exec() – sdílí jeho namespace (R, CH_CATS, CLUBS, page, page_head, esc, OUT, ...).
+import unicodedata, glob, os, datetime as _dt
+from collections import Counter, defaultdict
+
+BASE = 'https://www.armwrestling.cz/'   # cílová adresa webu – po převodu do WordPressu upravit podle skutečných URL
+TODAY = _dt.date.today().isoformat()
+
+def _fold(s):
+    s = unicodedata.normalize('NFKD', s)
+    return ''.join(ch for ch in s if not unicodedata.combining(ch)).lower()
+def _akey0(name):
+    return ' '.join(sorted(_fold(name).replace('-', ' ').split()))
+# varianty zápisu stejného jména (překlepy ve výsledcích) -> jednotný tvar
+ALIAS = {'Bernát Adrian': 'Bernáth Adrián', 'Hadyak Lubomír': 'Hadjak Lubomír', 'Hergott Nikolas': 'Hergott Nicolas', 'Horytskyi Rostislav': 'Horytskyi Rostyslav',
+         'Macejková Lucie': 'Macejková Lucia', 'Martynek Jakub': 'Martinek Jakub', 'Pelekh Nazari': 'Pelekh Nazarii', 'Pufer Adam': 'Puffer Adam',
+         'Stechuk Maxim': 'Shtechuk Maxim', 'Šrejer Jan': 'Šrajer Jan', 'Světík Vojtěch': 'Světlík Vojtěch', 'Tavali Nicolas': 'Tavali Nikolas', 'Yarovii Vsevolod': 'Yarovyi Vsevolod'}
+ALIAS_KEY = {_akey0(v): _akey0(c) for v, c in ALIAS.items()}
+DISPLAY = {_akey0(c): c for c in ALIAS.values()}
+def akey(name):
+    k = _akey0(name); return ALIAS_KEY.get(k, k)
+COUNTRY = {'SVK': 'Slovensko', 'CZE': 'Česko', 'UKR': 'Ukrajina', 'POL': 'Polsko', 'AUT': 'Rakousko', 'GER': 'Německo', 'SRB': 'Srbsko', 'CRO': 'Chorvatsko', 'HUN': 'Maďarsko'}
+def _slug(s):
+    s = _fold(s); s = re.sub(r'[^a-z0-9]+', '-', s).strip('-'); return s or 'zavodnik'
+def _dparse(d):
+    m = re.match(r'(\d+)\.\s*(\d+)\.\s*(\d{4})', d); return f'{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}' if m else ''
+
+CLUB_BY_RNAME = {}
+for c in CLUBS:
+    for nm in {c['name'], c['rname']}: CLUB_BY_RNAME[nm] = c
+def _club_lookup(n):
+    if n in CLUB_BY_RNAME: return CLUB_BY_RNAME[n]
+    n2 = n.replace(' u Nového Jičína', ' u NJ')
+    return CLUB_BY_RNAME.get(n2)
+
+# ---------- 1) data závodníků ----------
+ATH = {}
+def _get(key):
+    if key not in ATH: ATH[key] = dict(names=Counter(), clubs=Counter(), res=[], ch=[])
+    return ATH[key]
+COMPS = []
+for ci, r in enumerate(R):
+    COMPS.append([r['id'], r['n'], r['d'], _dparse(r['d'])])
+    for cat in r['cats']:
+        lab = f"{cat['g']} · {cat['h']} ruka · {cat['w']}"
+        for k, p in enumerate(cat['r']):
+            nm = re.sub(r'\s+', ' ', p[0]).strip()
+            if not nm: continue
+            a = _get(akey(nm)); a['names'][nm] += 1
+            if p[1]: a['clubs'][p[1]] += 1
+            a['res'].append([ci, lab, k + 1])
+for t, ranked, repre in CH_CATS:
+    for rk, n, c, pts in ranked + repre:
+        a = _get(akey(n))
+        if not a['names']:
+            parts = n.split(); a['names'][' '.join(parts[-1:] + parts[:-1])] += 1
+        if c: a['clubs'][c] += 1
+        if rk: a['ch'].append([t, rk, pts])
+        else: a['rep'] = 1
+# profily jen pro členy klubů ČAWA, reprezentanty a závodníky Challenger Series
+ATH = {k: a for k, a in ATH.items() if a['ch'] or a.get('rep') or any(_club_lookup(c) for c in a['clubs'])}
+
+A_LIST, SLUGS, SEEN = [], {}, set()
+for key, a in ATH.items():
+    name = DISPLAY.get(key) or a['names'].most_common(1)[0][0]
+    s = _slug(name); base = s; i = 2
+    while s in SEEN: s = f'{base}-{i}'; i += 1
+    SEEN.add(s); SLUGS[key] = s
+    clubs, ctry = [], []
+    for cn, _ in a['clubs'].most_common():
+        if re.fullmatch(r'[A-Z]{3}', cn): ctry.append(COUNTRY.get(cn, cn)); continue
+        cl = _club_lookup(cn)
+        clubs.append([cl['name'] if cl else cn, club_url(cl['slug']) if cl else ''])
+    if not clubs: clubs = [[c, ''] for c in ctry if c != 'Česko'] or [[c, ''] for c in ctry]
+    med = [sum(1 for x in a['res'] if x[2] == i) for i in (1, 2, 3)]
+    a['res'].sort(key=lambda x: (COMPS[x[0]][3], -x[2]), reverse=True)
+    A_LIST.append(dict(s=s, n=name, c=clubs, r=a['res'], ch=a['ch'], m=med, rp=a.get('rep', 0)))
+A_LIST.sort(key=lambda x: _fold(x['n']))
+def aslug(name): return SLUGS.get(akey(re.sub(r'\s+', ' ', name).strip()))
+N_ATH = len(A_LIST); N_RES = sum(len(a['r']) for a in A_LIST)
+
+open(f'{OUT}/assets/athletes.js', 'w', encoding='utf-8').write(
+    'window.AC=' + json.dumps(COMPS, ensure_ascii=False) + ';window.AT=' + json.dumps(A_LIST, ensure_ascii=False, separators=(',', ':')) + ';')
+
+top = sorted(A_LIST, key=lambda a: (-a['m'][0], -a['m'][1], -a['m'][2], -len(a['r'])))[:12]
+def _top_card(i, a):
+    club = a['c'][0][0] if a['c'] else 'jednotlivec'
+    return f'<a class="at-top" href="#{a["s"]}"><span class="at-rank">{i}</span><span class="at-nm"><b>{esc(a["n"])}</b><small>{esc(club)}</small></span><span class="at-med"><i class="g">{a["m"][0]}</i><i class="s">{a["m"][1]}</i><i class="b">{a["m"][2]}</i></span></a>'
+ATH_BODY = f'''<section class="on-white at-sec"><div class="wrap">
+  <div class="at-search">
+    <label for="atQ" class="at-lbl">Najděte závodníka</label>
+    <div class="at-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="atQ" type="search" autocomplete="off" placeholder="Jméno nebo příjmení, např. Kerel" aria-controls="atSug" aria-autocomplete="list" aria-expanded="false" role="combobox">
+    <ul id="atSug" class="at-sug" role="listbox" hidden></ul></div>
+    <p class="at-hint">Profily mají závodníci klubů ČAWA, reprezentanti a závodníci ČAWA Challenger Series. Vznikají automaticky ze zpracovaných výsledků soutěží 2025–2026. Chybí vám výsledek? Napište na <a href="mailto:info@armwrestling.cz">info@armwrestling.cz</a>.</p>
+  </div>
+  <div id="atProfile" class="at-profile" hidden></div>
+  <div id="atHome">
+    <div class="sec-head"><div class="sec-title"><h2>Nejúspěšnější</h2></div><p>Nejvíce vítězství v soutěžích 2025–2026. Klikněte na jméno a zobrazí se celý profil.</p></div>
+    <div class="at-tops">{"".join(_top_card(i + 1, a) for i, a in enumerate(top))}</div>
+  </div>
+</div></section>'''
+
+AT_CSS = '''
+  nav>ul>li>a{white-space:nowrap}
+  /* ===== Závodníci ===== */
+  .at-search{position:relative;max-width:760px;margin:0 auto 40px}
+  .at-lbl{display:block;font-family:var(--head);font-size:30px;line-height:1;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+  .at-box{position:relative;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:0 18px;color:var(--muted);transition:border-color .2s,box-shadow .2s}
+  .at-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-lt)}
+  .at-box input{flex:1;border:0;outline:0;font:inherit;font-size:18px;padding:16px 0;background:transparent;color:var(--ink);min-width:0}
+  .at-sug{position:absolute;z-index:20;left:-2px;right:-2px;top:calc(100% + 6px);list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(18,19,23,.14);max-height:380px;overflow:auto;padding:6px}
+  .at-sug li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer}
+  .at-sug li small{color:var(--muted);font-size:13px;text-align:right}
+  .at-sug li[aria-selected="true"],.at-sug li:hover{background:var(--blue-lt)}
+  .at-sug .none{color:var(--muted);cursor:default}
+  .at-hint{margin-top:12px;font-size:14px;color:var(--muted)}
+  .at-hint a{color:var(--blue);font-weight:700}
+  .at-tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .at-top{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+  .at-top:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 24px rgba(18,19,23,.07)}
+  .at-rank{font-family:var(--head);font-size:30px;font-weight:600;color:var(--blue);text-align:center;padding-top:3px}
+  .at-nm{min-width:0}.at-nm b{display:block;overflow-wrap:anywhere}.at-nm small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .at-med{display:flex;gap:4px}
+  .at-med i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+  .at-med .g,.apl.p1{background:#d6a52b}.at-med .s,.apl.p2{background:#9aa1ab}.at-med .b,.apl.p3{background:#b06f3f}
+  .at-profile{animation:adIn .35s ease}
+  .at-card{background:var(--ink);color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
+  .at-card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#fff 0 33.3%,var(--blue) 33.3% 66.6%,var(--red) 66.6%)}
+  .at-back{display:inline-flex;gap:6px;font-size:14px;font-weight:700;color:#c4c9d6;margin-bottom:14px;background:none;border:0;cursor:pointer;font-family:inherit;padding:0}
+  .at-back:hover{color:#fff}
+  .at-card h2{font-family:var(--head);font-size:clamp(40px,6vw,72px);line-height:.95;font-weight:600;text-transform:uppercase;overflow-wrap:anywhere}
+  .at-clubs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+  .at-clubs a,.at-clubs span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+  .at-clubs a:hover{background:var(--blue)}
+  .at-clubs .at-rep{background:var(--red)}
+  .at-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .at-stat{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}
+  .at-stat b{display:block;font-family:var(--head);font-size:44px;line-height:1;font-weight:600}
+  .at-stat span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a9b0c0}
+  .at-stat.g b{color:#e9bd4c}.at-stat.s b{color:#c9ced6}.at-stat.b b{color:#d08a57}
+  .at-ch{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+  .at-ch a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(226,177,60,.25),rgba(226,177,60,.08));color:#fff;font-size:14px}
+  .at-ch a b{color:#e2b13c}
+  .at-share{position:absolute;top:26px;right:26px;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+  .at-share:hover{background:var(--blue)}
+  .at-res{margin-top:22px}
+  .at-res h3{font-family:var(--head);font-size:34px;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+  .at-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px;min-width:560px}
+  .at-tbl th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line)}
+  .at-tbl td{padding:10px 16px;border-top:1px solid var(--line);vertical-align:middle}
+  .at-tbl td a{color:var(--blue);font-weight:700}
+  .at-tbl td small{display:block;color:var(--muted);font-size:12px}
+  .apl{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:10px;background:var(--paper);font-weight:800;font-size:14px;color:var(--ink)}
+  .apl.p1,.apl.p2,.apl.p3{color:#fff}
+  a.ath{color:inherit;border-bottom:1px dotted currentColor}
+  a.ath:hover{color:var(--blue);border-bottom-style:solid}
+  @media (max-width:980px){.at-tops{grid-template-columns:repeat(2,minmax(0,1fr))}.at-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.at-sec .sec-title h2{font-size:46px;overflow-wrap:break-word;hyphens:auto}.at-tops{grid-template-columns:1fr}.at-card{padding:22px}.at-share{position:static;margin-bottom:12px}}
+'''
+AT_JS = r'''
+(function(){
+  if(!window.AT||!document.getElementById('atQ')) return;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const idx=AT.map(a=>({a,k:fold(a.n)}));
+  const bySlug=Object.fromEntries(AT.map(a=>[a.s,a]));
+  const q=document.getElementById('atQ'), sug=document.getElementById('atSug'), prof=document.getElementById('atProfile'), home=document.getElementById('atHome');
+  let items=[], cur=-1;
+  const close=()=>{sug.hidden=true;q.setAttribute('aria-expanded','false');cur=-1;};
+  function search(){
+    const t=fold(q.value.trim()); if(t.length<2){close();return;}
+    const words=t.split(/\s+/);
+    items=idx.filter(x=>words.every(w=>x.k.split(' ').some(p=>p.startsWith(w)))).slice(0,12).map(x=>x.a);
+    sug.innerHTML=items.length?items.map((a,i)=>`<li role="option" id="ats${i}" data-s="${a.s}" aria-selected="false"><b>${esc(a.n)}</b><small>${esc(a.c[0]?a.c[0][0]:'jednotlivec')} · ${a.r.length} ${a.r.length===1?'start':a.r.length<5?'starty':'startů'}</small></li>`).join(''):'<li class="none">Nikoho jsme nenašli. Zkuste jen příjmení.</li>';
+    sug.hidden=false;q.setAttribute('aria-expanded','true');cur=-1;
+  }
+  function mark(i){[...sug.querySelectorAll('[role=option]')].forEach((li,j)=>li.setAttribute('aria-selected',j===i));cur=i;if(i>=0)q.setAttribute('aria-activedescendant','ats'+i);}
+  q.addEventListener('input',search);
+  q.addEventListener('keydown',e=>{
+    if(sug.hidden) return; const n=items.length;
+    if(e.key==='ArrowDown'){e.preventDefault();mark((cur+1)%n);}
+    else if(e.key==='ArrowUp'){e.preventDefault();mark((cur-1+n)%n);}
+    else if(e.key==='Enter'){e.preventDefault();const a=items[cur>=0?cur:0];if(a)location.hash=a.s;}
+    else if(e.key==='Escape') close();
+  });
+  sug.addEventListener('click',e=>{const li=e.target.closest('[data-s]');if(li)location.hash=li.dataset.s;});
+  document.addEventListener('click',e=>{if(!e.target.closest('.at-search'))close();});
+  const plW=n=>n===1?'start':n<5?'starty':'startů';
+  function show(){
+    const s=decodeURIComponent(location.hash.slice(1)), a=bySlug[s];
+    if(!a){prof.hidden=true;home.hidden=false;document.title='Závodníci – ČAWA';return;}
+    close(); q.value='';
+    const clubs=a.c.length?a.c.map(c=>c[1]?`<a href="${c[1]}">${esc(c[0])}</a>`:`<span>${esc(c[0])}</span>`).join(''):'<span>jednotlivec</span>';
+    const ch=a.ch.length?`<div class="at-ch">${a.ch.map(c=>`<a href="challenger-2026.html"><span>★ Challenger 2026 · ${esc(c[0])}</span><b>${esc(c[1])} · ${c[2]} b.</b></a>`).join('')}</div>`:'';
+    const rows=a.r.map(r=>{const c=AC[r[0]];return `<tr><td><span class="apl${r[2]<=3?' p'+r[2]:''}">${r[2]}.</span></td><td><a href="vysledky-${c[0]}.html">${esc(c[1])}</a><small>${esc(c[2])}</small></td><td>${esc(r[1])}</td></tr>`}).join('');
+    prof.innerHTML=`<div class="at-card"><button class="at-back" type="button">← Všichni závodníci</button><button class="at-share" type="button">Sdílet profil</button>
+      <h2>${esc(a.n)}</h2><div class="at-clubs">${a.rp?'<span class="at-rep">Reprezentace ČR</span>':''}${clubs}</div>
+      <div class="at-stats"><div class="at-stat"><b>${a.r.length}</b><span>${plW(a.r.length)}</span></div><div class="at-stat g"><b>${a.m[0]}</b><span>1. místa</span></div><div class="at-stat s"><b>${a.m[1]}</b><span>2. místa</span></div><div class="at-stat b"><b>${a.m[2]}</b><span>3. místa</span></div></div>${ch}</div>
+      ${rows?`<div class="at-res"><h3>Výsledky</h3><div class="tbl-scroll"><table class="at-tbl"><thead><tr><th>Místo</th><th>Soutěž</th><th>Kategorie</th></tr></thead><tbody>${rows}</tbody></table></div></div>`:'<p class="at-hint" style="margin-top:18px">Ve zpracovaných výsledcích zatím nejsou jednotlivé starty, jen body v Challenger Series.</p>'}`;
+    prof.hidden=false; home.hidden=true; document.title=a.n+' – Závodníci – ČAWA';
+    prof.querySelector('.at-back').onclick=()=>{history.pushState('',document.title,location.pathname);show();};
+    const sb=prof.querySelector('.at-share');
+    sb.onclick=async()=>{const url=location.href;try{if(navigator.share){await navigator.share({title:a.n+' – ČAWA',url});return;}await navigator.clipboard.writeText(url);sb.textContent='Odkaz zkopírován ✓';}catch(e){}};
+    window.scrollTo({top:Math.max(0,document.querySelector('.at-sec').offsetTop-80),behavior:'smooth'});
+  }
+  window.addEventListener('hashchange',show); show();
+})();
+'''
+
+# ---------- 2) kalendář (.ics) ----------
+EV_FULL = [  # název, start ISO, konec ISO, místo, popis, slug
+ ('Vánoční páka', '2026-12-12T13:00:00+01:00', '2026-12-12T19:00:00+01:00', 'Kněžice 130, 289 02 Kněžice', 'Vážení 10:00–12:00, start 13:00. Startovné 400 Kč za kategorii.', 'vanocni-paka-2026'),
+ ('Seminář armwrestlingu pro ženy', '2026-12-19T10:00:00+01:00', '2026-12-19T15:00:00+01:00', 'ČASPV, Ohradské náměstí 1628/7, Praha 5', 'Lektorka Ester Poláková. Pořádá ČAWA s Českou asociací Sport pro všechny.', 'seminar-zeny-2026'),
+ ('Velká cena Podivína v páce', '2027-01-16T09:30:00+01:00', '2027-01-16T18:00:00+01:00', 'Sportovní hala Podivín', 'ČAWA Challenger Series. Registrace a vážení 9:30–11:30, finále 16:30–18:00.', 'podivin-2027'),
+ ('Golemova ruka 2027', '2027-02-13T10:00:00+01:00', '2027-02-13T19:00:00+01:00', 'Orea Congress Hotel, Brno', "26. Golem's Hand. ČAWA Challenger Series.", 'golemova-ruka-2027'),
+ ('Visegrad GP', '2027-03-20T10:00:00+01:00', '2027-03-20T18:00:00+01:00', 'Ajka, Maďarsko', 'Mezinárodní soutěž.', 'visegrad-gp-2027'),
+ ('Mistrovství České republiky v armwrestlingu', '2027-04-03T10:00:00+02:00', '2027-04-03T18:00:00+02:00', 'Praha', 'Mistrovství ČR 2027.', 'mcr-2027'),
+ ('Břeclavská páka', '2027-06-26T10:00:00+02:00', '2027-06-26T18:00:00+02:00', 'Břeclav', 'ČAWA Challenger Series.', 'breclavska-paka-2027'),
+]
+def _ics_dt(iso):
+    d = _dt.datetime.fromisoformat(iso).astimezone(_dt.timezone.utc); return d.strftime('%Y%m%dT%H%M%SZ')
+def _ics_esc(s): return s.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\n', '\\n')
+def _ics_fold(line):
+    b = line.encode('utf-8'); out = []
+    while len(b) > 74:
+        cut = 74
+        while (b[cut] & 0xC0) == 0x80: cut -= 1
+        out.append(b[:cut].decode()); b = b' ' + b[cut:]
+    out.append(b.decode()); return '\r\n'.join(out)
+def _vevent(e):
+    n, s, en, loc, desc, sl = e
+    L = ['BEGIN:VEVENT', f'UID:{sl}@armwrestling.cz', f'DTSTAMP:{_dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")}', f'DTSTART:{_ics_dt(s)}', f'DTEND:{_ics_dt(en)}',
+         f'SUMMARY:{_ics_esc(n)}', f'LOCATION:{_ics_esc(loc)}', f'DESCRIPTION:{_ics_esc(desc + " Čas konce je orientační. Více na " + BASE + "souteze.html")}',
+         f'URL:{BASE}souteze.html', 'END:VEVENT']
+    return L
+def _cal(events, name):
+    L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CAWA//Souteze//CS', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', f'X-WR-CALNAME:{_ics_esc(name)}', 'X-WR-TIMEZONE:Europe/Prague']
+    for e in events: L += _vevent(e)
+    L.append('END:VCALENDAR'); return '\r\n'.join(_ics_fold(x) for x in L) + '\r\n'
+os.makedirs(f'{OUT}/assets/kalendar', exist_ok=True)
+for e in EV_FULL:
+    open(f'{OUT}/assets/kalendar/{e[5]}.ics', 'w', encoding='utf-8', newline='').write(_cal([e], e[0]))
+open(f'{OUT}/assets/kalendar/souteze-cawa.ics', 'w', encoding='utf-8', newline='').write(_cal(EV_FULL, 'Soutěže ČAWA'))
+def _gcal(e):
+    from urllib.parse import quote
+    return ('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + quote(e[0]) + '&dates=' + _ics_dt(e[1]) + '/' + _ics_dt(e[2]) +
+            '&location=' + quote(e[3]) + '&details=' + quote(e[4]))
+CAL_IC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>'
+def cal_btns(e):
+    return (f'<div class="cal-add"><a class="cal-btn" href="assets/kalendar/{e[5]}.ics" download>{CAL_IC}Přidat do kalendáře</a>'
+            f'<a class="cal-g" href="{esc(_gcal(e))}" target="_blank" rel="noopener">Google Kalendář ↗</a></div>')
+CAL_CSS = '''
+  .cal-add{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .cal-btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;background:var(--blue);color:#fff;transition:background .2s}
+  .cal-btn:hover{background:var(--blue-dk)}
+  .cal-g{font-size:13px;font-weight:700;color:var(--blue);border-bottom:1px solid currentColor}
+  .ev.gold .cal-g{color:inherit}
+  .cal-season{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding:18px 22px;border-radius:14px;background:var(--blue-lt)}
+  .cal-season p{font-weight:600}
+  .tl-cal{display:inline-flex;margin-top:6px;font-size:12px;font-weight:700;color:var(--blue);gap:5px;align-items:center}
+'''
+
+# ---------- 3) sdílecí obrázek ----------
+def _og_image():
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (18, 19, 23)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, H], fill=(28, 58, 128))
+    for i, col in enumerate([(255, 255, 255), (43, 80, 170), (204, 34, 41)]):
+        d.rectangle([i * W // 3, H - 16, (i + 1) * W // 3, H], fill=col)
+    lg = Image.open(f'{OUT}/assets/img/logo.png').convert('RGBA'); lg.thumbnail((300, 300))
+    circ = Image.new('RGBA', (330, 330), (0, 0, 0, 0)); ImageDraw.Draw(circ).ellipse([0, 0, 329, 329], fill=(255, 255, 255, 255))
+    circ.alpha_composite(lg, ((330 - lg.width) // 2, (330 - lg.height) // 2))
+    im.paste(circ, (90, (H - 16 - 330) // 2), circ)
+    fb = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; fr = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
+    f1 = ImageFont.truetype(fb, 92); f2 = ImageFont.truetype(fb, 40); f3 = ImageFont.truetype(fr, 30)
+    x = 480
+    d.text((x, 170), 'ČAWA', font=f1, fill=(255, 255, 255))
+    d.text((x, 290), 'ČESKÁ ASOCIACE', font=f2, fill=(255, 255, 255))
+    d.text((x, 340), 'ARMWRESTLINGU', font=f2, fill=(255, 255, 255))
+    d.rectangle([x, 410, x + 90, 416], fill=(204, 34, 41))
+    d.text((x, 440), 'Soutěže · výsledky · kluby', font=f3, fill=(214, 222, 240))
+    im.save(f'{OUT}/assets/img/sdileni.jpg', quality=88)
+_og_image()
+
+# ---------- 4) písmo Inter lokálně ----------
+def _fonts():
+    from fontTools import subset
+    os.makedirs(f'{OUT}/assets/fonts', exist_ok=True)
+    uni = 'U+0000-00FF,U+0100-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+2605,U+2713,U+2197'
+    faces = ''
+    for w, f in [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold'), (800, 'ExtraBold')]:
+        src = f'/usr/share/fonts/opentype/inter/Inter-{f}.otf'
+        dst = f'{OUT}/assets/fonts/inter-{w}.woff'
+        opts = subset.Options(); opts.flavor = 'woff'; opts.layout_features = ['kern', 'liga', 'calt', 'tnum']; opts.desubroutinize = True
+        fnt = subset.load_font(src, opts); sub = subset.Subsetter(opts); sub.populate(unicodes=subset.parse_unicodes(uni)); sub.subset(fnt); subset.save_font(fnt, dst, opts)
+        faces += f'@font-face{{font-family:"Inter";font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/inter-{w}.woff) format("woff")}}\n'
+    for w, f in [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold')]:
+        src = f'fonts_src/Teko-{f}.ttf'; dst = f'{OUT}/assets/fonts/teko-{w}.woff'
+        opts = subset.Options(); opts.flavor = 'woff'; opts.layout_features = ['kern', 'liga']
+        fnt = subset.load_font(src, opts); sub = subset.Subsetter(opts); sub.populate(unicodes=subset.parse_unicodes(uni)); sub.subset(fnt); subset.save_font(fnt, dst, opts)
+        faces += f'@font-face{{font-family:"Teko";font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/teko-{w}.woff) format("woff")}}\n'
+    import shutil; shutil.copy('fonts_src/OFL.txt', f'{OUT}/assets/fonts/OFL-Teko.txt')
+    return faces
+FONT_FACES = _fonts()
+
+# ---------- 5) stránka Závodníci ----------
+with open(f'{OUT}/assets/style.css', 'r+', encoding='utf-8') as f:
+    css_all = f.read(); f.seek(0); f.write(FONT_FACES + css_all + AT_CSS + CAL_CSS); f.truncate()
+with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(AT_JS)
+page('zavodnici.html', 'Závodníci', 'zavodnici.html',
+     page_head('Závodníci', f'Profily {N_ATH} závodníků z klubů ČAWA, reprezentace a Challenger Series: starty, umístění, medaile a body.', [(None, 'Závodníci')], [(f'{N_ATH} závodníků', 'b'), (f'{N_RES} výsledků', 'r')]) + ATH_BODY,
+     desc='Vyhledejte závodníka a podívejte se na jeho výsledky, medaile a body v ČAWA Challenger Series.')
+_zp = open(f'{OUT}/zavodnici.html', encoding='utf-8').read().replace('<script src="assets/app.js">', '<script src="assets/athletes.js"></script>\n<script src="assets/app.js">')
+open(f'{OUT}/zavodnici.html', 'w', encoding='utf-8').write(_zp)
+
+exec(open('clubs_partners.py', encoding='utf-8').read())
+
+# ---------- 6) post-processing všech stránek ----------
+def _alink(name_html):
+    nm = html.unescape(name_html); s = aslug(nm)
+    return f'<a class="ath" href="zavodnici.html#{s}">{name_html}</a>' if s else name_html
+
+EV_LD = []
+for e in EV_FULL:
+    ld = {'@type': 'SportsEvent', 'name': e[0], 'startDate': e[1], 'endDate': e[2], 'eventStatus': 'https://schema.org/EventScheduled',
+          'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'sport': 'Armwrestling', 'description': e[4],
+          'location': {'@type': 'Place', 'name': e[3].split(',')[0], 'address': e[3]},
+          'organizer': {'@type': 'SportsOrganization', 'name': 'Česká asociace armwrestlingu', 'url': BASE}, 'url': BASE + 'souteze.html'}
+    EV_LD.append(ld)
+POSTER = {'vanocni-paka-2026': 'vanocni.jpg', 'seminar-zeny-2026': 'seminar.jpg', 'podivin-2027': 'podivin.jpg', 'golemova-ruka-2027': 'golem.jpg'}
+for ld, e in zip(EV_LD, EV_FULL):
+    if e[5] in POSTER: ld['image'] = BASE + 'assets/img/' + POSTER[e[5]]
+ORG_LD = {'@context': 'https://schema.org', '@type': 'SportsOrganization', 'name': 'Česká asociace armwrestlingu', 'alternateName': 'ČAWA', 'url': BASE,
+          'logo': BASE + 'assets/img/logo.png', 'email': 'info@armwrestling.cz', 'sport': 'Armwrestling',
+          'address': {'@type': 'PostalAddress', 'streetAddress': 'Ohradské náměstí 1628/7', 'addressLocality': 'Praha', 'postalCode': '155 00', 'addressCountry': 'CZ'},
+          'sameAs': ['https://www.facebook.com/czecharmwrestling', 'https://www.instagram.com/czech_armwrestling_association/']}
+def _ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+PAGE_IMG = {'souteze.html': 'assets/img/podivin.jpg'}
+SITEMAP = []
+for path in sorted(glob.glob(f'{OUT}/*.html')):
+    fn = os.path.basename(path); h = open(path, encoding='utf-8').read()
+    # písma: Inter lokálně, z Googlu jen Teko
+    h = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', h)
+    h = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', h)
+    # patička: odkaz na Závodníky
+    fi = h.find('<footer')
+    if fi > 0 and 'href="zavodnici.html">Závodníci' not in h[fi:]:
+        h = h[:fi] + h[fi:].replace('<a href="vysledky.html">Výsledky</a>', '<a href="vysledky.html">Výsledky</a></li><li><a href="zavodnici.html">Závodníci</a>', 1)
+    # partneři: výzva v pásu partnerů + patička
+    if 'class="p-cta"' not in h:
+        h = h.replace('<div class="plist">', '<div class="plist">', 1)
+        h = re.sub(r'(<div class="partners">\s*<div class="wrap">.*?</div>)(\s*</div>\s*</div>)', lambda m: m.group(1) + '<a class="p-cta" href="partneri.html">Staňte se partnerem →</a>' + m.group(2), h, count=1, flags=re.S)
+    fi = h.find('<footer')
+    if fi > 0 and 'href="partneri.html">Partneři' not in h[fi:]:
+        h = h[:fi] + h[fi:].replace('<a href="antidoping.html">Antidoping</a></li>', '<a href="antidoping.html">Antidoping</a></li><li><a href="partneri.html">Partneři</a></li>', 1)
+    # odkazy na profily
+    if fn.startswith('vysledky-'):
+        h = re.sub(r'(<td class="pos">\d+\.</td><td>)([^<]+)(</td>)', lambda m: m.group(1) + _alink(m.group(2)) + m.group(3), h)
+    if fn.startswith('klub-'):
+        h = re.sub(r'(<td><span class="pl pl\d">\d</span></td><td>)([^<]+)(</td>)', lambda m: m.group(1) + _alink(m.group(2)) + m.group(3), h)
+    if fn == 'challenger-2026.html':
+        h = re.sub(r'(<td><b>)([^<]+)(</b>)', lambda m: m.group(1) + _alink(m.group(2)) + m.group(3), h)
+    # kalendář u nejbližších akcí
+    if fn in ('souteze.html', 'index.html'):
+        def _ev(m):
+            block = m.group(0); t = re.search(r'<h3 class="t">([^<]+)</h3>', block)
+            e = next((x for x in EV_FULL if t and html.unescape(t.group(1)) == x[0]), None)
+            return re.sub(r'</ul>(\s*</div>\s*</article>)$', '</ul>' + cal_btns(e) + r'\1', block, count=1) if e and 'cal-add' not in block else block
+        h = re.sub(r'<article class="ev[^"]*">.*?</article>', _ev, h, flags=re.S)
+        if fn == 'souteze.html' and 'cal-season' not in h:
+            h = h.replace('</ol>', '</ol><div class="cal-season"><p>Celou sezónu ČAWA si přidejte do kalendáře v mobilu jedním kliknutím.</p><a class="cal-btn" href="assets/kalendar/souteze-cawa.ics" download>' + CAL_IC + 'Všechny soutěže (.ics)</a></div>', 1)
+    # meta: OG, Twitter, canonical, JSON-LD
+    title = html.unescape(re.search(r'<title>(.*?)</title>', h).group(1))
+    desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
+    img = PAGE_IMG.get(fn)
+    if not img and fn.startswith('clanek-'):
+        m = re.search(r'<img[^>]+src="(https://www\.armwrestling\.cz/wp-content/[^"]+\.(?:jpe?g|png))"', h)
+        if m: img = m.group(1)
+    img = img or 'assets/img/sdileni.jpg'
+    img_abs = img if img.startswith('http') else BASE + img
+    url = BASE if fn == 'index.html' else BASE + fn
+    og = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="{"article" if fn.startswith("clanek-") else "website"}">\n'
+          f'<meta property="og:site_name" content="ČAWA – Česká asociace armwrestlingu">\n<meta property="og:locale" content="cs_CZ">\n'
+          f'<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n'
+          f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{img_abs}">\n'
+          f'<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#2b50aa">\n')
+    if fn == 'index.html': og += _ld(ORG_LD) + '\n'
+    if fn in ('index.html', 'souteze.html'): og += _ld({'@context': 'https://schema.org', '@graph': EV_LD}) + '\n'
+    if 'property="og:title"' not in h:
+        h = h.replace('<link rel="icon"', og + '<link rel="icon"', 1)
+    open(path, 'w', encoding='utf-8').write(h)
+    pri = '1.0' if fn == 'index.html' else '0.8' if not fn.startswith(('clanek-', 'vysledky-', 'klub-')) else '0.6'
+    SITEMAP.append(f'  <url><loc>{url}</loc><lastmod>{TODAY}</lastmod><priority>{pri}</priority></url>')
+open(f'{OUT}/sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(SITEMAP) + '\n</urlset>\n')
+open(f'{OUT}/robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+print('features ok:', N_ATH, 'závodníků,', N_RES, 'výsledků,', len(SITEMAP), 'stránek v sitemap')

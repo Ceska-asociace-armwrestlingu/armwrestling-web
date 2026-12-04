@@ -1,0 +1,88 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CAWA//Souteze//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Soutěže ČAWA
+X-WR-TIMEZONE:Europe/Prague
+BEGIN:VEVENT
+UID:vanocni-paka-2026@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20261212T120000Z
+DTEND:20261212T180000Z
+SUMMARY:Vánoční páka
+LOCATION:Kněžice 130\, 289 02 Kněžice
+DESCRIPTION:Vážení 10:00–12:00\, start 13:00. Startovné 400 Kč za k
+ ategorii. Čas konce je orientační. Více na https://www.armwrestling.c
+ z/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+BEGIN:VEVENT
+UID:seminar-zeny-2026@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20261219T090000Z
+DTEND:20261219T140000Z
+SUMMARY:Seminář armwrestlingu pro ženy
+LOCATION:ČASPV\, Ohradské náměstí 1628/7\, Praha 5
+DESCRIPTION:Lektorka Ester Poláková. Pořádá ČAWA s Českou asociací
+  Sport pro všechny. Čas konce je orientační. Více na https://www.arm
+ wrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+BEGIN:VEVENT
+UID:podivin-2027@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20270116T083000Z
+DTEND:20270116T170000Z
+SUMMARY:Velká cena Podivína v páce
+LOCATION:Sportovní hala Podivín
+DESCRIPTION:ČAWA Challenger Series. Registrace a vážení 9:30–11:30\,
+  finále 16:30–18:00. Čas konce je orientační. Více na https://www.
+ armwrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+BEGIN:VEVENT
+UID:golemova-ruka-2027@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20270213T090000Z
+DTEND:20270213T180000Z
+SUMMARY:Golemova ruka 2027
+LOCATION:Orea Congress Hotel\, Brno
+DESCRIPTION:26. Golem's Hand. ČAWA Challenger Series. Čas konce je orien
+ tační. Více na https://www.armwrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+BEGIN:VEVENT
+UID:visegrad-gp-2027@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20270320T090000Z
+DTEND:20270320T170000Z
+SUMMARY:Visegrad GP
+LOCATION:Ajka\, Maďarsko
+DESCRIPTION:Mezinárodní soutěž. Čas konce je orientační. Více na h
+ ttps://www.armwrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+BEGIN:VEVENT
+UID:mcr-2027@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20270403T080000Z
+DTEND:20270403T160000Z
+SUMMARY:Mistrovství České republiky v armwrestlingu
+LOCATION:Praha
+DESCRIPTION:Mistrovství ČR 2027. Čas konce je orientační. Více na ht
+ tps://www.armwrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+BEGIN:VEVENT
+UID:breclavska-paka-2027@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20270626T080000Z
+DTEND:20270626T160000Z
+SUMMARY:Břeclavská páka
+LOCATION:Břeclav
+DESCRIPTION:ČAWA Challenger Series. Čas konce je orientační. Více na 
+ https://www.armwrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+END:VCALENDAR

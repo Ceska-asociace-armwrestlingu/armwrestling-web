@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CAWA//Souteze//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vánoční páka
+X-WR-TIMEZONE:Europe/Prague
+BEGIN:VEVENT
+UID:vanocni-paka-2026@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20261212T120000Z
+DTEND:20261212T180000Z
+SUMMARY:Vánoční páka
+LOCATION:Kněžice 130\, 289 02 Kněžice
+DESCRIPTION:Vážení 10:00–12:00\, start 13:00. Startovné 400 Kč za k
+ ategorii. Čas konce je orientační. Více na https://www.armwrestling.c
+ z/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+END:VCALENDAR

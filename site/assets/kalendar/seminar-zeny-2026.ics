@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CAWA//Souteze//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Seminář armwrestlingu pro ženy
+X-WR-TIMEZONE:Europe/Prague
+BEGIN:VEVENT
+UID:seminar-zeny-2026@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20261219T090000Z
+DTEND:20261219T140000Z
+SUMMARY:Seminář armwrestlingu pro ženy
+LOCATION:ČASPV\, Ohradské náměstí 1628/7\, Praha 5
+DESCRIPTION:Lektorka Ester Poláková. Pořádá ČAWA s Českou asociací
+  Sport pro všechny. Čas konce je orientační. Více na https://www.arm
+ wrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+END:VCALENDAR
