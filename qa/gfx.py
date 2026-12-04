@@ -1,0 +1,30 @@
+import glob,json,os
+from playwright.sync_api import sync_playwright
+files=sorted(glob.glob('site/*.html'))
+JS='''()=>{
+ const out=[];const W=document.documentElement.clientWidth;
+ if(document.documentElement.scrollWidth>W) out.push('vodorovné přetečení stránky '+document.documentElement.scrollWidth);
+ document.querySelectorAll('h1,h2,h3,h4,.t,b,strong,td,th,a.btn,.chip-d,.pill,.lic,span.reg').forEach(e=>{
+   if(e.closest('.tbl-scroll,.fee-wrap,.tbl-wrap,.hero-mark')) return;
+   const r=e.getBoundingClientRect(); if(!r.width) return;
+   if(e.scrollWidth>e.clientWidth+2 && getComputedStyle(e).overflow!=='visible') out.push('oříznutý text: '+e.tagName+' '+e.textContent.trim().slice(0,40));
+   if(r.right>W+1) out.push('mimo obrazovku: '+e.tagName+'.'+e.className+' '+e.textContent.trim().slice(0,40));
+ });
+ document.querySelectorAll('img').forEach(i=>{ if(!i.src.startsWith('http')&&i.complete&&i.naturalWidth===0) out.push('nenačtený obrázek '+i.getAttribute('src')); });
+ document.querySelectorAll('section,.wrap').forEach(s=>{ if(s.offsetHeight>0 && !s.textContent.trim() && !s.querySelector('img,svg')) out.push('prázdný blok '+s.className); });
+ return out;}'''
+res={}
+with sync_playwright() as p:
+    br=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+    for w,h in ((1360,900),(768,1024),(390,844)):
+        ctx=br.new_context(viewport={'width':w,'height':h})
+        for f in files:
+            pg=ctx.new_page(); errs=[]
+            pg.on('pageerror',lambda e,errs=errs:errs.append('JS: '+str(e)[:80]))
+            pg.on('console',lambda m,errs=errs:errs.append('console: '+m.text[:80]) if m.type=='error' and 'net::' not in m.text and 'Failed to load resource' not in m.text else None)
+            pg.goto('file://'+os.path.abspath(f)); pg.wait_for_timeout(120)
+            iss=errs+pg.evaluate(JS)
+            if iss: res.setdefault(f.split('/')[-1],{})[w]=sorted(set(iss))[:6]
+            pg.close()
+        ctx.close()
+print(json.dumps(res,ensure_ascii=False,indent=1)[:6000])

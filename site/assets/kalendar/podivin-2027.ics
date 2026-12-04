@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CAWA//Souteze//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Velká cena Podivína v páce
+X-WR-TIMEZONE:Europe/Prague
+BEGIN:VEVENT
+UID:podivin-2027@armwrestling.cz
+DTSTAMP:20261204T102051Z
+DTSTART:20270116T083000Z
+DTEND:20270116T170000Z
+SUMMARY:Velká cena Podivína v páce
+LOCATION:Sportovní hala Podivín
+DESCRIPTION:ČAWA Challenger Series. Registrace a vážení 9:30–11:30\,
+  finále 16:30–18:00. Čas konce je orientační. Více na https://www.
+ armwrestling.cz/souteze.html
+URL:https://www.armwrestling.cz/souteze.html
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,50 @@
+# Web ČAWA (armwrestling.cz): zdroje a návod
+
+Tento soubor je určený pro Clauda (nebo webaře), který bude web upravovat v novém chatu. **Přečti ho celý, než cokoli změníš.**
+
+## Co to je
+Statický web České asociace armwrestlingu (ČAWA). Bez WordPressu a bez databáze. Všechny stránky vygeneruje Python ze šablony a dat do složky `site/`. Obsah složky `site/` je hotový web, který se nahrává na hosting (plán: Netlify, doména armwrestling.cz u Subreg.cz, e-mail Google Workspace – **MX záznam na Google nikdy neměnit**).
+
+## Sestavení
+```
+pip install openpyxl fonttools pillow      # jednorázově
+python3 build_site.py                       # vytvoří site/ (70 stránek)
+python3 qa/audit.py                         # odkazy, kotvy, titulky
+python3 qa/gfx.py                           # přetečení a chyby JS na 1360/768/390 px (potřebuje Playwright + Chrome)
+```
+Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (jediné povolené hlášení: „nenačtený obrázek null“ = skrytý lightbox).
+
+## Soubory
+| Soubor | Co obsahuje |
+|---|---|
+| `cawa-template.html` | Hlavní šablona: všechny sekce, CSS (`<style>`), JS, kalendář akcí (`const EVENTS`), texty o asociaci, rozhodčí, trenéři, členství, startovné, antidoping (úvod), kontakty, partneři, patička. Sekce jsou označené `<!-- ===== NÁZEV ===== -->`. |
+| `build_site.py` | Generátor: data klubů (`CLUBS`), menu (`NAV`, `SUB`), stránky, články, výsledky, Challenger (z xlsx), stránky klubů. Na konci spouští `features.py`. |
+| `posts_lib.py` | Načtení a čištění článků z exportu WordPressu (`data/posts.json`), převod výsledků na tabulky. |
+| `antidoping_ext.py` | Rozšíření stránky Antidoping: **aktuální tresty (`SANCTIONS`)**, záložky „Co dělat, když…“, novinky Kodexu 2027, nástroje. |
+| `features.py` | Profily závodníků, kalendář .ics (`EV_FULL`), OG/sdílení, JSON-LD, sitemap, lokální písma. Na konci post-processing všech stránek. |
+| `clubs_partners.py` | Mapa klubů (`GEO` souřadnice), „Jak začít“, stránka Partneři (`OFFER`). |
+| `results.json` | Strukturované výsledky soutěží (generuje `build_results.py` z `results_data.txt`). |
+| `data/posts.json` | Export článků z původního WordPressu (wp-json). |
+| `data/Cawa_Challenger_Series.xlsx` | Pořadí Challenger Series 2026. Červeně podbarvené / bez pořadí = reprezentanti (mimo bodování). |
+| `logo/`, `posters/`, `data/caspv.jpg` | Obrázky. |
+| `fonts_src/` | Teko (OFL). Inter se bere ze systému `/usr/share/fonts/opentype/inter/` – pokud chybí, nainstalovat `fonts-inter`. |
+
+## Jak udělat běžné změny
+- **Nový článek / novinka:** přidat záznam do seznamu článků v `build_site.py` (vzor: článek „Členské příspěvky 2027“, který se vkládá jako kopie článku 2026 s úpravami). Text v HTML, štítek (Výsledky, Reprezentace, Antidoping, Vzdělávání…), datum, autor. Objeví se v Novinkách, na úvodní stránce a dostane vlastní stránku `clanek-<slug>.html`.
+- **Nová soutěž v kalendáři:** upravit `const EVENTS` v šabloně (odpočet na úvodní stránce), kartu v sekci SOUTĚŽE (`<article class="ev">`) a `EV_FULL` ve `features.py` (soubory .ics a data pro Google). Plakát do `posters/` a do seznamu kopírovaných obrázků na začátku `build_site.py`.
+- **Nové výsledky:** doplnit do `results_data.txt` a spustit `build_results.py`, nebo přidat záznam přímo do `results.json` (formát: `{"id","n","d","u","cats":[{"g","h","w","o","r":[[jméno, klub],…]}],"teams":[],"sup":[]}`). Pořadí v `r` = umístění.
+- **Challenger:** nahradit `data/Cawa_Challenger_Series.xlsx` novou verzí (stejná struktura listů).
+- **Antidoping – nový trest:** přidat do `SANCTIONS` v `antidoping_ext.py` (jméno, soutěž, místo, datum kontroly, délka, start, until, odkaz na oznámení). **Nezveřejňovat nalezené látky** (přání ČAWA). Karta po skončení trestu automaticky zmizí.
+- **Kluby:** `CLUBS` v `build_site.py` (kontakty) a `GEO` v `clubs_partners.py` (poloha na mapě).
+
+## Rozhodnutí, která už padla (neměnit bez souhlasu)
+- Barvy: modrá `#2b50aa`, červená `#cc2229`, tmavá `#121317`. Písma Teko (nadpisy) a Inter (text), obě lokálně – **žádné Google Fonts**.
+- Startovné: junioři 500/600 Kč, senioři 700/1000 Kč (jedna/obě ruce); členové ČAWA junioři 300/400, senioři 500/600. Kategorie 18–23 se nezmiňuje. Bez kalkulačky.
+- Rozhodčí: pořadí Kerel, Roll, …; barvy hodností EAF modře, WAF černě, ČR červeně.
+- Profily závodníků jen pro členy klubů ČAWA, reprezentanty a závodníky Challengeru. Sloučená jména (překlepy) jsou v `ALIAS` ve `features.py` – potvrzeno ČAWA.
+- AWK Kostice: kontakt Miroslav Kamba, kambamira@gmail.com. Šumavský Medvěd na mapě u Klatov.
+- Partneři: ČASPV a Stegram (s odkazy). Kontakt pro nové partnery info@armwrestling.cz.
+- Síň slávy se nedělá (málo podkladů). Anglická verze Golem's Hand později.
+- Odkazy na `https://www.armwrestling.cz/wp-content/uploads/…` vedou na soubory starého WordPressu. **Před vypnutím starého hostingu je stáhnout do `site/` a odkazy přepsat.**
+- Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).
+
