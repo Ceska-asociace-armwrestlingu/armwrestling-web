@@ -72,7 +72,7 @@
     document.getElementById('neName').textContent=ev.n;
     document.getElementById('nePlace').innerHTML=ev.p+(ev.ch?' <span class="nm-ch">ČAWA Challenger Series</span>':'');
     const img=document.getElementById('neImg'), pw=img.parentElement;
-    if(ev.img!==null){img.src=['assets/img/vanocni.jpg','assets/img/seminar.jpg','assets/img/golem.jpg','assets/img/podivin.jpg'][ev.img];img.alt='Plakát '+ev.n;pw.style.display='';} else pw.style.display='none';
+    if(ev.img!==null){img.src=['assets/img/vanocni.webp','assets/img/seminar.webp','assets/img/golem.webp','assets/img/podivin.webp'][ev.img];img.alt='Plakát '+ev.n;pw.style.display='';} else pw.style.display='none';
     const diff=Math.max(0,new Date(ev.d).getTime()-now);
     document.getElementById('cdD').textContent=Math.floor(diff/864e5);
     document.getElementById('cdH').textContent=Math.floor(diff/36e5)%24;
