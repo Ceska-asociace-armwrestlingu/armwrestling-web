@@ -62,6 +62,7 @@
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
+"typografie.html",
 "vysledky-brec25.html",
 "vysledky-brec26.html",
 "vysledky-evls.html",
@@ -134,6 +135,7 @@
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
+"typografie.html",
 "vysledky-brec25.html",
 "vysledky-brec26.html",
 "vysledky-evls.html",
@@ -206,6 +208,7 @@
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
+"typografie.html",
 "vysledky-brec25.html",
 "vysledky-brec26.html",
 "vysledky-evls.html",
@@ -278,6 +281,7 @@
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
+"typografie.html",
 "vysledky-brec25.html",
 "vysledky-brec26.html",
 "vysledky-evls.html",
@@ -392,6 +396,7 @@
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
+"typografie.html",
 "vysledky-brec25.html",
 "vysledky-brec26.html",
 "vysledky-evls.html",
@@ -464,6 +469,7 @@
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
+"typografie.html",
 "vysledky-brec25.html",
 "vysledky-brec26.html",
 "vysledky-evls.html",
@@ -699,22 +705,6 @@
 "https://www.armwrestling.cz/": [
 "index.html"
 ],
-"https://calendar.google.com/calendar/render?action=TEMPLATE&text=V%C3%A1no%C4%8Dn%C3%AD%20p%C3%A1ka&dates=20261212T120000Z/20261212T180000Z&location=Kn%C4%9B%C5%BEice%20130%2C%20289%2002%20Kn%C4%9B%C5%BEice&details=V%C3%A1%C5%BEen%C3%AD%2010%3A00%E2%80%9312%3A00%2C%20start%2013%3A00.%20Startovn%C3%A9%20400%20K%C4%8D%20za%20kategorii.": [
-"index.html",
-"souteze.html"
-],
-"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Semin%C3%A1%C5%99%20armwrestlingu%20pro%20%C5%BEeny&dates=20261219T090000Z/20261219T140000Z&location=%C4%8CASPV%2C%20Ohradsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%201628/7%2C%20Praha%205&details=Lektorka%20Ester%20Pol%C3%A1kov%C3%A1.%20Po%C5%99%C3%A1d%C3%A1%20%C4%8CAWA%20s%20%C4%8Ceskou%20asociac%C3%AD%20Sport%20pro%20v%C5%A1echny.": [
-"index.html",
-"souteze.html"
-],
-"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Velk%C3%A1%20cena%20Podiv%C3%ADna%20v%20p%C3%A1ce&dates=20270116T083000Z/20270116T170000Z&location=Sportovn%C3%AD%20hala%20Podiv%C3%ADn&details=%C4%8CAWA%20Challenger%20Series.%20Registrace%20a%20v%C3%A1%C5%BEen%C3%AD%209%3A30%E2%80%9311%3A30%2C%20fin%C3%A1le%2016%3A30%E2%80%9318%3A00.": [
-"index.html",
-"souteze.html"
-],
-"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Golemova%20ruka%202027&dates=20270213T090000Z/20270213T180000Z&location=Orea%20Congress%20Hotel%2C%20Brno&details=26.%20Golem%27s%20Hand.%20%C4%8CAWA%20Challenger%20Series.": [
-"index.html",
-"souteze.html"
-],
 "https://www.armwrestling.cz/ke-stazeni.html": [
 "ke-stazeni.html"
 ],
@@ -790,8 +780,23 @@
 "https://www.armwrestling.cz/souteze.html": [
 "souteze.html"
 ],
+"https://calendar.google.com/calendar/render?action=TEMPLATE&text=V%C3%A1no%C4%8Dn%C3%AD%20p%C3%A1ka&dates=20261212T120000Z/20261212T180000Z&location=Kn%C4%9B%C5%BEice%20130%2C%20289%2002%20Kn%C4%9B%C5%BEice&details=V%C3%A1%C5%BEen%C3%AD%2010%3A00%E2%80%9312%3A00%2C%20start%2013%3A00.%20Startovn%C3%A9%20400%20K%C4%8D%20za%20kategorii.": [
+"souteze.html"
+],
+"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Semin%C3%A1%C5%99%20armwrestlingu%20pro%20%C5%BEeny&dates=20261219T090000Z/20261219T140000Z&location=%C4%8CASPV%2C%20Ohradsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%201628/7%2C%20Praha%205&details=Lektorka%20Ester%20Pol%C3%A1kov%C3%A1.%20Po%C5%99%C3%A1d%C3%A1%20%C4%8CAWA%20s%20%C4%8Ceskou%20asociac%C3%AD%20Sport%20pro%20v%C5%A1echny.": [
+"souteze.html"
+],
+"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Velk%C3%A1%20cena%20Podiv%C3%ADna%20v%20p%C3%A1ce&dates=20270116T083000Z/20270116T170000Z&location=Sportovn%C3%AD%20hala%20Podiv%C3%ADn&details=%C4%8CAWA%20Challenger%20Series.%20Registrace%20a%20v%C3%A1%C5%BEen%C3%AD%209%3A30%E2%80%9311%3A30%2C%20fin%C3%A1le%2016%3A30%E2%80%9318%3A00.": [
+"souteze.html"
+],
+"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Golemova%20ruka%202027&dates=20270213T090000Z/20270213T180000Z&location=Orea%20Congress%20Hotel%2C%20Brno&details=26.%20Golem%27s%20Hand.%20%C4%8CAWA%20Challenger%20Series.": [
+"souteze.html"
+],
 "https://www.armwrestling.cz/treneri.html": [
 "treneri.html"
+],
+"https://www.armwrestling.cz/typografie.html": [
+"typografie.html"
 ],
 "https://www.armwrestling.cz/vysledky-brec25.html": [
 "vysledky-brec25.html"

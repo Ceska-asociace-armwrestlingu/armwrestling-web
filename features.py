@@ -103,6 +103,35 @@ ATH_BODY = f'''<section class="on-white at-sec"><div class="wrap">
 
 AT_CSS = '''
   nav>ul>li>a{white-space:nowrap}
+
+  /* ===== Karty soutěží: úvod (kompaktní) a stránka Soutěže (široké) ===== */
+  .upcoming.compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+  .upcoming.compact .ev{display:flex;flex-direction:column}
+  .upcoming.compact .poster{aspect-ratio:3/4;width:100%}
+  .upcoming.compact .poster img{object-fit:cover;object-position:top}
+  .upcoming.compact .ev-body{display:flex;flex-direction:column;padding:18px 18px 16px}
+  .upcoming.compact .ev-date b{font-size:36px}
+  .upcoming.compact .ev h3.t{font-size:28px;margin:6px 0 4px;hyphens:manual}
+  .upcoming.compact .ev-place{margin-bottom:10px}
+  .upcoming.compact .cal-add{margin-top:auto;padding-top:12px;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+  .upcoming.compact .cal-btn{padding:8px 11px;font-size:13px;white-space:nowrap;gap:6px}
+  .upcoming.compact .ev-more{font-size:13px;white-space:nowrap}
+  .ch-mini{align-self:flex-start;margin:8px 0 2px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#16181d;background:#e2b13c;padding:4px 8px;border-radius:6px}
+  .ev-more{font-size:14px;font-weight:700;color:var(--blue);order:-1}
+  .ev-more:hover{text-decoration:underline}
+  .upcoming.wide{grid-template-columns:1fr;gap:22px}
+  .upcoming.wide .ev{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+  .upcoming.wide .poster{aspect-ratio:auto;height:auto;align-self:stretch;background:var(--ink);display:flex;align-items:flex-start}
+  .upcoming.wide .poster img{width:100%;height:auto;object-fit:contain;object-position:top}
+  .upcoming.wide .ev-body{border-top:0;border-left:5px solid var(--blue);align-self:stretch;padding:26px 30px}
+  .upcoming.wide .ev:nth-child(odd) .ev-body{border-left-color:var(--red)}
+  .upcoming.wide .ev.gold .ev-body{border-left-color:#d4a531}
+  .upcoming.wide .facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .upcoming.wide .ch-badge{max-width:460px}
+  .ev{scroll-margin-top:96px}
+  @media (max-width:1199px){.upcoming.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:1080px){.upcoming.wide .ev{grid-template-columns:240px minmax(0,1fr)}.upcoming.wide .facts{grid-template-columns:1fr}}
+  @media (max-width:640px){.upcoming.compact{grid-template-columns:1fr}.upcoming.compact .poster{aspect-ratio:4/3}.upcoming.wide .ev{grid-template-columns:1fr}.upcoming.wide .poster{aspect-ratio:4/3}.upcoming.wide .poster img{height:100%;object-fit:cover}.upcoming.wide .ev-body{border-left:0;border-top:5px solid var(--blue)}.upcoming.wide .ev:nth-child(odd) .ev-body{border-top-color:var(--red)}}
   /* ===== Sociální sítě v hlavičce ===== */
   .nav-right{display:flex;align-items:center;gap:12px}
   .soc{display:flex;gap:6px}
@@ -310,13 +339,13 @@ def _fonts():
     os.makedirs(f'{OUT}/assets/fonts', exist_ok=True)
     uni = 'U+0000-00FF,U+0100-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+2605,U+2713,U+2197'
     faces = ''
-    for w, f in [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold'), (800, 'ExtraBold')]:
+    for w, f in [(400, 'Regular'), (600, 'SemiBold'), (700, 'Bold')]:
         src = f'/usr/share/fonts/opentype/inter/Inter-{f}.otf'
         dst = f'{OUT}/assets/fonts/inter-{w}.woff'
         opts = subset.Options(); opts.flavor = 'woff'; opts.layout_features = ['kern', 'liga', 'calt', 'tnum']; opts.desubroutinize = True
         fnt = subset.load_font(src, opts); sub = subset.Subsetter(opts); sub.populate(unicodes=subset.parse_unicodes(uni)); sub.subset(fnt); subset.save_font(fnt, dst, opts)
         faces += f'@font-face{{font-family:"Inter";font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/inter-{w}.woff) format("woff")}}\n'
-    for w, f in [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold')]:
+    for w, f in [(500, 'Medium'), (600, 'SemiBold')]:
         src = f'fonts_src/Teko-{f}.ttf'; dst = f'{OUT}/assets/fonts/teko-{w}.woff'
         opts = subset.Options(); opts.flavor = 'woff'; opts.layout_features = ['kern', 'liga']
         fnt = subset.load_font(src, opts); sub = subset.Subsetter(opts); sub.populate(unicodes=subset.parse_unicodes(uni)); sub.subset(fnt); subset.save_font(fnt, dst, opts)
@@ -352,6 +381,88 @@ WEBP_RE = re.compile(r'((?:src|data-full)=")assets/img/(vanocni|seminar|golem|po
 with open(f'{OUT}/assets/app.js', encoding='utf-8') as f: _a = f.read()
 _a = re.sub(r"assets/img/(vanocni|seminar|golem|podivin)\.jpg", r"assets/img/\1.webp", _a)
 open(f'{OUT}/assets/app.js', 'w', encoding='utf-8').write(_a)
+
+
+
+# ---------- 5d) typografický průvodce (skrytá stránka) ----------
+def _tg_row(name, spec, sample, style):
+    return f'<div class="tg-row"><div class="tg-meta"><b>{name}</b><span>{spec}</span></div><div class="tg-sample" style="{style}">{sample}</div></div>'
+TEKO_ROWS = [
+ ('Display', 'Teko 600 · clamp 64–140 px', 'Česká asociace', 'font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:clamp(56px,8vw,112px);line-height:.9'),
+ ('H1', 'Teko 600 · clamp 40–84 px', 'Nadpis stránky', 'font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:clamp(40px,6vw,84px);line-height:.92'),
+ ('H2', 'Teko 600 · clamp 44–72 px', 'Nadpis sekce', 'font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:clamp(44px,6vw,72px);line-height:.95'),
+ ('XL', 'Teko 600 · 56 px', '1 000 bodů', 'font-family:var(--head);font-weight:600;font-size:56px;line-height:1'),
+ ('L', 'Teko 600 · 48 px', '16. 1.', 'font-family:var(--head);font-weight:600;font-size:48px;line-height:1;color:var(--red)'),
+ ('M', 'Teko 600 · 40 px', 'Nadpis bloku', 'font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:40px;line-height:1'),
+ ('S', 'Teko 600 · 32 px', 'Nadpis karty', 'font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:32px;line-height:1'),
+ ('XS', 'Teko 600 · 28 px', 'AWK Sokol Praha Libeň', 'font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:28px;line-height:1'),
+ ('2XS', 'Teko 600 · 24 px', '92 b.', 'font-family:var(--head);font-weight:600;font-size:24px;line-height:1;color:var(--blue)'),
+ ('Menu', 'Teko 500 · 21 px', 'Soutěže · Výsledky · Kluby', 'font-family:var(--head);font-weight:500;text-transform:uppercase;font-size:21px;letter-spacing:.02em'),
+]
+INTER_ROWS = [
+ ('Lead', 'Inter 400 · 18–20 px', 'Pořádáme soutěže, sestavujeme reprezentaci a spojujeme kluby po celé republice.', 'font-size:20px;line-height:1.5'),
+ ('Text', 'Inter 400 · 16 px · řádkování 1,6', 'Každý závodník odpovídá za to, co se dostane do jeho těla. Dopingové kontroly probíhají i na našich soutěžích.', 'font-size:16px;line-height:1.6'),
+ ('Zvýraznění', 'Inter 700 · 16 px', 'Uzávěrka přihlášek je 31. 1. 2027.', 'font-size:16px;font-weight:700'),
+ ('UI', 'Inter 700 · 15 px', 'Přidat do kalendáře', 'font-size:15px;font-weight:700'),
+ ('Malý text', 'Inter 400 · 14 px', 'Sportovní hala Podivín (region Břeclav)', 'font-size:14px'),
+ ('Meta', 'Inter 600 · 13 px', '22. 5. 2026 · Viktor Kerel', 'font-size:13px;font-weight:600;color:var(--muted)'),
+ ('Popisek', 'Inter 400 · 12 px', 'do 28. 4. 2029', 'font-size:12px;color:var(--muted)'),
+ ('Štítek', 'Inter 700 · 11 px · VELKÁ · 0,1 em', 'Kategorie', 'font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)'),
+]
+TG_CSS = """
+  .tg-fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:48px}
+  .tg-fam>div{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff}
+  .tg-fam .big{font-size:88px;line-height:.9;display:block;margin:8px 0}
+  .tg-fam p{color:var(--muted);font-size:14px}
+  .tg-h{font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:40px;margin:36px 0 10px}
+  .tg-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+  .tg-meta b{display:block;font-size:15px}
+  .tg-meta span{font-size:12px;color:var(--muted)}
+  .tg-sample{overflow-wrap:anywhere}
+  .tg-rules{display:grid;gap:8px;margin-top:12px;padding-left:20px}
+  @media (max-width:700px){.tg-fam{grid-template-columns:1fr}.tg-row{grid-template-columns:1fr;gap:6px}}
+  body{font-synthesis:none}
+"""
+TG_BODY = (f'<section class="on-white"><div class="wrap">'
+ '<div class="tg-fam">'
+ '<div><span class="tg-meta"><b>Teko</b><span>nadpisy · čísla · data · menu</span></span><span class="big" style="font-family:var(--head);font-weight:600">AaBbČč 123</span><p>SemiBold 600 pro nadpisy a čísla, Medium 500 pro menu. Podle logomanuálu ČAWA. Vždy velkými písmeny.</p></div>'
+ '<div><span class="tg-meta"><b>Inter</b><span>text · popisky · tlačítka · tabulky</span></span><span class="big" style="font-weight:700;font-size:72px">AaBbČč 123</span><p>Regular 400 pro text, SemiBold 600 pro meta údaje, Bold 700 pro tlačítka a zvýraznění.</p></div>'
+ '</div>'
+ '<h2 class="tg-h">Teko – nadpisy a čísla</h2>' + ''.join(_tg_row(*r) for r in TEKO_ROWS) +
+ '<h2 class="tg-h">Inter – text</h2>' + ''.join(_tg_row(*r) for r in INTER_ROWS) +
+ '<h2 class="tg-h">Pravidla</h2><ol class="tg-rules"><li>Jen dvě písma: Teko a Inter.</li><li>Teko nikdy pro delší text, jen nadpisy, čísla, data a menu, vždy velkými písmeny.</li><li>Inter nikdy pro velké nadpisy.</li><li>Řezy jen Teko 500/600 a Inter 400/600/700.</li><li>Velikosti jen ze škály výše.</li></ol>'
+ '</div></section>')
+with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(TG_CSS)
+page('typografie.html', 'Typografie', 'typografie.html',
+     page_head('Typografie', 'Písma a velikosti textu webu ČAWA. Interní průvodce pro úpravy webu.', [(None, 'Typografie')], [('Teko', 'b'), ('Inter', 'r')]) + TG_BODY,
+     desc='Typografický průvodce webu ČAWA.')
+_tp = open(f'{OUT}/typografie.html', encoding='utf-8').read().replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
+open(f'{OUT}/typografie.html', 'w', encoding='utf-8').write(_tp)
+
+# ---------- 5c) typografie: sjednocení písma podle TYPOGRAFIE.md ----------
+TEKO_SCALE = [(22, None), (26, 24), (30, 28), (35, 32), (43, 40), (50, 48), (60, 56)]   # (horní mez, cílová velikost); None = beze změny (menu)
+def _teko_px(px):
+    for top, tgt in TEKO_SCALE:
+        if px <= top: return tgt or px
+    return px
+def _normalize_css(css):
+    def rule(m):
+        sel, d = m.group(1), m.group(2)
+        teko = 'var(--head)' in d or 'Teko' in d
+        if teko:
+            d = d.replace('font-weight:700', 'font-weight:600').replace('font-weight:400', 'font-weight:500')
+            d = re.sub(r'font-size:(\d+(?:\.\d+)?)px', lambda x: f'font-size:{_teko_px(float(x.group(1))):g}px', d)
+        else:
+            d = d.replace('font-weight:800', 'font-weight:700').replace('font-weight:500', 'font-weight:600')
+            if 'uppercase' in d:
+                d = re.sub(r'font-size:(10|13)px', lambda x: 'font-size:11px' if x.group(1) == '10' else 'font-size:12px', d)
+            else:
+                d = d.replace('font-size:17px', 'font-size:16px')
+        return sel + '{' + d + '}'
+    return re.sub(r'([^{}@]+)\{([^{}]*)\}', rule, css)
+_css_path = f'{OUT}/assets/style.css'
+_c = open(_css_path, encoding='utf-8').read()
+open(_css_path, 'w', encoding='utf-8').write(_normalize_css(_c))
 
 # ---------- 6) post-processing všech stránek ----------
 def _alink(name_html):
@@ -408,6 +519,27 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
             e = next((x for x in EV_FULL if t and html.unescape(t.group(1)) == x[0]), None)
             return re.sub(r'</ul>(\s*</div>\s*</article>)$', '</ul>' + cal_btns(e) + r'\1', block, count=1) if e and 'cal-add' not in block else block
         h = re.sub(r'<article class="ev[^"]*">.*?</article>', _ev, h, flags=re.S)
+        # kotvy pro odkazy „Podrobnosti“
+        def _evid(m):
+            block = m.group(0); t = re.search(r'<h3 class="t">([^<]+)</h3>', block)
+            e = next((x for x in EV_FULL if t and html.unescape(t.group(1)) == x[0]), None)
+            return block.replace('<article class="ev', f'<article id="ev-{e[5]}" class="ev', 1) if e and 'id="ev-' not in block else block
+        h = re.sub(r'<article class="ev[^"]*">.*?</article>', _evid, h, flags=re.S)
+        if fn == 'souteze.html':
+            h = h.replace('<div class="upcoming">', '<div class="upcoming wide">', 1)
+        if fn == 'index.html' and 'upcoming compact' not in h:
+            h = h.replace('<div class="upcoming">', '<div class="upcoming compact">', 1)
+            def _compact(m):
+                block = m.group(0)
+                eid = re.search(r'id="ev-([^"]+)"', block)
+                block = re.sub(r'<ul class="facts">.*?</ul>', '', block, flags=re.S)
+                block = re.sub(r'<a class="ch-badge"[^>]*>.*?</a>', '<a class="ch-mini" href="souteze.html#challenger">★ Challenger Series</a>', block, flags=re.S)
+                block = re.sub(r'<a class="cal-g"[^>]*>.*?</a>', '', block, flags=re.S)
+                more = f'<a class="ev-more" href="souteze.html#ev-{eid.group(1)}">Podrobnosti →</a>' if eid else ''
+                block = block.replace('<div class="cal-add">', '<div class="cal-add">' + more, 1)
+                block = block.replace('</svg>Přidat do kalendáře</a>', '</svg>Do kalendáře</a>', 1)
+                return block
+            h = re.sub(r'<article id="ev-[^"]+" class="ev[^"]*">.*?</article>', _compact, h, flags=re.S)
         if fn == 'souteze.html' and 'cal-season' not in h:
             h = h.replace('</ol>', '</ol><div class="cal-season"><p>Celou sezónu ČAWA si přidejte do kalendáře v mobilu jedním kliknutím.</p><a class="cal-btn" href="assets/kalendar/souteze-cawa.ics" download>' + CAL_IC + 'Všechny soutěže (.ics)</a></div>', 1)
     # meta: OG, Twitter, canonical, JSON-LD
@@ -430,6 +562,7 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     if 'property="og:title"' not in h:
         h = h.replace('<link rel="icon"', og + '<link rel="icon"', 1)
     open(path, 'w', encoding='utf-8').write(h)
+    if fn == 'typografie.html': continue
     pri = '1.0' if fn == 'index.html' else '0.8' if not fn.startswith(('clanek-', 'vysledky-', 'klub-')) else '0.6'
     SITEMAP.append(f'  <url><loc>{url}</loc><lastmod>{TODAY}</lastmod><priority>{pri}</priority></url>')
 open(f'{OUT}/sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(SITEMAP) + '\n</urlset>\n')

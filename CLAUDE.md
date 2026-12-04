@@ -38,7 +38,8 @@ Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (
 - **Kluby:** `CLUBS` v `build_site.py` (kontakty) a `GEO` v `clubs_partners.py` (poloha na mapě).
 
 ## Rozhodnutí, která už padla (neměnit bez souhlasu)
-- Barvy: modrá `#2b50aa`, červená `#cc2229`, tmavá `#121317`. Písma Teko (nadpisy) a Inter (text), obě lokálně – **žádné Google Fonts**.
+- Barvy: modrá `#2b50aa`, červená `#cc2229`, tmavá `#121317`. Písma Teko (nadpisy) a Inter (text), obě lokálně – **žádné Google Fonts**. Velikosti a řezy podle **`TYPOGRAFIE.md`** (živá ukázka: skrytá stránka `typografie.html`, není v menu ani v sitemap).
+- Karty soutěží: na úvodu kompaktní (4 vedle sebe, odkaz „Podrobnosti“ na `souteze.html#ev-…`), na stránce Soutěže široké s plakátem vlevo.
 - Startovné: junioři 500/600 Kč, senioři 700/1000 Kč (jedna/obě ruce); členové ČAWA junioři 300/400, senioři 500/600. Kategorie 18–23 se nezmiňuje. Bez kalkulačky.
 - Rozhodčí: pořadí Kerel, Roll, …; barvy hodností EAF modře, WAF černě, ČR červeně.
 - Profily závodníků jen pro členy klubů ČAWA, reprezentanty a závodníky Challengeru. Sloučená jména (překlepy) jsou v `ALIAS` ve `features.py` – potvrzeno ČAWA.
