@@ -726,6 +726,18 @@
   @media (max-width:900px){.ch-grid{grid-template-columns:1fr}}
 
   nav>ul>li>a{white-space:nowrap}
+  /* ===== Sociální sítě v hlavičce ===== */
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .soc{display:flex;gap:6px}
+  .soc a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--paper);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s,transform .2s}
+  .soc a:hover{transform:translateY(-2px);color:#fff}
+  .soc a[aria-label*="Facebook"]:hover{background:#1877f2;border-color:#1877f2}
+  .soc a[aria-label*="Instagram"]:hover{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);border-color:#dd2a7b}
+  .soc a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  @media (min-width:1081px) and (max-width:1300px){.nav{gap:10px}nav>ul{gap:0}nav>ul>li>a{padding:8px 7px;font-size:19px}.nav-right{gap:8px}.nav-right .btn{padding:10px 14px}.brand small{font-size:10px}}
+  @media (max-width:1080px){.nav-right .btn-red{display:none}.nav-right{gap:8px}}
+  @media (max-width:400px){.soc a{width:32px;height:32px}.brand small{display:none}}
+
   /* ===== Závodníci ===== */
   .at-search{position:relative;max-width:760px;margin:0 auto 40px}
   .at-lbl{display:block;font-family:var(--head);font-size:30px;line-height:1;font-weight:600;text-transform:uppercase;margin-bottom:10px}
