@@ -457,7 +457,7 @@ page('o-asociaci.html', 'O asociaci', 'o-asociaci.html',
      links(fill(about)) +
      wrap_section('<div class="perks">' +
         ''.join(f'<a class="perk {c} reveal" href="{h}"><h3 class="t">{t}</h3><p>{d}</p></a>' for c, h, t, d in [
-            ('p-red', 'rozhodci.html', 'Rozhodčí', '16 licencovaných rozhodčích s hodnostmi WAF, EAF a ČR.'),
+            ('p-red', 'rozhodci.html', 'Rozhodčí', '23 licencovaných rozhodčích s hodnostmi WAF, EAF a ČR.'),
             ('p-blue', 'treneri.html', 'Trenéři', '18 trenérů ve všech klubech a dva reprezentační trenéři.'),
             ('p-ink', 'antidoping.html', 'Antidoping', 'Čistý sport, pravidla WADA a dopingové kontroly.'),
             ('p-blue2', 'ke-stazeni.html', 'Ke stažení', 'Pravidla, stanovy a dokumenty pro kluby, rozhodčí a trenéry.')]) +
@@ -465,7 +465,7 @@ page('o-asociaci.html', 'O asociaci', 'o-asociaci.html',
 
 ref_docs = '<div class="dl-col" style="margin-top:24px"><h4>Dokumenty pro rozhodčí</h4><a class="doc" href="https://www.armwrestling.cz/wp-content/uploads/2024/09/cawa-koncepce-rozhodci.pdf" target="_blank" rel="noopener">Koncepce vzdělávání rozhodčích <em>PDF</em></a><a class="doc" href="https://www.armwrestling.cz/wp-content/uploads/2024/09/Pravidla-a-Soutezni-rad-ceske-asociace-armwrestlingu.pdf" target="_blank" rel="noopener">Pravidla a soutěžní řád <em>PDF</em></a></div>'
 page('rozhodci.html', 'Rozhodčí', 'rozhodci.html',
-     page_head('Rozhodčí', 'Licencovaní rozhodčí soutěží ČAWA a jejich hodnosti WAF, EAF a ČR.', [('o-asociaci.html', 'O asociaci'), (None, 'Rozhodčí')], [('16 rozhodčích', 'b')]) +
+     page_head('Rozhodčí', 'Licencovaní rozhodčí soutěží ČAWA a jejich hodnosti WAF, EAF a ČR.', [('o-asociaci.html', 'O asociaci'), (None, 'Rozhodčí')], [('23 rozhodčích', 'b')]) +
      wrap_section(f'<div class="two-col"><div>{ref_card}</div><aside class="side-card"><h3>Chcete rozhodovat?</h3><p style="font-size:15px;color:var(--muted);margin-bottom:12px">Rozhodčím ČAWA se může stát plnoletá osoba registrovaná v ČAWA. Kurzy pořádá asociace, obvykle v rámci Mistrovství ČR.</p><dl><dt>Hlavní rozhodčí</dt><dd>Ivan Gregorička</dd></dl>{ref_docs}</aside></div>'))
 page('treneri.html', 'Trenéři', 'treneri.html',
      page_head('Trenéři', 'Trenéři ČAWA v klubech po celé republice. Cílem je alespoň jeden trenér v každém klubu.', [('o-asociaci.html', 'O asociaci'), (None, 'Trenéři')], [('18 trenérů', 'b')]) +
