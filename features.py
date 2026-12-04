@@ -486,9 +486,18 @@ ORG_LD = {'@context': 'https://schema.org', '@type': 'SportsOrganization', 'name
 def _ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 PAGE_IMG = {'souteze.html': 'assets/img/podivin.jpg'}
+# soubory převzaté ze starého WordPressu: stará adresa -> soubor v dokumenty/ (přidávat sem)
+OLD_FILES = {
+    '2024/09/CAWA-evidence-clenu-klubu.xlsx': 'dokumenty/CAWA-evidence-clenu-klubu.xlsx',
+}
+def _old_files(h):
+    for old, new in OLD_FILES.items():
+        h = re.sub(r'https?://(?:www\.)?armwrestling\.cz/wp-content/uploads/' + re.escape(old), new, h)
+    return h
 SITEMAP = []
 for path in sorted(glob.glob(f'{OUT}/*.html')):
     fn = os.path.basename(path); h = open(path, encoding='utf-8').read()
+    h = _old_files(h)
     # písma: Inter lokálně, z Googlu jen Teko
     h = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', h)
     h = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', h)
