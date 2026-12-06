@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Koncepce vzdělávání trenérů 2027:** po schválení VV vyexportovat PDF do `dokumenty/` a nahradit odkaz `2024/09/cawa-koncepce-treneri.pdf` (Ke stažení, Trenéři) – stačí přidat do `OLD_FILES` ve `features.py`.
+- [ ] **Koncepce vzdělávání trenérů 2027:** schválena 5. 12. 2026, PDF v `dokumenty/`, starý odkaz přepisuje `OLD_FILES` (Ke stažení, Trenéři). Připraveno.
 - [ ] **Kalendář 2027:** Břeclavská páka přesunuta na 12. 6. 2027 (šablona `EVENTS` + timeline, `EV_FULL`). MČR 2027 se započítává do Challenger Series (štítek „MČR · Challenger“, `ch:1`, popis v .ics). Na mobilu štítek v kalendáři pod názvem (dřív se ořezával).
 - [ ] **Vedení:** u Stanislava Čípa jen „Člen dozorčí rady“.
 - [ ] **Vedení:** technický ředitel soutěží Jakub Dulawa (jakub.dulawa@seznam.cz).
@@ -18,7 +18,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [x] Evidence členů klubu (převzato 4. 12., `OLD_FILES` ve `features.py`) (`2024/09/CAWA-evidence-clenu-klubu.xlsx`) – Ke stažení + články Členské příspěvky 2025/2026/2027
 - [x] Informace pro pořadatele soutěže (`2026/03/…`) – Ke stažení
 - [x] Pravidla pro pořádání MČR (`2026/03/…`) – Ke stažení
-- [ ] Koncepce vzdělávání trenérů (`2024/09/cawa-koncepce-treneri.pdf`) – Ke stažení + Trenéři
+- [x] Koncepce vzdělávání trenérů – nahrazena novou verzí (`2024/09/cawa-koncepce-treneri.pdf`) – Ke stažení + Trenéři
 - [x] Pořadí Golemova ruka 2026 levá/pravá (`2026/02/Standings-*-2026-done.pdf`) – výsledky Golem 2026
 - [ ] Pozvánka na konferenci 2024 (`2024/04/…`) – článek
 - [ ] 4 fotky z ME 2025 (`2025/06/Obrazek-WhatsApp-…`) – článek Úspěšné mistrovství Evropy

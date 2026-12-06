@@ -494,6 +494,7 @@ OLD_FILES = {
     '2026/03/Pravidla-pro-poradani-Mistrovstvi-ceske-republiky-v-Armwrestlingu.pdf': 'dokumenty/Pravidla-pro-poradani-MCR-v-Armwrestlingu.pdf',
     '2026/02/Standings-LEFT-2026-done.pdf': 'dokumenty/Golem-2026-poradi-leva.pdf',
     '2026/02/Standings-RIGHT-2026-done.pdf': 'dokumenty/Golem-2026-poradi-prava.pdf',
+    '2024/09/cawa-koncepce-treneri.pdf': 'dokumenty/Koncepce-vzdelavani-treneru-CAWA-2027.pdf',
 }
 def _old_files(h):
     for old, new in OLD_FILES.items():
