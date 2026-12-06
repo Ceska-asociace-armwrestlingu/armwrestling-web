@@ -4,6 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Koncepce vzdělávání trenérů 2027:** po schválení VV vyexportovat PDF do `dokumenty/` a nahradit odkaz `2024/09/cawa-koncepce-treneri.pdf` (Ke stažení, Trenéři) – stačí přidat do `OLD_FILES` ve `features.py`.
 - [ ] **Kalendář 2027:** Břeclavská páka přesunuta na 12. 6. 2027 (šablona `EVENTS` + timeline, `EV_FULL`). MČR 2027 se započítává do Challenger Series (štítek „MČR · Challenger“, `ch:1`, popis v .ics). Na mobilu štítek v kalendáři pod názvem (dřív se ořezával).
 - [ ] **Vedení:** u Stanislava Čípa jen „Člen dozorčí rady“.
 - [ ] **Vedení:** technický ředitel soutěží Jakub Dulawa (jakub.dulawa@seznam.cz).
