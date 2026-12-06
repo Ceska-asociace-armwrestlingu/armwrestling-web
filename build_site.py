@@ -150,6 +150,8 @@ CLUBS = [
  dict(slug='awk-frystak', name='AWK Fryšták', region='Zlínský kraj', place='Fryšták', coaches=['Václav Vaculovič', 'Ester Poláková'], cp='Ester Poláková', email=None, tel='+420 722 927 639'),
  dict(slug='armwrestling-novy-jicin', name='Armwrestling Nový Jičín', region='Moravskoslezský kraj', place='Nový Jičín', coaches=['Jaromír Bělunek'], cp='Jaromír Bělunek', email='belunek@armwrestling.cz', tel='+420 731 930 456'),
  dict(slug='awk-zivotice-u-nj', name='AWK Životice u NJ', region='Moravskoslezský kraj', place='Nový Jičín', coaches=['Jaroslav Sládek', 'Stanislav Číp'], cp='Stanislav Číp', email='stanislav.cip@seznam.cz', tel='+420 603 527 266'),
+ dict(slug='awk-cesky-tesin', name='AWK Český Těšín', region='Moravskoslezský kraj', place='Český Těšín', coaches=[], cp='Jakub Dulawa', cprole='Předseda', email='jakub.dulawa@seznam.cz', tel='+420 792 370 041', new=True),
+ dict(slug='awk-jmk', name='AWK JMK', region='Jihomoravský kraj', place='Brno', coaches=[], cp='Ján Michalov', cprole='Vedoucí', email=None, tel=None, new=True),
 ]
 for c in CLUBS: c.setdefault('rname', c['name'])
 
@@ -372,9 +374,9 @@ def club_card(c):
         if c['email']: bits.append(c['email'])
         contact = f'<div class="contact-c"><b style="display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7">Kontakt · {c["cp"]}</b>{"<br>".join(bits)}</div>'
     lab = 'Trenéři' if len(c['coaches']) > 1 else 'Trenér'
-    return f'<a class="club" href="{club_url(c["slug"])}"><span class="reg">{c["place"]} · {c["region"]}</span><h3>{c["name"]}</h3><div class="coach"><b>{lab}</b>{", ".join(c["coaches"])}{contact}</div></a>'
+    return f'<a class="club" href="{club_url(c["slug"])}"><span class="reg">{c["place"]} · {c["region"]}</span><h3>{c["name"]}</h3><div class="coach">{f'<b>{lab}</b>' + ", ".join(c["coaches"]) if c["coaches"] else ('<b>Nový klub</b>' if c.get('new') else '')}{contact}</div></a>'
 page('kluby.html', 'Kluby', 'kluby.html',
-     page_head('Kluby', '10 klubů po celé republice. Vyberte klub a podívejte se na trenéry, kontakt a výsledky jeho závodníků.', [(None, 'Kluby')], [('10 klubů', 'b')]) +
+     page_head('Kluby', f'{len(CLUBS)} klubů po celé republice. Vyberte klub a podívejte se na trenéry, kontakt a výsledky jeho závodníků.', [(None, 'Kluby')], [(f'{len(CLUBS)} klubů', 'b')]) +
      f'<section class="on-blue"><div class="wrap"><div class="clubs club-cards">{"".join(club_card(c) for c in CLUBS)}</div></div></section>')
 club_card_fn = club_card
 
@@ -392,20 +394,22 @@ for c in CLUBS:
     team_rows = ''.join(f'<tr><td><b>{rank}</b></td><td><a href="{comp_url(r["id"])}">{esc(r["n"])}</a></td><td>{r["d"]}</td></tr>' for r, rank in teams)
     main_col = f'''<div class="medals"><div class="medal-box mg"><b>{medals[0]}</b><span>1. místa</span></div><div class="medal-box ms"><b>{medals[1]}</b><span>2. místa</span></div><div class="medal-box mb"><b>{medals[2]}</b><span>3. místa</span></div></div>
       <p style="color:var(--muted);font-size:14px;margin:-12px 0 24px">Umístění závodníků klubu na stupních vítězů v soutěžích ČAWA 2025–2026.</p>'''
+    if c.get('new') and not sum(medals):
+        main_col = '<h2 class="t" style="font-size:36px;margin-bottom:12px">Nový klub ČAWA</h2><p>Klub se právě zakládá. Chcete trénovat? Ozvěte se přímo klubu – kontakt najdete vedle.</p>'
     if team_rows:
         main_col += f'<h2 class="t" style="font-size:36px;margin-bottom:12px">Hodnocení klubů</h2><div class="tbl-scroll" style="margin-bottom:28px"><table class="pod-list"><thead><tr><th>Místo</th><th>Soutěž</th><th>Zveřejněno</th></tr></thead><tbody>{team_rows}</tbody></table></div>'
     if rows:
         main_col += f'<h2 class="t" style="font-size:36px;margin-bottom:12px">Stupně vítězů</h2><div class="tbl-scroll"><table class="pod-list"><thead><tr><th></th><th>Závodník</th><th>Kategorie</th><th>Soutěž</th></tr></thead><tbody>{rows}</tbody></table></div>'
-    else:
+    elif not c.get('new'):
         main_col += '<p>Ve zpracovaných výsledcích zatím klub nemá umístění na stupních vítězů.</p>'
-    dl = f'<dt>Místo</dt><dd>{c["place"]}, {c["region"]}</dd><dt>{"Trenéři" if len(c["coaches"])>1 else "Trenér"}</dt><dd>{"<br>".join(c["coaches"])}</dd>'
-    if c['cp']: dl += f'<dt>Kontaktní osoba</dt><dd>{c["cp"]}</dd>'
+    dl = f'<dt>Místo</dt><dd>{c["place"]}, {c["region"]}</dd>' + (f'<dt>{"Trenéři" if len(c["coaches"])>1 else "Trenér"}</dt><dd>{"<br>".join(c["coaches"])}</dd>' if c["coaches"] else '')
+    if c['cp']: dl += f'<dt>{c.get("cprole", "Kontaktní osoba")}</dt><dd>{c["cp"]}</dd>'
     if c['tel']: dl += f'<dt>Telefon</dt><dd><a href="tel:{c["tel"].replace(" ","")}">{c["tel"]}</a></dd>'
     if c['email']: dl += f'<dt>E-mail</dt><dd><a href="mailto:{c["email"]}">{c["email"]}</a></dd>'
-    if not c['cp']: dl += '<dt>Kontakt</dt><dd><a href="mailto:info@armwrestling.cz">info@armwrestling.cz</a></dd>'
+    if not c['cp'] or not (c['tel'] or c['email']): dl += '<dt>Kontakt</dt><dd><a href="mailto:info@armwrestling.cz">info@armwrestling.cz</a></dd>'
     side = f'<aside class="side-card"><h3>Kontakt na klub</h3><dl>{dl}</dl><a class="btn btn-red" style="margin-top:18px" href="clenstvi.html">Chci začít trénovat →</a></aside>'
     page(club_url(c['slug']), c['name'], 'kluby.html',
-         page_head(c['name'], f'{c["place"]} · {c["region"]}', [('kluby.html', 'Kluby'), (None, c['name'])], [(f'{sum(medals)}× na stupních vítězů', 'r')]) +
+         page_head(c['name'], f'{c["place"]} · {c["region"]}', [('kluby.html', 'Kluby'), (None, c['name'])], [('Nový klub', 'b')] if c.get('new') and not sum(medals) else [(f'{sum(medals)}× na stupních vítězů', 'r')]) +
          wrap_section(f'<div class="two-col"><div>{main_col}</div>{side}</div>'))
 
 # ---------- 5) NOVINKY ----------

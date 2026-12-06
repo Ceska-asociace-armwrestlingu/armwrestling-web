@@ -45,9 +45,11 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
+"klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
 "klub-awk-hradec-kralove.html",
+"klub-awk-jmk.html",
 "klub-awk-kostice.html",
 "klub-awk-podivin.html",
 "klub-awk-sokol-praha-liben.html",
@@ -118,9 +120,11 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
+"klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
 "klub-awk-hradec-kralove.html",
+"klub-awk-jmk.html",
 "klub-awk-kostice.html",
 "klub-awk-podivin.html",
 "klub-awk-sokol-praha-liben.html",
@@ -191,9 +195,11 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
+"klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
 "klub-awk-hradec-kralove.html",
+"klub-awk-jmk.html",
 "klub-awk-kostice.html",
 "klub-awk-podivin.html",
 "klub-awk-sokol-praha-liben.html",
@@ -264,9 +270,11 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
+"klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
 "klub-awk-hradec-kralove.html",
+"klub-awk-jmk.html",
 "klub-awk-kostice.html",
 "klub-awk-podivin.html",
 "klub-awk-sokol-praha-liben.html",
@@ -379,9 +387,11 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
+"klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
 "klub-awk-hradec-kralove.html",
+"klub-awk-jmk.html",
 "klub-awk-kostice.html",
 "klub-awk-podivin.html",
 "klub-awk-sokol-praha-liben.html",
@@ -452,9 +462,11 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
+"klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
 "klub-awk-hradec-kralove.html",
+"klub-awk-jmk.html",
 "klub-awk-kostice.html",
 "klub-awk-podivin.html",
 "klub-awk-sokol-praha-liben.html",
@@ -702,21 +714,15 @@
 "https://www.armwrestling.cz/ke-stazeni.html": [
 "ke-stazeni.html"
 ],
-"https://www.armwrestling.cz/wp-content/uploads/2024/10/CAWA-STANOVY-2024.pdf": [
-"ke-stazeni.html"
-],
-"https://www.armwrestling.cz/wp-content/uploads/2026/03/Informace-pro-poradatele-souteze-v-Armwrestlingu.pdf": [
-"ke-stazeni.html"
-],
-"https://www.armwrestling.cz/wp-content/uploads/2026/03/Pravidla-pro-poradani-Mistrovstvi-ceske-republiky-v-Armwrestlingu.pdf": [
-"ke-stazeni.html"
-],
 "https://www.armwrestling.cz/wp-content/uploads/2024/09/cawa-koncepce-treneri.pdf": [
 "ke-stazeni.html",
 "treneri.html"
 ],
 "https://www.armwrestling.cz/klub-armwrestling-novy-jicin.html": [
 "klub-armwrestling-novy-jicin.html"
+],
+"https://www.armwrestling.cz/klub-awk-cesky-tesin.html": [
+"klub-awk-cesky-tesin.html"
 ],
 "https://www.armwrestling.cz/klub-awk-dolni-bousov.html": [
 "klub-awk-dolni-bousov.html"
@@ -726,6 +732,9 @@
 ],
 "https://www.armwrestling.cz/klub-awk-hradec-kralove.html": [
 "klub-awk-hradec-kralove.html"
+],
+"https://www.armwrestling.cz/klub-awk-jmk.html": [
+"klub-awk-jmk.html"
 ],
 "https://www.armwrestling.cz/klub-awk-kostice.html": [
 "klub-awk-kostice.html"
@@ -794,12 +803,6 @@
 "vysledky-evls.html"
 ],
 "https://www.armwrestling.cz/vysledky-golem26.html": [
-"vysledky-golem26.html"
-],
-"https://www.armwrestling.cz/wp-content/uploads/2026/02/Standings-LEFT-2026-done.pdf": [
-"vysledky-golem26.html"
-],
-"https://www.armwrestling.cz/wp-content/uploads/2026/02/Standings-RIGHT-2026-done.pdf": [
 "vysledky-golem26.html"
 ],
 "https://www.armwrestling.cz/vysledky-malin.html": [

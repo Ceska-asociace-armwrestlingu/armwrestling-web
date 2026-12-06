@@ -489,11 +489,20 @@ PAGE_IMG = {'souteze.html': 'assets/img/podivin.jpg'}
 # soubory převzaté ze starého WordPressu: stará adresa -> soubor v dokumenty/ (přidávat sem)
 OLD_FILES = {
     '2024/09/CAWA-evidence-clenu-klubu.xlsx': 'dokumenty/CAWA-evidence-clenu-klubu.xlsx',
+    '2024/10/CAWA-STANOVY-2024.pdf': 'dokumenty/CAWA-STANOVY-2024.pdf',
+    '2026/03/Informace-pro-poradatele-souteze-v-Armwrestlingu.pdf': 'dokumenty/Informace-pro-poradatele-souteze-v-Armwrestlingu.pdf',
+    '2026/03/Pravidla-pro-poradani-Mistrovstvi-ceske-republiky-v-Armwrestlingu.pdf': 'dokumenty/Pravidla-pro-poradani-MCR-v-Armwrestlingu.pdf',
+    '2026/02/Standings-LEFT-2026-done.pdf': 'dokumenty/Golem-2026-poradi-leva.pdf',
+    '2026/02/Standings-RIGHT-2026-done.pdf': 'dokumenty/Golem-2026-poradi-prava.pdf',
 }
 def _old_files(h):
     for old, new in OLD_FILES.items():
         h = re.sub(r'https?://(?:www\.)?armwrestling\.cz/wp-content/uploads/' + re.escape(old), new, h)
     return h
+# totéž v assets/results.js
+_rj = f'{OUT}/assets/results.js'
+if os.path.exists(_rj):
+    open(_rj, 'w', encoding='utf-8').write(_old_files(open(_rj, encoding='utf-8').read()))
 SITEMAP = []
 for path in sorted(glob.glob(f'{OUT}/*.html')):
     fn = os.path.basename(path); h = open(path, encoding='utf-8').read()
