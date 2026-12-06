@@ -264,8 +264,8 @@ EV_FULL = [  # název, start ISO, konec ISO, místo, popis, slug
  ('Velká cena Podivína v páce', '2027-01-16T09:30:00+01:00', '2027-01-16T18:00:00+01:00', 'Sportovní hala Podivín', 'ČAWA Challenger Series. Registrace a vážení 9:30–11:30, finále 16:30–18:00.', 'podivin-2027'),
  ('Golemova ruka 2027', '2027-02-13T10:00:00+01:00', '2027-02-13T19:00:00+01:00', 'Orea Congress Hotel, Brno', "26. Golem's Hand. ČAWA Challenger Series.", 'golemova-ruka-2027'),
  ('Visegrad GP', '2027-03-20T10:00:00+01:00', '2027-03-20T18:00:00+01:00', 'Ajka, Maďarsko', 'Mezinárodní soutěž.', 'visegrad-gp-2027'),
- ('Mistrovství České republiky v armwrestlingu', '2027-04-03T10:00:00+02:00', '2027-04-03T18:00:00+02:00', 'Praha', 'Mistrovství ČR 2027.', 'mcr-2027'),
- ('Břeclavská páka', '2027-06-26T10:00:00+02:00', '2027-06-26T18:00:00+02:00', 'Břeclav', 'ČAWA Challenger Series.', 'breclavska-paka-2027'),
+ ('Mistrovství České republiky v armwrestlingu', '2027-04-03T10:00:00+02:00', '2027-04-03T18:00:00+02:00', 'Praha', 'Mistrovství ČR 2027. ČAWA Challenger Series.', 'mcr-2027'),
+ ('Břeclavská páka', '2027-06-12T10:00:00+02:00', '2027-06-12T18:00:00+02:00', 'Břeclav', 'ČAWA Challenger Series.', 'breclavska-paka-2027'),
 ]
 def _ics_dt(iso):
     d = _dt.datetime.fromisoformat(iso).astimezone(_dt.timezone.utc); return d.strftime('%Y%m%dT%H%M%SZ')

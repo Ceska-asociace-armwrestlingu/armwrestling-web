@@ -4,6 +4,8 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Kalendář 2027:** Břeclavská páka přesunuta na 12. 6. 2027 (šablona `EVENTS` + timeline, `EV_FULL`). MČR 2027 se započítává do Challenger Series (štítek „MČR · Challenger“, `ch:1`, popis v .ics). Na mobilu štítek v kalendáři pod názvem (dřív se ořezával).
+- [ ] **Vedení:** u Stanislava Čípa jen „Člen dozorčí rady“.
 - [ ] **Vedení:** technický ředitel soutěží Jakub Dulawa (jakub.dulawa@seznam.cz).
 - [ ] **Nové kluby:** AWK Český Těšín (předseda Jakub Dulawa, +420 792 370 041, jakub.dulawa@seznam.cz) a AWK JMK (Brno, vedoucí Ján Michalov – další údaje dodá ČAWA). Počet klubů 12. Nové kluby mají `new=True` (stránka „Nový klub“ místo prázdných medailí).
 - [ ] **Soubory ze starého webu převzaté 6. 12.:** Stanovy 2024, Informace pro pořadatele, Pravidla pro pořádání MČR, pořadí Golemova ruka 2026 (levá/pravá) – v `dokumenty/`, odkazy přepisuje `OLD_FILES` ve `features.py`.
