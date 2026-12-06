@@ -4,13 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Koncepce vzdělávání trenérů 2027:** schválena 5. 12. 2026, PDF v `dokumenty/`, starý odkaz přepisuje `OLD_FILES` (Ke stažení, Trenéři). Připraveno.
-- [ ] **Kalendář 2027:** Břeclavská páka přesunuta na 12. 6. 2027 (šablona `EVENTS` + timeline, `EV_FULL`). MČR 2027 se započítává do Challenger Series (štítek „MČR · Challenger“, `ch:1`, popis v .ics). Na mobilu štítek v kalendáři pod názvem (dřív se ořezával).
-- [ ] **Vedení:** u Stanislava Čípa jen „Člen dozorčí rady“.
-- [ ] **Vedení:** technický ředitel soutěží Jakub Dulawa (jakub.dulawa@seznam.cz).
-- [ ] **Nové kluby:** AWK Český Těšín (předseda Jakub Dulawa, +420 792 370 041, jakub.dulawa@seznam.cz) a AWK JMK (Brno, vedoucí Ján Michalov – další údaje dodá ČAWA). Počet klubů 12. Nové kluby mají `new=True` (stránka „Nový klub“ místo prázdných medailí).
-- [ ] **Soubory ze starého webu převzaté 6. 12.:** Stanovy 2024, Informace pro pořadatele, Pravidla pro pořádání MČR, pořadí Golemova ruka 2026 (levá/pravá) – v `dokumenty/`, odkazy přepisuje `OLD_FILES` ve `features.py`.
-- [ ] **Soutěžní řád ČAWA 2027:** PDF je v `dokumenty/Soutezni-rad-CAWA-2027.pdf` a odkazy v Ke stažení i u rozhodčích jsou přepsané (zdroje hotové, čeká na zveřejnění). Starý PDF z roku 2024 se ruší (pravidla zápasu = pravidla WAF 2026).
+(nic)
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
@@ -25,5 +19,6 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [ ] Logo Jihomoravského kraje (`2022/06/…`) – článek MČR 2022
 
 ## Hotovo
+- 6. 12. 2026: soutěžní řád 2027 (pravidla zápasu = WAF, starý PDF 2024 zrušen), koncepce trenérů 2027, technický ředitel Jakub Dulawa ve vedení (Číp jen DR), nové kluby AWK Český Těšín a AWK JMK (12 klubů), převzaté dokumenty ze starého webu (Stanovy, Evidence členů, Informace pro pořadatele, Pravidla MČR, pořadí Golem 2026), Břeclavská páka 12. 6. 2027, MČR 2027 v Challengeru, štítky kalendáře na mobilu.
 - 4. 12. 2026 (2): klidnější karta antidopingového trestu, Pravidla WAF 2026 a nová Koncepce vzdělávání rozhodčích (2027) v `dokumenty/`, technický ředitel Jakub Dulawa, 7 nových rozhodčích (23 celkem).
 - 4. 12. 2026: jednotná typografie, nové karty soutěží, EAF/WAF a sociální sítě v liště, obrázky WebP.

@@ -522,6 +522,7 @@
     section{padding:72px 0}
   }
   @media (max-width:600px){
+    .timeline li{grid-template-columns:64px 1fr;row-gap:8px}.timeline li .cs{grid-column:2;justify-self:start}
     .news,.comp,.cats,.dl,.contact{grid-template-columns:1fr}
     .post.feat{grid-column:auto}
     .upcoming .ev{grid-template-columns:1fr}
