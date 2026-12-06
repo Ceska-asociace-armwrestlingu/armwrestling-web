@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-(nic)
+- [ ] **Můj první závod:** odebráno startovné a přepínač členství (startovné určují propozice každé soutěže). Upraven i text odkazu na stránce Soutěže.
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:

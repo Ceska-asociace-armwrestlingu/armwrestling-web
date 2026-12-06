@@ -22,7 +22,7 @@ Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (
 | `posts_lib.py` | Načtení a čištění článků z exportu WordPressu (`data/posts.json`), převod výsledků na tabulky. |
 | `antidoping_ext.py` | Rozšíření stránky Antidoping: **aktuální tresty (`SANCTIONS`)**, záložky „Co dělat, když…“, novinky Kodexu 2027, nástroje. |
 | `features.py` | Profily závodníků, kalendář .ics (`EV_FULL`), OG/sdílení, JSON-LD, sitemap, lokální písma, převod plakátů a loga do WebP (na stránkách se používá WebP, pro sdílení zůstává JPG/PNG). Na konci post-processing všech stránek. |
-| `prvni_zavod.py` | Stránka „Můj první závod“ (kategorie, startovné, průběh závodu). Nejbližší soutěž bere z `const EVENTS`, startovné je v JS (při změně startovného upravit i tady). |
+| `prvni_zavod.py` | Stránka „Můj první závod“ (věková kategorie, průběh závodu, co si vzít). Nejbližší soutěž bere z `const EVENTS`. Startovné neuvádí. |
 | `clubs_partners.py` | Mapa klubů (`GEO` souřadnice), „Jak začít“, stránka Partneři (`OFFER`). |
 | `results.json` | Strukturované výsledky soutěží (generuje `build_results.py` z `results_data.txt`). |
 | `data/posts.json` | Export článků z původního WordPressu (wp-json). |
@@ -45,7 +45,7 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 ## Rozhodnutí, která už padla (neměnit bez souhlasu)
 - Barvy: modrá `#2b50aa`, červená `#cc2229`, tmavá `#121317`. Písma Teko (nadpisy) a Inter (text), obě lokálně – **žádné Google Fonts**. Velikosti a řezy podle **`TYPOGRAFIE.md`** (živá ukázka: skrytá stránka `typografie.html`, není v menu ani v sitemap).
 - Karty soutěží: na úvodu kompaktní (4 vedle sebe, odkaz „Podrobnosti“ na `souteze.html#ev-…`), na stránce Soutěže široké s plakátem vlevo.
-- Startovné: junioři 500/600 Kč, senioři 700/1000 Kč (jedna/obě ruce); členové ČAWA junioři 300/400, senioři 500/600. Kategorie 18–23 se nezmiňuje. Samostatná kalkulačka startovného ne; startovné ukazuje jen stránka Můj první závod (schváleno ČAWA 6. 12. 2026).
+- Startovné: junioři 500/600 Kč, senioři 700/1000 Kč (jedna/obě ruce); členové ČAWA junioři 300/400, senioři 500/600. Kategorie 18–23 se nezmiňuje. Bez kalkulačky. Stránka Můj první závod startovné **neuvádí** – určuje se v propozicích každé soutěže (přání ČAWA 6. 12. 2026).
 - Rozhodčí: pořadí Kerel, Roll, …; barvy hodností EAF modře, WAF černě, ČR červeně.
 - Profily závodníků jen pro členy klubů ČAWA, reprezentanty a závodníky Challengeru. Sloučená jména (překlepy) jsou v `ALIAS` ve `features.py` – potvrzeno ČAWA.
 - AWK Kostice: kontakt Miroslav Kamba, kambamira@gmail.com. Šumavský Medvěd na mapě u Klatov.

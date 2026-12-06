@@ -1,4 +1,5 @@
 # Stránka „Můj první závod“ (prvni-zavod.html): kde budu startovat + jak závod probíhá.
+# Startovné se tu záměrně neuvádí – určuje se pro každou soutěž v propozicích (přání ČAWA 6. 12. 2026).
 # Spouští se z build_site.py (sdílený namespace: T, page, page_head, wrap_section, json, re).
 # Nejbližší soutěž se bere z `const EVENTS` v šabloně, nic se tu nepíše ručně.
 
@@ -14,7 +15,7 @@ _PZ_EVENTS = json.dumps([e for e in _events_from_template() if not re.search(r's
 
 _PZ_CSS = '''<style>
 .pz-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 18px 40px rgba(18,19,23,.06)}
-.pz-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pz-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pz-form label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .pz-form input{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;background:var(--paper)}
 .pz-form input:focus{outline:2px solid var(--blue);outline-offset:1px}
@@ -22,7 +23,7 @@ _PZ_CSS = '''<style>
 .pz-seg button{flex:1;border:0;background:none;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;color:var(--muted)}
 .pz-seg button.on{background:var(--blue);color:#fff}
 .pz-err{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
-.pz-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.pz-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
 .pz-res div{background:var(--paper);border-radius:12px;padding:16px 18px}
 .pz-res span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .pz-res b{display:block;font-family:var(--head);font-size:34px;line-height:1.05;font-weight:600;margin-top:4px}
@@ -40,7 +41,7 @@ _PZ_CSS = '''<style>
 .pz-check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:820px}
 .pz-check label{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600;cursor:pointer}
 .pz-check input{width:20px;height:20px;accent-color:var(--blue)}
-@media (max-width:900px){.pz-form{grid-template-columns:repeat(2,minmax(0,1fr))}.pz-res{grid-template-columns:1fr}.pz-check{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.pz-form{grid-template-columns:repeat(2,minmax(0,1fr))}.pz-form>div:first-child{grid-column:1/-1}.pz-res{grid-template-columns:1fr}.pz-check{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.pz-card{padding:20px}.pz-check{grid-template-columns:1fr}.pz-next .btn{margin-left:0;width:100%;justify-content:center}.pz-steps li{grid-template-columns:40px minmax(0,1fr);padding:16px}.pz-steps li::before{width:40px;height:40px;font-size:24px}}
 </style>'''
 
@@ -49,17 +50,15 @@ _PZ_FINDER = '''<div class="pz-card" id="kategorie">
     <div><label>Pohlaví</label><div class="pz-seg" id="pzSx"><button type="button" class="on" data-v="m">Muž</button><button type="button" data-v="z">Žena</button></div></div>
     <div><label for="pzYr">Rok narození</label><input id="pzYr" type="number" inputmode="numeric" placeholder="2001" min="1930" max="2025"></div>
     <div><label for="pzWt">Váha (kg)</label><input id="pzWt" type="number" inputmode="decimal" placeholder="82" min="25" max="250"></div>
-    <div><label>Člen ČAWA</label><div class="pz-seg" id="pzMb"><button type="button" data-v="1">Ano</button><button type="button" class="on" data-v="0">Ne</button></div></div>
   </div>
   <p class="pz-err" id="pzErr" aria-live="polite"></p>
   <div class="pz-res" id="pzRes" hidden>
     <div><span>Věková kategorie</span><b id="pzCat">–</b><small id="pzCat2"></small></div>
     <div><span>Váhová kategorie</span><b id="pzW">–</b><small>podle propozic soutěže</small></div>
-    <div><span>Startovné</span><b id="pzFee">–</b><small id="pzFee2"></small></div>
   </div>
   <p class="pz-note" id="pzNote"></p>
   <div class="pz-next" id="pzNext" hidden></div>
-  <p class="pz-note" style="font-size:13px">Věk se počítá podle roku narození. Váhové kategorie i přesné startovné vždy uvádějí propozice soutěže.</p>
+  <p class="pz-note" style="font-size:13px">Věk se počítá podle roku narození. Váhové kategorie a startovné vždy uvádějí propozice soutěže.</p>
 </div>'''
 
 _PZ_STEPS = '''<ol class="pz-steps">
@@ -84,10 +83,10 @@ _PZ_JS = '''<script>
 (function(){
 const EV=''' + _PZ_EVENTS + ''';
 const MON=['LED','ÚNO','BŘE','DUB','KVĚ','ČVN','ČVC','SRP','ZÁŘ','ŘÍJ','LIS','PRO'];
-let sx='m',mb='0';
+let sx='m';
 const $=id=>document.getElementById(id);
 function seg(id,set){document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');set(b.dataset.v);calc();}));}
-seg('pzSx',v=>sx=v);seg('pzMb',v=>mb=v);
+seg('pzSx',v=>sx=v);
 function next(){const now=Date.now();return EV.find(e=>new Date(e.d).getTime()>now);}
 function calc(){
   const yv=$('pzYr').value,wv=$('pzWt').value,y=+yv,w=+wv,err=$('pzErr');
@@ -96,17 +95,14 @@ function calc(){
   if(!w||w<25||w>250){err.textContent='Zadejte svou váhu v kilogramech.';$('pzRes').hidden=true;return;}
   err.textContent='';
   const ev=next(),season=ev?new Date(ev.d).getFullYear():new Date().getFullYear(),a=season-y;
-  let c,c2='',note='',jr=a<=18;
+  let c,c2='',note='';
   if(a<=15){c='U15';c2='nejmladší kategorie';note='Potřebujete písemný souhlas zákonného zástupce.';}
   else if(a<=18){c='U18';c2='junioři';note='Junior může startovat i mezi dospělými, pokud to propozice dovolí.';}
   else if(a>=40&&sx==='m'){c='Masters';c2='nebo muži';note='Masters může startovat i v kategorii mužů.';}
   else{c=sx==='m'?'Muži':'Ženy';c2='senioři';}
   $('pzCat').textContent=c;$('pzCat2').textContent=c2+' · v sezóně '+season+' vám bude '+a;
   $('pzW').textContent=(Math.round(w*10)/10).toLocaleString('cs-CZ')+' kg';
-  const f=jr?(mb==='1'?[300,400]:[500,600]):(mb==='1'?[500,600]:[700,1000]);
-  $('pzFee').textContent=f[0].toLocaleString('cs-CZ')+' Kč';
-  $('pzFee2').textContent='jedna ruka · obě ruce '+f[1].toLocaleString('cs-CZ')+' Kč';
-  $('pzNote').innerHTML=note+(mb==='0'?' <a href="clenstvi.html" style="color:var(--blue);font-weight:600">Členům ČAWA startovné vychází levněji →</a>':'');
+  $('pzNote').textContent=note;
   $('pzRes').hidden=false;
   if(ev){const d=new Date(ev.d);const nx=$('pzNext');nx.hidden=false;nx.innerHTML='';
     const dd=document.createElement('div');dd.className='d';dd.textContent=d.getDate();const sm=document.createElement('small');sm.textContent=MON[d.getMonth()];dd.appendChild(sm);
@@ -128,4 +124,4 @@ page('prvni-zavod.html', 'Můj první závod', 'souteze.html',
      wrap_section('<div class="sec-head"><div class="sec-title"><h2>Co si vzít</h2></div></div>' + _PZ_CHECK +
                   '<div class="hero-actions" style="margin-top:28px"><a class="btn btn-red" href="souteze.html">Kalendář soutěží →</a><a class="btn btn-blue" href="kluby.html">Najít klub a začít trénovat</a></div>', 'on-white') +
      _PZ_JS,
-     desc='Jak se přihlásit na první armwrestlingový závod: věková kategorie, startovné, vážení, průběh zápasu a co si vzít.')
+     desc='Jak na první armwrestlingový závod: věková kategorie, registrace, vážení, průběh zápasu a co si vzít.')
