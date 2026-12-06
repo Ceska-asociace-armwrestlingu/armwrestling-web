@@ -38,6 +38,9 @@ Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (
 - **Antidoping – nový trest:** přidat do `SANCTIONS` v `antidoping_ext.py` (jméno, soutěž, místo, datum kontroly, délka, start, until, odkaz na oznámení). **Nezveřejňovat nalezené látky** (přání ČAWA). Karta po skončení trestu automaticky zmizí.
 - **Kluby:** `CLUBS` v `build_site.py` (kontakty) a `GEO` v `clubs_partners.py` (poloha na mapě).
 
+## Počty na webu
+Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site.py` je spočítá z `CLUBS` a ze seznamů rozhodčích/trenérů v šabloně (`N_REF`, `N_TR`). Stačí přidat/odebrat záznam.
+
 ## Rozhodnutí, která už padla (neměnit bez souhlasu)
 - Barvy: modrá `#2b50aa`, červená `#cc2229`, tmavá `#121317`. Písma Teko (nadpisy) a Inter (text), obě lokálně – **žádné Google Fonts**. Velikosti a řezy podle **`TYPOGRAFIE.md`** (živá ukázka: skrytá stránka `typografie.html`, není v menu ani v sitemap).
 - Karty soutěží: na úvodu kompaktní (4 vedle sebe, odkaz „Podrobnosti“ na `souteze.html#ev-…`), na stránce Soutěže široké s plakátem vlevo.

@@ -153,6 +153,18 @@ CLUBS = [
  dict(slug='awk-cesky-tesin', name='AWK Český Těšín', region='Moravskoslezský kraj', place='Český Těšín', coaches=[], cp='Jakub Dulawa', cprole='Předseda', email='jakub.dulawa@seznam.cz', tel='+420 792 370 041', new=True),
  dict(slug='awk-jmk', name='AWK JMK', region='Jihomoravský kraj', place='Brno', coaches=[], cp='Ján Michalov', cprole='Vedoucí', email=None, tel=None, new=True),
 ]
+# počty klubů v šabloně podle CLUBS (ať se nemusí přepisovat ručně)
+T = re.sub(r'<b>\d+</b><span>registrovaných klubů', f'<b>{len(CLUBS)}</b><span>registrovaných klubů', T)
+T = re.sub(r'spojujeme \d+ klubů', f'spojujeme {len(CLUBS)} klubů', T)
+T = re.sub(r'<h2>\d+ klubů</h2>', f'<h2>{len(CLUBS)} klubů</h2>', T)
+# počty rozhodčích a trenérů se spočítají ze seznamů v šabloně
+_ref = T[T.index('id="rozhodci"'):T.index('id="treneri"')]
+N_REF = _ref.count('<li>') + sum(1 for b in re.findall(r'<div class="lead-p[^"]*">.*?</div>', _ref) if 'Technický ředitel' not in b)  # hlavní rozhodčí + seznam
+_tr = T[T.index('id="treneri"'):]
+_tr = _tr[:_tr.index('</ul>')]
+N_TR = _tr.count('<li>') + _tr.count('class="lead-p')
+T = re.sub(r'<b>\d+</b><span>trenérů', f'<b>{N_TR}</b><span>trenérů', T)
+T = re.sub(r'<b>\d+</b><span>licencovaných rozhodčích', f'<b>{N_REF}</b><span>licencovaných rozhodčích', T)
 for c in CLUBS: c.setdefault('rname', c['name'])
 
 # ---------- příspěvky z WordPress exportu ----------
@@ -463,18 +475,18 @@ page('o-asociaci.html', 'O asociaci', 'o-asociaci.html',
      links(fill(about)) +
      wrap_section('<div class="perks">' +
         ''.join(f'<a class="perk {c} reveal" href="{h}"><h3 class="t">{t}</h3><p>{d}</p></a>' for c, h, t, d in [
-            ('p-red', 'rozhodci.html', 'Rozhodčí', '23 licencovaných rozhodčích s hodnostmi WAF, EAF a ČR.'),
-            ('p-blue', 'treneri.html', 'Trenéři', '18 trenérů ve všech klubech a dva reprezentační trenéři.'),
+            ('p-red', 'rozhodci.html', 'Rozhodčí', f'{N_REF} licencovaných rozhodčích s hodnostmi WAF, EAF a ČR.'),
+            ('p-blue', 'treneri.html', 'Trenéři', f'{N_TR} trenérů v klubech po celé republice včetně reprezentačních.'),
             ('p-ink', 'antidoping.html', 'Antidoping', 'Čistý sport, pravidla WADA a dopingové kontroly.'),
             ('p-blue2', 'ke-stazeni.html', 'Ke stažení', 'Pravidla, stanovy a dokumenty pro kluby, rozhodčí a trenéry.')]) +
         '</div>', 'on-white'))
 
 ref_docs = '<div class="dl-col" style="margin-top:24px"><h4>Dokumenty pro rozhodčí</h4><a class="doc" href="dokumenty/Koncepce-vzdelavani-rozhodcich-CAWA-2027.pdf" target="_blank" rel="noopener">Koncepce vzdělávání rozhodčích <em>PDF</em></a><a class="doc" href="dokumenty/Soutezni-rad-CAWA-2027.pdf" target="_blank" rel="noopener">Soutěžní řád ČAWA (od 1. 1. 2027) <em>PDF</em></a><a class="doc" href="dokumenty/2026_WAF_Rules.pdf" target="_blank" rel="noopener">Pravidla WAF 2026 (anglicky) <em>PDF</em></a></div>'
 page('rozhodci.html', 'Rozhodčí', 'rozhodci.html',
-     page_head('Rozhodčí', 'Licencovaní rozhodčí soutěží ČAWA a jejich hodnosti WAF, EAF a ČR.', [('o-asociaci.html', 'O asociaci'), (None, 'Rozhodčí')], [('23 rozhodčích', 'b')]) +
+     page_head('Rozhodčí', 'Licencovaní rozhodčí soutěží ČAWA a jejich hodnosti WAF, EAF a ČR.', [('o-asociaci.html', 'O asociaci'), (None, 'Rozhodčí')], [(f'{N_REF} rozhodčích', 'b')]) +
      wrap_section(f'<div class="two-col"><div>{ref_card}</div><aside class="side-card"><h3>Chcete rozhodovat?</h3><p style="font-size:15px;color:var(--muted);margin-bottom:12px">Rozhodčím ČAWA se může stát plnoletá osoba registrovaná v ČAWA. Kurzy pořádá asociace, obvykle v rámci Mistrovství ČR.</p><dl><dt>Hlavní rozhodčí</dt><dd>Ivan Gregorička</dd></dl>{ref_docs}</aside></div>'))
 page('treneri.html', 'Trenéři', 'treneri.html',
-     page_head('Trenéři', 'Trenéři ČAWA v klubech po celé republice. Cílem je alespoň jeden trenér v každém klubu.', [('o-asociaci.html', 'O asociaci'), (None, 'Trenéři')], [('18 trenérů', 'b')]) +
+     page_head('Trenéři', 'Trenéři ČAWA v klubech po celé republice. Cílem je alespoň jeden trenér v každém klubu.', [('o-asociaci.html', 'O asociaci'), (None, 'Trenéři')], [(f'{N_TR} trenérů', 'b')]) +
      wrap_section(f'<div class="two-col"><div>{coach_card}</div><aside class="side-card"><h3>Reprezentace</h3><dl><dt>Reprezentační trenér</dt><dd>Martin Minarovič</dd><dt>Trenér juniorské reprezentace</dt><dd>Jaroslav Sládek</dd></dl><div class="dl-col" style="margin-top:24px"><h4>Pro trenéry</h4><a class="doc" href="https://www.armwrestling.cz/wp-content/uploads/2024/09/cawa-koncepce-treneri.pdf" target="_blank" rel="noopener">Koncepce vzdělávání trenérů <em>PDF</em></a></div></aside></div>'))
 exec(open('antidoping_ext.py', encoding='utf-8').read())
 with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(AD_CSS)
