@@ -4,6 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Mobil – hlavička přetékala na iPhonech 402–620 px (iPhone 17 Pro):** podnadpis „Česká asociace armwrestlingu“ v hlavičce se schová do 620 px (dřív jen do 400 px), takže se vejde menu. Kontrola `qa/gfx.py` nově testuje i 360, 402, 440 a 1024 px a hlídá přesah libovolného prvku.
 - [ ] **Mobil (Safari/iPhone):** pojistky proti „širší stránce“ – `overflow-x:clip` na html/body, vypnuté zvětšování textu (`text-size-adjust`), formulářová pole 16 px (iPhone jinak při klepnutí přiblíží stránku), obrázky max. na šířku.
 - [ ] **Můj první závod:** odebráno startovné a přepínač členství (startovné určují propozice každé soutěže). Upraven i text odkazu na stránce Soutěže.
 

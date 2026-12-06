@@ -10,7 +10,7 @@ Statický web České asociace armwrestlingu (ČAWA). Bez WordPressu a bez datab
 pip install openpyxl fonttools pillow      # jednorázově
 python3 build_site.py                       # vytvoří site/ (70 stránek)
 python3 qa/audit.py                         # odkazy, kotvy, titulky
-python3 qa/gfx.py                           # přetečení a chyby JS na 1360/768/390 px (potřebuje Playwright + Chrome)
+python3 qa/gfx.py                           # přetečení a chyby JS na 1360/1024/768/440/402/390/360 px (potřebuje Playwright + Chrome)
 ```
 Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (jediné povolené hlášení: „nenačtený obrázek null“ = skrytý lightbox).
 

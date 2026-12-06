@@ -150,7 +150,7 @@ AT_CSS = '''
   @media (max-width:560px){.fed{display:none}}
   @media (min-width:1081px) and (max-width:1300px){.nav{gap:10px}nav>ul{gap:0}nav>ul>li>a{padding:8px 7px;font-size:19px}.nav-right{gap:8px}.nav-right .btn{padding:10px 14px}.brand small{font-size:10px}}
   @media (max-width:1080px){.nav-right .btn-red{display:none}.nav-right{gap:8px}}
-  @media (max-width:400px){.soc a{width:32px;height:32px}.brand small{display:none}}
+  @media (max-width:400px){.soc a{width:32px;height:32px}}@media (max-width:620px){.brand small{display:none}}
 
   /* ===== Závodníci ===== */
   .at-search{position:relative;max-width:760px;margin:0 auto 40px}

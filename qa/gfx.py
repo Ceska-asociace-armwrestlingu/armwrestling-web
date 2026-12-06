@@ -10,13 +10,18 @@ JS='''()=>{
    if(e.scrollWidth>e.clientWidth+2 && getComputedStyle(e).overflow!=='visible') out.push('oříznutý text: '+e.tagName+' '+e.textContent.trim().slice(0,40));
    if(r.right>W+1) out.push('mimo obrazovku: '+e.tagName+'.'+e.className+' '+e.textContent.trim().slice(0,40));
  });
+ document.querySelectorAll('header *, .page-head *, main *, section *, footer *').forEach(e=>{
+   if(e.closest('.tbl-scroll,.fee-wrap,.tbl-wrap,.hero-mark,.wedges,nav>ul,.sub')) return;
+   const r=e.getBoundingClientRect(); if(r.width<=0||r.height<=0) return;
+   if(r.right>W+1||r.left<-1){ let p=e.parentElement,clip=false; while(p&&p!==document.body){const o=getComputedStyle(p).overflowX; if(o!=='visible'){clip=true;break;} p=p.parentElement;} if(!clip) out.push('přesah šířky: '+e.tagName+'.'+String(e.className).slice(0,30)+' '+Math.round(r.right)); }
+ });
  document.querySelectorAll('img').forEach(i=>{ if(!i.src.startsWith('http')&&i.complete&&i.naturalWidth===0) out.push('nenačtený obrázek '+i.getAttribute('src')); });
  document.querySelectorAll('section,.wrap').forEach(s=>{ if(s.offsetHeight>0 && !s.textContent.trim() && !s.querySelector('img,svg')) out.push('prázdný blok '+s.className); });
  return out;}'''
 res={}
 with sync_playwright() as p:
     br=p.chromium.launch(executable_path='/usr/bin/google-chrome')
-    for w,h in ((1360,900),(768,1024),(390,844)):
+    for w,h in ((1360,900),(1024,768),(768,1024),(440,956),(402,874),(390,844),(360,780)):  # 402/440 = iPhone 17 Pro / Pro Max
         ctx=br.new_context(viewport={'width':w,'height':h})
         for f in files:
             pg=ctx.new_page(); errs=[]
