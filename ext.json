@@ -61,6 +61,7 @@
 "novinky.html",
 "o-asociaci.html",
 "partneri.html",
+"prvni-zavod.html",
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
@@ -136,6 +137,7 @@
 "novinky.html",
 "o-asociaci.html",
 "partneri.html",
+"prvni-zavod.html",
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
@@ -211,6 +213,7 @@
 "novinky.html",
 "o-asociaci.html",
 "partneri.html",
+"prvni-zavod.html",
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
@@ -286,6 +289,7 @@
 "novinky.html",
 "o-asociaci.html",
 "partneri.html",
+"prvni-zavod.html",
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
@@ -403,6 +407,7 @@
 "novinky.html",
 "o-asociaci.html",
 "partneri.html",
+"prvni-zavod.html",
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
@@ -478,6 +483,7 @@
 "novinky.html",
 "o-asociaci.html",
 "partneri.html",
+"prvni-zavod.html",
 "rozhodci.html",
 "souteze.html",
 "treneri.html",
@@ -764,6 +770,9 @@
 ],
 "https://www.armwrestling.cz/partneri.html": [
 "partneri.html"
+],
+"https://www.armwrestling.cz/prvni-zavod.html": [
+"prvni-zavod.html"
 ],
 "https://www.armwrestling.cz/rozhodci.html": [
 "rozhodci.html"

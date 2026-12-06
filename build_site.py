@@ -335,6 +335,7 @@ past = ''.join(f'<a class="comp-row" href="{comp_url(r["id"])}"><span class="d">
 page('souteze.html', 'Soutěže', 'souteze.html',
      page_head('Soutěže a kalendář', 'Nejbližší akce, termíny sezóny 2027 a pravidla ČAWA Challenger Series.', [(None, 'Soutěže')]) +
      links(fill(sz)) +
+     wrap_section('<a class="pz-promo" href="prvni-zavod.html"><b>Jdete na závod poprvé?</b><span>Zjistěte svou kategorii a startovné a podívejte se, jak závod probíhá →</span></a>') +
      wrap_section(f'<div class="sec-head"><div class="sec-title"><h2>Proběhlé soutěže</h2></div><p>Výsledky soutěží sezóny 2025 a 2026.</p></div><div class="comp-list">{past}</div><div class="more-link"><a class="btn btn-blue" href="vysledky.html#archiv">Archiv výsledků od roku 2021 →</a></div>', 'on-white'))
 
 # ---------- 3) VÝSLEDKY ----------
@@ -489,6 +490,7 @@ page('treneri.html', 'Trenéři', 'treneri.html',
      page_head('Trenéři', 'Trenéři ČAWA v klubech po celé republice. Cílem je alespoň jeden trenér v každém klubu.', [('o-asociaci.html', 'O asociaci'), (None, 'Trenéři')], [(f'{N_TR} trenérů', 'b')]) +
      wrap_section(f'<div class="two-col"><div>{coach_card}</div><aside class="side-card"><h3>Reprezentace</h3><dl><dt>Reprezentační trenér</dt><dd>Martin Minarovič</dd><dt>Trenér juniorské reprezentace</dt><dd>Jaroslav Sládek</dd></dl><div class="dl-col" style="margin-top:24px"><h4>Pro trenéry</h4><a class="doc" href="https://www.armwrestling.cz/wp-content/uploads/2024/09/cawa-koncepce-treneri.pdf" target="_blank" rel="noopener">Koncepce vzdělávání trenérů <em>PDF</em></a></div></aside></div>'))
 exec(open('antidoping_ext.py', encoding='utf-8').read())
+exec(open('prvni_zavod.py', encoding='utf-8').read())
 with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(AD_CSS)
 with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(AD_JS)
 page('antidoping.html', 'Antidoping', 'antidoping.html',

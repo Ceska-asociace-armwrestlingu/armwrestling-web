@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-(nic)
+- [ ] **Nová stránka „Můj první závod“ (`prvni-zavod.html`, zdroj `prvni_zavod.py`):** vyhledání věkové kategorie (U15, U18, Muži/Ženy, Masters 40+) a startovného, nejbližší soutěž z `EVENTS`, průběh závodu (registrace většinou na místě, vážení, u stolu, fauly, po závodě), co si vzít. Váhy „podle propozic“. Odkaz pod tlačítky na úvodu a modrý pruh na stránce Soutěže.
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
