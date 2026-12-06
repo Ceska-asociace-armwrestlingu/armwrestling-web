@@ -34,6 +34,7 @@ Po každé změně spusť build a obě kontroly. Výsledek musí být bez chyb (
 - **Nejdřív se podívej do `UPRAVY.md`** – seznam úprav, které čekají na zveřejnění. Zveřejňuj je spolu s novou změnou, ať se šetří kredity Netlify (15 kreditů za zveřejnění). Změny mimo složku `site/` zveřejnění nespouštějí.
 - **Nový článek / novinka:** přidat záznam do seznamu článků v `build_site.py` (vzor: článek „Členské příspěvky 2027“, který se vkládá jako kopie článku 2026 s úpravami). Text v HTML, štítek (Výsledky, Reprezentace, Antidoping, Vzdělávání…), datum, autor. Objeví se v Novinkách, na úvodní stránce a dostane vlastní stránku `clanek-<slug>.html`.
 - **Nová soutěž v kalendáři:** upravit `const EVENTS` v šabloně (odpočet na úvodní stránce), kartu v sekci SOUTĚŽE (`<article class="ev">`) a `EV_FULL` ve `features.py` (soubory .ics a data pro Google). Plakát do `posters/` a do seznamu kopírovaných obrázků na začátku `build_site.py`.
+- **Výsledky z PDF:** vzor `tools/golem26_import.py` (Golemova ruka 2026 – párování jmen z PDF na jména z ostatních výsledků, opravy v `FIX`).
 - **Nové výsledky:** doplnit do `results_data.txt` a spustit `build_results.py`, nebo přidat záznam přímo do `results.json` (formát: `{"id","n","d","u","cats":[{"g","h","w","o","r":[[jméno, klub],…]}],"teams":[],"sup":[]}`). Pořadí v `r` = umístění.
 - **Challenger:** nahradit `data/Cawa_Challenger_Series.xlsx` novou verzí (stejná struktura listů).
 - **Antidoping – nový trest:** přidat do `SANCTIONS` v `antidoping_ext.py` (jméno, soutěž, místo, datum kontroly, délka, start, until, odkaz na oznámení). **Nezveřejňovat nalezené látky** (přání ČAWA). Karta po skončení trestu automaticky zmizí.
@@ -47,7 +48,7 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 - Karty soutěží: na úvodu kompaktní (4 vedle sebe, odkaz „Podrobnosti“ na `souteze.html#ev-…`), na stránce Soutěže široké s plakátem vlevo.
 - Startovné: junioři 500/600 Kč, senioři 700/1000 Kč (jedna/obě ruce); členové ČAWA junioři 300/400, senioři 500/600. Kategorie 18–23 se nezmiňuje. Bez kalkulačky. Stránka Můj první závod startovné **neuvádí** – určuje se v propozicích každé soutěže (přání ČAWA 6. 12. 2026).
 - Rozhodčí: pořadí Kerel, Roll, …; barvy hodností EAF modře, WAF černě, ČR červeně.
-- Profily závodníků jen pro členy klubů ČAWA, reprezentanty a závodníky Challengeru. Sloučená jména (překlepy) jsou v `ALIAS` ve `features.py` – potvrzeno ČAWA.
+- Profily závodníků mají všichni závodníci z výsledků **kromě těch, kteří startovali za jiný stát** (kód země ≠ CZE). Pravidlo „člen klubu / reprezentant“ platí jen pro body v Challengeru. Sloučená jména (překlepy) jsou v `ALIAS` ve `features.py` – potvrzeno ČAWA.
 - AWK Kostice: kontakt Miroslav Kamba, kambamira@gmail.com. Šumavský Medvěd na mapě u Klatov.
 - Partneři: ČASPV a Stegram (s odkazy). Kontakt pro nové partnery info@armwrestling.cz.
 - Síň slávy se nedělá (málo podkladů). Anglická verze Golem's Hand později.

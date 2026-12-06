@@ -19,7 +19,8 @@ ALIAS_KEY = {_akey0(v): _akey0(c) for v, c in ALIAS.items()}
 DISPLAY = {_akey0(c): c for c in ALIAS.values()}
 def akey(name):
     k = _akey0(name); return ALIAS_KEY.get(k, k)
-COUNTRY = {'SVK': 'Slovensko', 'CZE': 'Česko', 'UKR': 'Ukrajina', 'POL': 'Polsko', 'AUT': 'Rakousko', 'GER': 'Německo', 'SRB': 'Srbsko', 'CRO': 'Chorvatsko', 'HUN': 'Maďarsko'}
+COUNTRY = {'SVK': 'Slovensko', 'CZE': 'Česko', 'UKR': 'Ukrajina', 'POL': 'Polsko', 'AUT': 'Rakousko', 'GER': 'Německo', 'SRB': 'Srbsko', 'CRO': 'Chorvatsko', 'HUN': 'Maďarsko',
+           'MDA': 'Moldavsko', 'LAT': 'Lotyšsko', 'SLO': 'Slovinsko', 'GEO': 'Gruzie', 'ROU': 'Rumunsko', 'USA': 'USA', 'MON': 'Mongolsko'}
 def _slug(s):
     s = _fold(s); s = re.sub(r'[^a-z0-9]+', '-', s).strip('-'); return s or 'zavodnik'
 def _dparse(d):
@@ -57,8 +58,10 @@ for t, ranked, repre in CH_CATS:
         if c: a['clubs'][c] += 1
         if rk: a['ch'].append([t, rk, pts])
         else: a['rep'] = 1
-# profily jen pro členy klubů ČAWA, reprezentanty a závodníky Challenger Series
-ATH = {k: a for k, a in ATH.items() if a['ch'] or a.get('rep') or any(_club_lookup(c) for c in a['clubs'])}
+# profily mají všichni závodníci z výsledků kromě těch, kteří startovali za jiný stát (kód země ≠ CZE).
+# Členové klubů ČAWA, reprezentanti a závodníci Challengeru mají profil vždy. (Pravidlo ČAWA 6. 12. 2026.)
+def _foreign(a): return any(re.fullmatch(r'[A-Z]{3}', c) and c != 'CZE' for c in a['clubs'])
+ATH = {k: a for k, a in ATH.items() if a['ch'] or a.get('rep') or any(_club_lookup(c) for c in a['clubs']) or not _foreign(a)}
 
 A_LIST, SLUGS, SEEN = [], {}, set()
 for key, a in ATH.items():
@@ -92,7 +95,7 @@ ATH_BODY = f'''<section class="on-white at-sec"><div class="wrap">
     <div class="at-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
     <input id="atQ" type="search" autocomplete="off" placeholder="Jméno nebo příjmení, např. Kerel" aria-controls="atSug" aria-autocomplete="list" aria-expanded="false" role="combobox">
     <ul id="atSug" class="at-sug" role="listbox" hidden></ul></div>
-    <p class="at-hint">Profily mají závodníci klubů ČAWA, reprezentanti a závodníci ČAWA Challenger Series. Vznikají automaticky ze zpracovaných výsledků soutěží 2025–2026. Chybí vám výsledek? Napište na <a href="mailto:info@armwrestling.cz">info@armwrestling.cz</a>.</p>
+    <p class="at-hint">Profily mají všichni závodníci z výsledků kromě těch, kteří startovali za jiný stát. Vznikají automaticky ze zpracovaných výsledků soutěží 2025–2026. Chybí vám výsledek? Napište na <a href="mailto:info@armwrestling.cz">info@armwrestling.cz</a>.</p>
   </div>
   <div id="atProfile" class="at-profile" hidden></div>
   <div id="atHome">
@@ -359,7 +362,7 @@ with open(f'{OUT}/assets/style.css', 'r+', encoding='utf-8') as f:
     css_all = f.read(); f.seek(0); f.write(FONT_FACES + css_all + AT_CSS + CAL_CSS); f.truncate()
 with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(AT_JS)
 page('zavodnici.html', 'Závodníci', 'zavodnici.html',
-     page_head('Závodníci', f'Profily {N_ATH} závodníků z klubů ČAWA, reprezentace a Challenger Series: starty, umístění, medaile a body.', [(None, 'Závodníci')], [(f'{N_ATH} závodníků', 'b'), (f'{N_RES} výsledků', 'r')]) + ATH_BODY,
+     page_head('Závodníci', f'Profily {N_ATH} závodníků ze soutěží 2025–2026: starty, umístění, medaile a body v Challenger Series.', [(None, 'Závodníci')], [(f'{N_ATH} závodníků', 'b'), (f'{N_RES} výsledků', 'r')]) + ATH_BODY,
      desc='Vyhledejte závodníka a podívejte se na jeho výsledky, medaile a body v ČAWA Challenger Series.')
 _zp = open(f'{OUT}/zavodnici.html', encoding='utf-8').read().replace('<script src="assets/app.js">', '<script src="assets/athletes.js"></script>\n<script src="assets/app.js">')
 open(f'{OUT}/zavodnici.html', 'w', encoding='utf-8').write(_zp)

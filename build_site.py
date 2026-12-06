@@ -371,6 +371,8 @@ def comp_page(r):
                 m = re.match(r'^(.*) ([0-9]:[0-9])$', x)
                 sup += f'<li><span>{esc(m.group(1) if m else x)}</span><b>{m.group(2) if m else ""}</b></li>'
             body += f'<div class="cat-group" id="supermatches"><h2>ČAWA Supermatches</h2><ul class="sup" style="max-width:640px">{sup}</ul></div>'
+        if r.get('pdf'):
+            body += '<div class="cat-group"><h2>Původní výsledky</h2><div class="pdfs" style="max-width:520px">' + ''.join(f'<a class="doc" href="{p[1]}" target="_blank" rel="noopener">{p[0]} <em>PDF</em></a>' for p in r['pdf']) + '</div></div>'
     else:
         body = '<p style="margin-bottom:16px">Výsledky této soutěže jsou zveřejněné v PDF souborech.</p><div class="pdfs" style="max-width:520px">' + ''.join(f'<a class="doc" href="{p[1]}" target="_blank" rel="noopener">{p[0]} <em>PDF</em></a>' for p in r['pdf']) + '</div>'
     page(comp_url(r['id']), r['n'], 'vysledky.html',
