@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-(nic)
+- [ ] **Závodníci – sloučené profily (potvrzeno ČAWA 7. 12.):** Juřik Mikoláš → Juřík Mikuláš, Rizunenko Max → Rizunenko Maksym, Matejčík Matyas Pavel → Matejčík Matyas, Pham Tiem → Pham Tien Phúc (`ALIAS`). Profilů 379.
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:

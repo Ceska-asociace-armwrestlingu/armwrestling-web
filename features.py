@@ -14,7 +14,9 @@ def _akey0(name):
 # varianty zápisu stejného jména (překlepy ve výsledcích) -> jednotný tvar
 ALIAS = {'Bernát Adrian': 'Bernáth Adrián', 'Hadyak Lubomír': 'Hadjak Lubomír', 'Hergott Nikolas': 'Hergott Nicolas', 'Horytskyi Rostislav': 'Horytskyi Rostyslav',
          'Macejková Lucie': 'Macejková Lucia', 'Martynek Jakub': 'Martinek Jakub', 'Pelekh Nazari': 'Pelekh Nazarii', 'Pufer Adam': 'Puffer Adam',
-         'Stechuk Maxim': 'Shtechuk Maxim', 'Šrejer Jan': 'Šrajer Jan', 'Světík Vojtěch': 'Světlík Vojtěch', 'Tavali Nicolas': 'Tavali Nikolas', 'Yarovii Vsevolod': 'Yarovyi Vsevolod'}
+         'Stechuk Maxim': 'Shtechuk Maxim', 'Šrejer Jan': 'Šrajer Jan', 'Světík Vojtěch': 'Světlík Vojtěch', 'Tavali Nicolas': 'Tavali Nikolas', 'Yarovii Vsevolod': 'Yarovyi Vsevolod',
+         # potvrzeno ČAWA 7. 12. 2026
+         'Juřik Mikoláš': 'Juřík Mikuláš', 'Rizunenko Max': 'Rizunenko Maksym', 'Matejčík Matyas Pavel': 'Matejčík Matyas', 'Pham Tiem': 'Pham Tien Phúc'}
 ALIAS_KEY = {_akey0(v): _akey0(c) for v, c in ALIAS.items()}
 DISPLAY = {_akey0(c): c for c in ALIAS.values()}
 def akey(name):
