@@ -26,13 +26,13 @@ with sync_playwright() as p:
     print('výsledky: soutěží',n)
     # Závodníci: hledání + otevření profilů (vč. Golemova ruka)
     pg.goto(site('zavodnici.html')); pg.wait_for_timeout(400)
-    for q in ['Dolák','Michna','Tvauri','Toman','Kloucek','Klouček','Opatrná','Michalov']:
+    for q in ['Dolák Václav','Michna','Tvauri','Toman','Kloucek','Klouček','Opatrná','Michalov']:
         pg.fill('#atQ',q); pg.wait_for_timeout(150)
         c=pg.locator('#atSug li').count()
         if c==0: P.append('závodníci: nic pro '+q); continue
         pg.locator('#atSug li').first.click(); pg.wait_for_timeout(200)
         t=pg.locator('#atProfile').inner_text()
-        if 'Golemova ruka 2026' not in t and q in ('Michna','Toman','Dolák','Michalov'): P.append('profil bez Golemu: '+q)
+        if 'Golemova ruka 2026' not in t and q in ('Michna','Toman','Dolák Václav','Michalov'): P.append('profil bez Golemu: '+q)
         if len(t)<50: P.append('prázdný profil '+q)
     # odkaz z top karet (hash) otevře profil
     pg.goto(site('zavodnici.html#'+'tvauri-nikoloz')); pg.wait_for_timeout(400)
