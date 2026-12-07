@@ -514,6 +514,11 @@ SITEMAP = []
 for path in sorted(glob.glob(f'{OUT}/*.html')):
     fn = os.path.basename(path); h = open(path, encoding='utf-8').read()
     h = _old_files(h)
+    # antidoping: nalezené látky se nezveřejňují (přání ČAWA) – z převzatých článků vyřadit, ponechat délku trestu
+    def _no_subst(m):
+        t = m.group(0); d = re.search(r'Délka trestu.*?<tbody>.*?<td>.*?</td>\s*<td>.*?</td>\s*<td>.*?</td>\s*<td>(.*?)</td>', t, re.S)
+        return f'<p><strong>Délka trestu:</strong> {d.group(1).strip()}</p>' if d else ''
+    h = re.sub(r'<div class="tbl-scroll"><table class="art-tbl">(?:(?!</table>).)*Nalezené látky.*?</table></div>', _no_subst, h, flags=re.S)
     # písma: Inter lokálně, z Googlu jen Teko
     h = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', h)
     h = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', h)

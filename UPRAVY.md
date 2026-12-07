@@ -19,6 +19,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [ ] Logo Jihomoravského kraje (`2022/06/…`) – článek MČR 2022
 
 ## Hotovo
+- 7. 12. 2026 (4): z převzatého článku „Dopingové kontroly – MČR 28. 3. 2026“ odstraněny nalezené látky (zůstala délka trestu); odstraněny i z `data/posts.json`. Pravidlo ve `features.py` vyřadí tabulku „Nalezené látky“ z každého převzatého článku.
 - 7. 12. 2026 (3): sloučení 4 duplicitních profilů závodníků (379 profilů).
 - 7. 12. 2026 (2): krátké popisy stránek doplněny z titulku, obrázky pro sdílení už nevedou na starý WordPress, nová klikací kontrola `qa/funkce.py`.
 - 7. 12. 2026: OPRAVA prázdné stránky Výsledky (soubor results.js se při sestavení vyprázdnil – chyba z 6. 12.), nové funkční kontroly v `qa/gfx.py`; hlavička na iPhonech 402–620 px, pojistky Safari; Můj první závod bez startovného; Golemova ruka 2026 z PDF; profily pro všechny kromě zahraničních (383); trenéři podle klubů.
