@@ -19,6 +19,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [ ] Logo Jihomoravského kraje (`2022/06/…`) – článek MČR 2022
 
 ## Hotovo
+- 7. 12. 2026 (2): krátké popisy stránek doplněny z titulku, obrázky pro sdílení už nevedou na starý WordPress, nová klikací kontrola `qa/funkce.py`.
 - 7. 12. 2026: OPRAVA prázdné stránky Výsledky (soubor results.js se při sestavení vyprázdnil – chyba z 6. 12.), nové funkční kontroly v `qa/gfx.py`; hlavička na iPhonech 402–620 px, pojistky Safari; Můj první závod bez startovného; Golemova ruka 2026 z PDF; profily pro všechny kromě zahraničních (383); trenéři podle klubů.
 - 6. 12. 2026 (3): nová stránka Můj první závod (`prvni-zavod.html`), odkazy z úvodu a ze Soutěží.
 - 6. 12. 2026 (2): oprava „10 klubů“ v úvodních číslech; počty klubů, rozhodčích a trenérů se nově počítají automaticky.

@@ -568,11 +568,11 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     # meta: OG, Twitter, canonical, JSON-LD
     title = html.unescape(re.search(r'<title>(.*?)</title>', h).group(1))
     desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
-    img = PAGE_IMG.get(fn)
-    if not img and fn.startswith('clanek-'):
-        m = re.search(r'<img[^>]+src="(https://www\.armwrestling\.cz/wp-content/[^"]+\.(?:jpe?g|png))"', h)
-        if m: img = m.group(1)
-    img = img or 'assets/img/sdileni.jpg'
+    if len(desc) < 40:   # příliš krátký popis (např. „Výsledky soutěže.“) -> doplnit z titulku
+        desc = f'{title.split(" – ")[0]} – Česká asociace armwrestlingu (ČAWA).'
+        h = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(desc)}"', h, count=1)
+    # obrázky ze starého WordPressu se pro sdílení nepoužívají (po vypnutí starého hostingu by zmizely)
+    img = PAGE_IMG.get(fn) or 'assets/img/sdileni.jpg'
     img_abs = img if img.startswith('http') else BASE + img
     url = BASE if fn == 'index.html' else BASE + fn
     og = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="{"article" if fn.startswith("clanek-") else "website"}">\n'
