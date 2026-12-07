@@ -4,6 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Trenéři:** seznam seřazený podle klubů (trenéři stejného klubu vedle sebe, kluby v pořadí jako v `CLUBS`).
 - [ ] **Golemova ruka 2026:** výsledky převedené z PDF (42 kategorií, 362 umístění, `tools/golem26_import.py`), na stránce soutěže zůstávají i původní PDF. Jména z PDF spárována s ostatními výsledky; u 7 jmen, která jinde nejsou, doplněna diakritika odhadem (Gramer Štěpán, Michalov Ján, Neumann Jonathan, Dorazil Lukáš, Tielová Markéta, Naboichenko Oleksandr, Drábek Pavel).
 - [ ] **Závodníci:** profil mají všichni kromě těch, kteří startovali za jiný stát (383 profilů místo 123). Nově např. Václav Dolák.
 - [ ] **Mobil – hlavička přetékala na iPhonech 402–620 px (iPhone 17 Pro):** podnadpis „Česká asociace armwrestlingu“ v hlavičce se schová do 620 px (dřív jen do 400 px), takže se vejde menu. Kontrola `qa/gfx.py` nově testuje i 360, 402, 440 a 1024 px a hlídá přesah libovolného prvku.
