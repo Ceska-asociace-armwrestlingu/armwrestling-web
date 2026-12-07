@@ -33,3 +33,18 @@ with sync_playwright() as p:
             pg.close()
         ctx.close()
 print(json.dumps(res,ensure_ascii=False,indent=1)[:6000])
+
+# --- funkční kontroly: generované skripty nesmí být prázdné a interaktivní části se musí naplnit ---
+import sys
+problems=[]
+for f in glob.glob('site/assets/*.js'):
+    if os.path.getsize(f) < 200: problems.append('prázdný nebo podezřele malý soubor: '+f)
+CHECKS=[('vysledky.html','#resList li'),('vysledky.html','#podium *'),('zavodnici.html','.at-top'),('index.html','#nextEv *')]
+with sync_playwright() as p:
+    br=p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg=br.new_page(viewport={'width':1360,'height':900})
+    for fn,sel in CHECKS:
+        pg.goto('file://'+os.path.abspath('site/'+fn)); pg.wait_for_timeout(400)
+        if pg.locator(sel).count()==0: problems.append(f'nenaplněno: {fn} {sel}')
+    br.close()
+print('FUNKČNÍ KONTROLY:', 'OK' if not problems else problems)
+if problems: sys.exit(1)

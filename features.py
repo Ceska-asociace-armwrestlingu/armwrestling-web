@@ -506,7 +506,8 @@ def _old_files(h):
 # totéž v assets/results.js
 _rj = f'{OUT}/assets/results.js'
 if os.path.exists(_rj):
-    open(_rj, 'w', encoding='utf-8').write(_old_files(open(_rj, encoding='utf-8').read()))
+    _t = open(_rj, encoding='utf-8').read()   # nejdřív načíst, pak zapsat (open(...,'w') soubor hned vyprázdní)
+    open(_rj, 'w', encoding='utf-8').write(_old_files(_t))
 SITEMAP = []
 for path in sorted(glob.glob(f'{OUT}/*.html')):
     fn = os.path.basename(path); h = open(path, encoding='utf-8').read()
