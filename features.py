@@ -519,6 +519,17 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
         t = m.group(0); d = re.search(r'Délka trestu.*?<tbody>.*?<td>.*?</td>\s*<td>.*?</td>\s*<td>.*?</td>\s*<td>(.*?)</td>', t, re.S)
         return f'<p><strong>Délka trestu:</strong> {d.group(1).strip()}</p>' if d else ''
     h = re.sub(r'<div class="tbl-scroll"><table class="art-tbl">(?:(?!</table>).)*Nalezené látky.*?</table></div>', _no_subst, h, flags=re.S)
+    # převzaté tabulky: vyhodit sloupce, které jsou v celé tabulce prázdné
+    def _drop_empty_cols(m):
+        t = m.group(0); rows = re.findall(r'<tr>(.*?)</tr>', t, re.S)
+        cells = [re.findall(r'<t[dh][^>]*>.*?</t[dh]>', r, re.S) for r in rows]
+        if not cells or len({len(c) for c in cells}) != 1: return t
+        empty = [all(not re.sub(r'<[^>]+>|&nbsp;|\s', '', row[i]) for row in cells) for i in range(len(cells[0]))]
+        if not any(empty) or all(empty): return t
+        for r, c in zip(rows, cells):
+            t = t.replace(r, '\n' + '\n'.join(x for x, e in zip(c, empty) if not e) + '\n', 1)
+        return t
+    h = re.sub(r'<table class="art-tbl">.*?</table>', _drop_empty_cols, h, flags=re.S)
     # písma: Inter lokálně, z Googlu jen Teko
     h = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', h)
     h = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', h)

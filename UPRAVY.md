@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-(nic)
+- [ ] **Převzaté články:** z tabulek se vyhazují sloupce, které jsou celé prázdné (např. článek o dopingových kontrolách MČR 2026 a několik starších výsledkových článků).
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
