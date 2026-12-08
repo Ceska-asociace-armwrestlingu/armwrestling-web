@@ -4,6 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Karty soutěží (stránka Soutěže):** plakát vlevo už nemá pod sebou prázdný černý pruh – je na bílém podkladu se stínem a zaoblenými rohy (na mobilu beze změny).
 - [ ] **Golemova ruka 2027:** nový plakát, karta doplněná o vážení (pá 12. 2. 17–20, so 13. 2. 8–10), program, startovné (EUR + členové ČAWA v Kč), prize money a ubytování (sleva přes jakub.dulawa@gmail.com). Odpočet a kalendář .ics na so 13. 2. 11:30. Soutěž je v sobotu 13. 2. (potvrzeno ČAWA; harmonogram na plakátu má chybná data).
 - [ ] **Golem's Hand 2027 – anglická stránka** `golems-hand.html` (termín, místo, timetable, weight classes, entry fee, prize money, ubytování s plakátem hotelů), odkaz „English version →“ z české karty.
 - [ ] **Převzaté články:** z tabulek se vyhazují sloupce, které jsou celé prázdné (např. článek o dopingových kontrolách MČR 2026 a několik starších výsledkových článků).

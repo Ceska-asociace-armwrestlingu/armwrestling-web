@@ -126,8 +126,8 @@ AT_CSS = '''
   .ev-more:hover{text-decoration:underline}
   .upcoming.wide{grid-template-columns:1fr;gap:22px}
   .upcoming.wide .ev{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
-  .upcoming.wide .poster{aspect-ratio:auto;height:auto;align-self:stretch;background:var(--ink);display:flex;align-items:flex-start}
-  .upcoming.wide .poster img{width:100%;height:auto;object-fit:contain;object-position:top}
+  .upcoming.wide .poster{aspect-ratio:auto;height:auto;align-self:stretch;background:#fff;display:flex;align-items:flex-start;padding:18px 0 18px 18px}
+  .upcoming.wide .poster img{width:100%;height:auto;object-fit:contain;object-position:top;border-radius:10px;box-shadow:0 10px 28px rgba(18,19,23,.18)}
   .upcoming.wide .ev-body{border-top:0;border-left:5px solid var(--blue);align-self:stretch;padding:26px 30px}
   .upcoming.wide .ev:nth-child(odd) .ev-body{border-left-color:var(--red)}
   .upcoming.wide .ev.gold .ev-body{border-left-color:#d4a531}
@@ -136,7 +136,7 @@ AT_CSS = '''
   .ev{scroll-margin-top:96px}
   @media (max-width:1199px){.upcoming.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:1080px){.upcoming.wide .ev{grid-template-columns:240px minmax(0,1fr)}.upcoming.wide .facts{grid-template-columns:1fr}}
-  @media (max-width:640px){.upcoming.compact{grid-template-columns:1fr}.upcoming.compact .poster{aspect-ratio:4/3}.upcoming.wide .ev{grid-template-columns:1fr}.upcoming.wide .poster{aspect-ratio:4/3}.upcoming.wide .poster img{height:100%;object-fit:cover}.upcoming.wide .ev-body{border-left:0;border-top:5px solid var(--blue)}.upcoming.wide .ev:nth-child(odd) .ev-body{border-top-color:var(--red)}}
+  @media (max-width:640px){.upcoming.compact{grid-template-columns:1fr}.upcoming.compact .poster{aspect-ratio:4/3}.upcoming.wide .ev{grid-template-columns:1fr}.upcoming.wide .poster{aspect-ratio:4/3;padding:0}.upcoming.wide .poster img{height:100%;object-fit:cover;border-radius:0;box-shadow:none}.upcoming.wide .ev-body{border-left:0;border-top:5px solid var(--blue)}.upcoming.wide .ev:nth-child(odd) .ev-body{border-top-color:var(--red)}}
   /* ===== Sociální sítě v hlavičce ===== */
   .nav-right{display:flex;align-items:center;gap:12px}
   .soc{display:flex;gap:6px}
