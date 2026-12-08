@@ -42,6 +42,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"golems-hand.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -118,6 +119,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"golems-hand.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -194,6 +196,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"golems-hand.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -270,6 +273,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"golems-hand.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -388,6 +392,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"golems-hand.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -464,6 +469,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"golems-hand.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -714,6 +720,9 @@
 "https://www.armwrestling.cz/clenstvi.html": [
 "clenstvi.html"
 ],
+"https://www.armwrestling.cz/golems-hand.html": [
+"golems-hand.html"
+],
 "https://www.armwrestling.cz/": [
 "index.html"
 ],
@@ -789,7 +798,7 @@
 "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Velk%C3%A1%20cena%20Podiv%C3%ADna%20v%20p%C3%A1ce&dates=20270116T083000Z/20270116T170000Z&location=Sportovn%C3%AD%20hala%20Podiv%C3%ADn&details=%C4%8CAWA%20Challenger%20Series.%20Registrace%20a%20v%C3%A1%C5%BEen%C3%AD%209%3A30%E2%80%9311%3A30%2C%20fin%C3%A1le%2016%3A30%E2%80%9318%3A00.": [
 "souteze.html"
 ],
-"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Golemova%20ruka%202027&dates=20270213T090000Z/20270213T180000Z&location=Orea%20Congress%20Hotel%2C%20Brno&details=26.%20Golem%27s%20Hand.%20%C4%8CAWA%20Challenger%20Series.": [
+"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Golemova%20ruka%202027&dates=20270213T103000Z/20270213T180000Z&location=Orea%20Congress%20Hotel%2C%20K%C5%99i%C5%BEanovsk%C3%A9ho%20458%2C%20Brno&details=26.%20Golem%27s%20Hand%2C%20presented%20by%20King%20of%20the%20Table.%20%C4%8CAWA%20Challenger%20Series.%20V%C3%A1%C5%BEen%C3%AD%20p%C3%A1%2012.%202.%2017%E2%80%9320%20a%20so%2013.%202.%208%E2%80%9310%2C%20start%2011%3A30%2C%20fin%C3%A1le%20senior%C5%AF%2017%3A00.": [
 "souteze.html"
 ],
 "https://www.armwrestling.cz/treneri.html": [

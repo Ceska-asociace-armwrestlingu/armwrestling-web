@@ -24,6 +24,7 @@ Po každé změně spusť build a všechny tři kontroly. Výsledek musí být b
 | `antidoping_ext.py` | Rozšíření stránky Antidoping: **aktuální tresty (`SANCTIONS`)**, záložky „Co dělat, když…“, novinky Kodexu 2027, nástroje. |
 | `features.py` | Profily závodníků, kalendář .ics (`EV_FULL`), OG/sdílení, JSON-LD, sitemap, lokální písma, převod plakátů a loga do WebP (na stránkách se používá WebP, pro sdílení zůstává JPG/PNG). Na konci post-processing všech stránek. |
 | `prvni_zavod.py` | Stránka „Můj první závod“ (věková kategorie, průběh závodu, co si vzít). Nejbližší soutěž bere z `const EVENTS`. Startovné neuvádí. |
+| `golems_hand.py` | Anglická stránka Golem's Hand (`golems-hand.html`, `lang="en"`). Česká verze = karta Golemovy ruky v šabloně – při změně upravit obojí. |
 | `clubs_partners.py` | Mapa klubů (`GEO` souřadnice), „Jak začít“, stránka Partneři (`OFFER`). |
 | `results.json` | Strukturované výsledky soutěží (generuje `build_results.py` z `results_data.txt`). |
 | `data/posts.json` | Export článků z původního WordPressu (wp-json). |
@@ -52,7 +53,7 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 - Profily závodníků mají všichni závodníci z výsledků **kromě těch, kteří startovali za jiný stát** (kód země ≠ CZE). Pravidlo „člen klubu / reprezentant“ platí jen pro body v Challengeru. Sloučená jména (překlepy) jsou v `ALIAS` ve `features.py` – potvrzeno ČAWA.
 - AWK Kostice: kontakt Miroslav Kamba, kambamira@gmail.com. Šumavský Medvěd na mapě u Klatov.
 - Partneři: ČASPV a Stegram (s odkazy). Kontakt pro nové partnery info@armwrestling.cz.
-- Síň slávy se nedělá (málo podkladů). Anglická verze Golem's Hand později.
+- Síň slávy se nedělá (málo podkladů). Anglická verze Golem's Hand je stránka `golems-hand.html` (od 8. 12. 2026).
 - Odkazy na `https://www.armwrestling.cz/wp-content/uploads/…` vedou na soubory starého WordPressu. **Před vypnutím starého hostingu je stáhnout do `site/` a odkazy přepsat.**
 - Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).
 

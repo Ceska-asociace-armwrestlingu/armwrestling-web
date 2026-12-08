@@ -267,7 +267,7 @@ EV_FULL = [  # název, start ISO, konec ISO, místo, popis, slug
  ('Vánoční páka', '2026-12-12T13:00:00+01:00', '2026-12-12T19:00:00+01:00', 'Kněžice 130, 289 02 Kněžice', 'Vážení 10:00–12:00, start 13:00. Startovné 400 Kč za kategorii.', 'vanocni-paka-2026'),
  ('Seminář armwrestlingu pro ženy', '2026-12-19T10:00:00+01:00', '2026-12-19T15:00:00+01:00', 'ČASPV, Ohradské náměstí 1628/7, Praha 5', 'Lektorka Ester Poláková. Pořádá ČAWA s Českou asociací Sport pro všechny.', 'seminar-zeny-2026'),
  ('Velká cena Podivína v páce', '2027-01-16T09:30:00+01:00', '2027-01-16T18:00:00+01:00', 'Sportovní hala Podivín', 'ČAWA Challenger Series. Registrace a vážení 9:30–11:30, finále 16:30–18:00.', 'podivin-2027'),
- ('Golemova ruka 2027', '2027-02-13T10:00:00+01:00', '2027-02-13T19:00:00+01:00', 'Orea Congress Hotel, Brno', "26. Golem's Hand. ČAWA Challenger Series.", 'golemova-ruka-2027'),
+ ('Golemova ruka 2027', '2027-02-13T11:30:00+01:00', '2027-02-13T19:00:00+01:00', 'Orea Congress Hotel, Křižanovského 458, Brno', "26. Golem's Hand, presented by King of the Table. ČAWA Challenger Series. Vážení pá 12. 2. 17–20 a so 13. 2. 8–10, start 11:30, finále seniorů 17:00.", 'golemova-ruka-2027'),
  ('Visegrad GP', '2027-03-20T10:00:00+01:00', '2027-03-20T18:00:00+01:00', 'Ajka, Maďarsko', 'Mezinárodní soutěž.', 'visegrad-gp-2027'),
  ('Mistrovství České republiky v armwrestlingu', '2027-04-03T10:00:00+02:00', '2027-04-03T18:00:00+02:00', 'Praha', 'Mistrovství ČR 2027. ČAWA Challenger Series.', 'mcr-2027'),
  ('Břeclavská páka', '2027-06-12T10:00:00+02:00', '2027-06-12T18:00:00+02:00', 'Břeclav', 'ČAWA Challenger Series.', 'breclavska-paka-2027'),
@@ -514,6 +514,8 @@ SITEMAP = []
 for path in sorted(glob.glob(f'{OUT}/*.html')):
     fn = os.path.basename(path); h = open(path, encoding='utf-8').read()
     h = _old_files(h)
+    if fn == 'golems-hand.html':   # anglická stránka
+        h = h.replace('<html lang="cs">', '<html lang="en">', 1)
     # antidoping: nalezené látky se nezveřejňují (přání ČAWA) – z převzatých článků vyřadit, ponechat délku trestu
     def _no_subst(m):
         t = m.group(0); d = re.search(r'Délka trestu.*?<tbody>.*?<td>.*?</td>\s*<td>.*?</td>\s*<td>.*?</td>\s*<td>(.*?)</td>', t, re.S)
@@ -594,7 +596,7 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     img_abs = img if img.startswith('http') else BASE + img
     url = BASE if fn == 'index.html' else BASE + fn
     og = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="{"article" if fn.startswith("clanek-") else "website"}">\n'
-          f'<meta property="og:site_name" content="ČAWA – Česká asociace armwrestlingu">\n<meta property="og:locale" content="cs_CZ">\n'
+          f'<meta property="og:site_name" content="ČAWA – Česká asociace armwrestlingu">\n<meta property="og:locale" content="{"en_GB" if fn == "golems-hand.html" else "cs_CZ"}">\n'
           f'<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n'
           f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{img_abs}">\n'
           f'<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#2b50aa">\n')

@@ -13,7 +13,7 @@ os.makedirs(f'{OUT}/assets/img')
 # ---------- assets ----------
 for src, dst in [('logo/cawa-logo.png', 'logo.png'), ('data/caspv.jpg', 'caspv.jpg'),
                  ('logo/stegram.png', 'stegram.png'), ('posters/vanocni.jpg', 'vanocni.jpg'),
-                 ('posters/seminar.jpg', 'seminar.jpg'), ('posters/golem.jpg', 'golem.jpg'), ('posters/podivin.jpg', 'podivin.jpg')]:
+                 ('posters/seminar.jpg', 'seminar.jpg'), ('posters/golem.jpg', 'golem.jpg'), ('posters/podivin.jpg', 'podivin.jpg'), ('posters/golem-ubytovani.jpg', 'golem-ubytovani.jpg')]:
     shutil.copy(src, f'{OUT}/assets/img/{dst}')
 # dokumenty ČAWA (PDF) -> site/dokumenty/
 shutil.copytree('dokumenty', f'{OUT}/dokumenty')
@@ -493,6 +493,7 @@ page('treneri.html', 'Trenéři', 'treneri.html',
      wrap_section(f'<div class="two-col"><div>{coach_card}</div><aside class="side-card"><h3>Reprezentace</h3><dl><dt>Reprezentační trenér</dt><dd>Martin Minarovič</dd><dt>Trenér juniorské reprezentace</dt><dd>Jaroslav Sládek</dd></dl><div class="dl-col" style="margin-top:24px"><h4>Pro trenéry</h4><a class="doc" href="https://www.armwrestling.cz/wp-content/uploads/2024/09/cawa-koncepce-treneri.pdf" target="_blank" rel="noopener">Koncepce vzdělávání trenérů <em>PDF</em></a></div></aside></div>'))
 exec(open('antidoping_ext.py', encoding='utf-8').read())
 exec(open('prvni_zavod.py', encoding='utf-8').read())
+exec(open('golems_hand.py', encoding='utf-8').read())
 with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(AD_CSS)
 with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(AD_JS)
 page('antidoping.html', 'Antidoping', 'antidoping.html',
