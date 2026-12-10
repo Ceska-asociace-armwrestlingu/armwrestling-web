@@ -55,6 +55,7 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 - AWK Kostice: kontakt Miroslav Kamba, kambamira@gmail.com. Šumavský Medvěd na mapě u Klatov.
 - Partneři: ČASPV a Stegram (s odkazy). Kontakt pro nové partnery info@armwrestling.cz.
 - Síň slávy se nedělá (málo podkladů). Anglická verze Golem's Hand je stránka `golems-hand.html` (od 8. 12. 2026).
+- Staré adresy WordPressu přesměrovává `site/_redirects` (generuje `features.py`, `OLD_PAGES` + články z `data/posts.json` + `OLD_FILES`). Nový článek tam nepatří.
 - Odkazy na `https://www.armwrestling.cz/wp-content/uploads/…` vedou na soubory starého WordPressu. **Před vypnutím starého hostingu je stáhnout do `site/` a odkazy přepsat.**
 - Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).
 

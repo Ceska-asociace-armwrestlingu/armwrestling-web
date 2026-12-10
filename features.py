@@ -608,6 +608,26 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     if fn == 'typografie.html': continue
     pri = '1.0' if fn == 'index.html' else '0.8' if not fn.startswith(('clanek-', 'vysledky-', 'klub-')) else '0.6'
     SITEMAP.append(f'  <url><loc>{url}</loc><lastmod>{TODAY}</lastmod><priority>{pri}</priority></url>')
+# ---------- přesměrování starých adres WordPressu (soubor _redirects pro Netlify) ----------
+# Staré adresy z wp-sitemap starého webu (stránky, kategorie, události, články). Po přepnutí domény
+# vedou odkazy z Googlu a Facebooku na odpovídající stránky nového webu (301 = trvale přesunuto).
+OLD_PAGES = {
+    '/o-asociaci/pravidla-a-soutezni-rad-cawa/': 'ke-stazeni.html', '/o-asociaci/ke-stazeni/': 'ke-stazeni.html',
+    '/o-asociaci/rozhodci/': 'rozhodci.html', '/o-asociaci/treneri/': 'treneri.html', '/o-asociaci/': 'o-asociaci.html',
+    '/kluby/': 'kluby.html', '/prihlaska/': 'clenstvi.html', '/souteze/': 'souteze.html', '/vysledky/': 'vysledky.html',
+    '/blog/': 'novinky.html', '/novinky/': 'novinky.html', '/uredni-deska/': 'novinky.html', '/kontakty/': 'kontakty.html',
+    '/ochrana-osobnich-udaju/': 'o-asociaci.html', '/clenske-prispevky-2026-cloned/': 'clanek-clenske-prispevky-2027.html',
+    '/udalost/*': 'souteze.html', '/category/*': 'novinky.html', '/tag/*': 'novinky.html', '/author/*': 'novinky.html',
+    '/feed/*': 'novinky.html',
+}
+_rd = [(old, new) for old, new in OLD_PAGES.items()]
+_wp = {x['slug'] for x in json.load(open('data/posts.json', encoding='utf-8'))}
+_rd += [(f'/{p["slug"]}/', post_url(p)) for p in POSTS if p['slug'] in _wp]
+_rd += [(f'/wp-content/uploads/{old}', new) for old, new in OLD_FILES.items()]
+for old, new in _rd:
+    assert os.path.exists(f'{OUT}/{new}'), f'přesměrování {old} -> {new}: cíl neexistuje'
+open(f'{OUT}/_redirects', 'w', encoding='utf-8').write('# Staré adresy WordPressu -> nový web (generuje features.py)\n' +
+    ''.join(f'{old:<75} /{new}  301\n' for old, new in _rd))
 open(f'{OUT}/sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(SITEMAP) + '\n</urlset>\n')
 open(f'{OUT}/robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 print('webp úspora KB:', WEBP_SAVED // 1024); print('features ok:', N_ATH, 'závodníků,', N_RES, 'výsledků,', len(SITEMAP), 'stránek v sitemap')
