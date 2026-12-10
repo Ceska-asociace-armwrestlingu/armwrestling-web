@@ -4,6 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Ochrana osobních údajů** (`ochrana-osobnich-udaju.html`, odkaz jen v patičce, stará adresa přesměrovaná). Text je návrh – **před zveřejněním ho musí schválit ČAWA** (body Jaké údaje a Jak dlouho).
 - [ ] **Přesměrování starých adres** (`site/_redirects`, 71 pravidel): stránky, kategorie, události a všech 44 článků starého WordPressu + převzaté dokumenty z `wp-content/uploads` vedou na nový web (301). Projeví se až po přepnutí domény.
 - [ ] **Silná ruka škol (nová stránka `silna-ruka-skol.html`):** připravovaný projekt ČAWA a ČASPV, kontakt Jakub Dulawa. Položka v menu O asociaci (za Členstvím), červený pruh na úvodu pod kalendářem a na stránce Partneři, novinka „Připravujeme projekt Silná ruka škol“ (10. 12.).
 - [ ] **E-mail Jakuba Dulawy sjednocen na jakub.dulawa@seznam.cz** (u ubytování na Golemovu ruku byl gmail).

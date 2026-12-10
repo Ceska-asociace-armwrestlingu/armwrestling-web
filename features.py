@@ -616,7 +616,7 @@ OLD_PAGES = {
     '/o-asociaci/rozhodci/': 'rozhodci.html', '/o-asociaci/treneri/': 'treneri.html', '/o-asociaci/': 'o-asociaci.html',
     '/kluby/': 'kluby.html', '/prihlaska/': 'clenstvi.html', '/souteze/': 'souteze.html', '/vysledky/': 'vysledky.html',
     '/blog/': 'novinky.html', '/novinky/': 'novinky.html', '/uredni-deska/': 'novinky.html', '/kontakty/': 'kontakty.html',
-    '/ochrana-osobnich-udaju/': 'o-asociaci.html', '/clenske-prispevky-2026-cloned/': 'clanek-clenske-prispevky-2027.html',
+    '/ochrana-osobnich-udaju/': 'ochrana-osobnich-udaju.html', '/clenske-prispevky-2026-cloned/': 'clanek-clenske-prispevky-2027.html',
     '/udalost/*': 'souteze.html', '/category/*': 'novinky.html', '/tag/*': 'novinky.html', '/author/*': 'novinky.html',
     '/feed/*': 'novinky.html',
 }
