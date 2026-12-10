@@ -16,18 +16,18 @@ _SRS_CSS = '''<style>
 .srs-card .btn{width:100%;justify-content:center;text-align:center;overflow-wrap:anywhere}
 .srs-who{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:28px}
 .srs-who a{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink)}
-.srs-who img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.srs-who img{width:64px;height:64px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.srs-who img.srs-cawa{border-radius:0;box-shadow:none;background:none}
 @media (max-width:900px){.srs-grid{grid-template-columns:1fr}}
 </style>'''
 
 _SRS_BODY = f'''<section class="on-white"><div class="wrap"><div class="srs-grid">
   <div>
     <h2 class="srs-h">Armwrestling do škol</h2>
-    <p>Silná ruka škol je nový projekt České asociace armwrestlingu (ČAWA) a České asociace Sport pro všechny (ČASPV). Chceme přiblížit armwrestling žákům a studentům a dát školám možnost si ho vyzkoušet.</p>
-    <p>Projekt teď připravujeme. Jakmile budou podrobnosti hotové, zveřejníme je na této stránce a v <a class="link" href="novinky.html">Novinkách</a>.</p>
-    <p><b>Má vaše škola zájem?</b> Ozvěte se už teď. Napište Jakubu Dulawovi a dáme vám vědět mezi prvními.</p>
+    <p>Silná ruka škol je společný projekt České asociace armwrestlingu (ČAWA) a České asociace Sport pro všechny (ČASPV). Jeho cílem je přiblížit armwrestling žákům a studentům a dát školám možnost tento sport vyzkoušet.</p>
+    <p><b>Zapojte svou školu od začátku.</b> Školy, které mají o projekt zájem, mohou kontaktovat Jakuba Dulawu. O spuštění projektu je budeme informovat přednostně.</p>
     <div class="srs-who">
-      <a href="o-asociaci.html"><img src="assets/img/logo.png" alt="">ČAWA</a>
+      <a href="o-asociaci.html"><img class="srs-cawa" src="assets/img/logo.png" alt="">ČAWA</a>
       <a href="https://www.caspv.cz/" target="_blank" rel="noopener"><img src="assets/img/caspv.jpg" alt="">ČASPV</a>
     </div>
   </div>

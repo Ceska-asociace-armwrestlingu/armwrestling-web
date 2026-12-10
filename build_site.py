@@ -188,9 +188,9 @@ POSTS.insert(0, dict(slug='clenske-prispevky-2027', t='Členské příspěvky 20
 POSTS.insert(0, dict(slug='silna-ruka-skol', t='Připravujeme projekt Silná ruka škol', d='10. 12. 2026', iso='2026-12-10T18:00:00', tag='Asociace',
     ex='ČAWA a ČASPV chystají společný projekt, který přinese armwrestling do škol. Školy, které mají zájem, se mohou ozvat Jakubu Dulawovi.',
     author=_p26['author'], link='', cats=[1], res_id=None, kind='prose',
-    html='<p>Česká asociace armwrestlingu a Česká asociace Sport pro všechny (ČASPV) připravují společný projekt <b>Silná ruka škol</b>. Chceme přiblížit armwrestling žákům a studentům a dát školám možnost si ho vyzkoušet.</p>'
-         '<p>Podrobnosti projektu teď dokončujeme a zveřejníme je na stránce <a href="silna-ruka-skol.html">Silná ruka škol</a>.</p>'
-         '<p><b>Má vaše škola zájem?</b> Napište už teď kontaktní osobě projektu Jakubu Dulawovi na <a href="mailto:jakub.dulawa@seznam.cz?subject=Siln%C3%A1%20ruka%20%C5%A1kol">jakub.dulawa@seznam.cz</a>.</p>'))
+    html='<p>Česká asociace armwrestlingu a Česká asociace Sport pro všechny (ČASPV) připravují společný projekt <b>Silná ruka škol</b>. Jeho cílem je přiblížit armwrestling žákům a studentům a dát školám možnost tento sport vyzkoušet.</p>'
+         '<p>Podrobnosti o projektu zveřejníme na stránce <a href="silna-ruka-skol.html">Silná ruka škol</a>.</p>'
+         '<p>Školy, které mají o projekt zájem, mohou již nyní kontaktovat Jakuba Dulawu na <a href="mailto:jakub.dulawa@seznam.cz?subject=Siln%C3%A1%20ruka%20%C5%A1kol">jakub.dulawa@seznam.cz</a>.</p>'))
 for _p in POSTS:
     if _p['kind'] == 'structured':
         _r = next(r for r in R if r['id'] == _p['res_id'])
