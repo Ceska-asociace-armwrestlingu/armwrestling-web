@@ -7,13 +7,15 @@ X-WR-CALNAME:Golemova ruka 2027
 X-WR-TIMEZONE:Europe/Prague
 BEGIN:VEVENT
 UID:golemova-ruka-2027@armwrestling.cz
-DTSTAMP:20261207T200838Z
-DTSTART:20270213T090000Z
+DTSTAMP:20261210T192555Z
+DTSTART:20270213T103000Z
 DTEND:20270213T180000Z
 SUMMARY:Golemova ruka 2027
-LOCATION:Orea Congress Hotel\, Brno
-DESCRIPTION:26. Golem's Hand. ČAWA Challenger Series. Čas konce je orien
- tační. Více na https://www.armwrestling.cz/souteze.html
+LOCATION:Orea Congress Hotel\, Křižanovského 458\, Brno
+DESCRIPTION:26. Golem's Hand\, presented by King of the Table. ČAWA Chall
+ enger Series. Vážení pá 12. 2. 17–20 a so 13. 2. 8–10\, start 11:
+ 30\, finále seniorů 17:00. Čas konce je orientační. Více na https:/
+ /www.armwrestling.cz/souteze.html
 URL:https://www.armwrestling.cz/souteze.html
 END:VEVENT
 END:VCALENDAR

@@ -4,14 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Ochrana osobních údajů** (`ochrana-osobnich-udaju.html`, odkaz jen v patičce, stará adresa přesměrovaná). Text schválil předseda ČAWA 10. 12. 2026.
-- [ ] **Přesměrování starých adres** (`site/_redirects`, 71 pravidel): stránky, kategorie, události a všech 44 článků starého WordPressu + převzaté dokumenty z `wp-content/uploads` vedou na nový web (301). Projeví se až po přepnutí domény.
-- [ ] **Silná ruka škol (nová stránka `silna-ruka-skol.html`):** připravovaný projekt ČAWA a ČASPV, kontakt Jakub Dulawa. Položka v menu O asociaci (za Členstvím), červený pruh na úvodu pod kalendářem a na stránce Partneři, novinka „Připravujeme projekt Silná ruka škol“ (10. 12.).
-- [ ] **E-mail Jakuba Dulawy sjednocen na jakub.dulawa@seznam.cz** (u ubytování na Golemovu ruku byl gmail).
-- [ ] **Karty soutěží (stránka Soutěže):** plakát vlevo už nemá pod sebou prázdný černý pruh – je na bílém podkladu se stínem a zaoblenými rohy (na mobilu beze změny).
-- [ ] **Golemova ruka 2027:** nový plakát, karta doplněná o vážení (pá 12. 2. 17–20, so 13. 2. 8–10), program, startovné (EUR + členové ČAWA v Kč), prize money a ubytování (sleva přes jakub.dulawa@seznam.cz). Odpočet a kalendář .ics na so 13. 2. 11:30. Soutěž je v sobotu 13. 2. (potvrzeno ČAWA); plakát vyměněn za opravenou verzi 9. 12.
-- [ ] **Golem's Hand 2027 – anglická stránka** `golems-hand.html` (termín, místo, timetable, weight classes, entry fee, prize money, ubytování s plakátem hotelů), odkaz „English version →“ z české karty.
-- [ ] **Převzaté články:** z tabulek se vyhazují sloupce, které jsou celé prázdné (např. článek o dopingových kontrolách MČR 2026 a několik starších výsledkových článků).
+_(nic)_
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
@@ -26,6 +19,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [ ] Logo Jihomoravského kraje (`2022/06/…`) – článek MČR 2022
 
 ## Hotovo
+- 10. 12. 2026: Ochrana osobních údajů (`ochrana-osobnich-udaju.html`, odkaz jen v patičce, stará adresa přesměrovaná). Text schválil předseda ČAWA 10. 12. 2026.; Přesměrování starých adres (`site/_redirects`, 71 pravidel); Silná ruka škol (nová stránka `silna-ruka-skol.html`); E-mail Jakuba Dulawy sjednocen na jakub.dulawa@seznam.cz (u ubytování na Golemovu ruku byl gmail).; Karty soutěží (stránka Soutěže); Golemova ruka 2027; Golem's Hand 2027 – anglická stránka `golems-hand.html` (termín, místo, timetable, weight classes, entry fee, prize money, ubytování s plakátem hotelů), odkaz „English version →“ z české karty.; Převzaté články.
 - 7. 12. 2026 (4): z převzatého článku „Dopingové kontroly – MČR 28. 3. 2026“ odstraněny nalezené látky (zůstala délka trestu); odstraněny i z `data/posts.json`. Pravidlo ve `features.py` vyřadí tabulku „Nalezené látky“ z každého převzatého článku.
 - 7. 12. 2026 (3): sloučení 4 duplicitních profilů závodníků (379 profilů).
 - 7. 12. 2026 (2): krátké popisy stránek doplněny z titulku, obrázky pro sdílení už nevedou na starý WordPress, nová klikací kontrola `qa/funkce.py`.

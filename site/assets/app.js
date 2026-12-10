@@ -61,7 +61,7 @@
     {n:"Vánoční páka",p:"Kněžice 130 · 12. 12. 2026",d:"2026-12-12T13:00:00+01:00",img:0},
     {n:"Seminář armwrestlingu pro ženy",p:"ČASPV, Praha 5 · 19. 12. 2026",d:"2026-12-19T10:00:00+01:00",img:1},
     {n:"Velká cena Podivína v páce",p:"Sportovní hala Podivín · 16. 1. 2027",d:"2027-01-16T09:30:00+01:00",img:3,ch:1},
-    {n:"Golemova ruka 2027",p:"Orea Congress Hotel, Brno · 13. 2. 2027",d:"2027-02-13T10:00:00+01:00",img:2,ch:1},
+    {n:"Golemova ruka 2027",p:"Orea Congress Hotel, Brno · 13. 2. 2027",d:"2027-02-13T11:30:00+01:00",img:2,ch:1},
     {n:"Visegrad GP",p:"Ajka, Maďarsko · 20. 3. 2027",d:"2027-03-20T10:00:00+01:00",img:null},
     {n:"Mistrovství České republiky",p:"Praha · 3. 4. 2027",d:"2027-04-03T10:00:00+02:00",img:null,ch:1},
     {n:"Břeclavská páka",p:"12. 6. 2027",d:"2027-06-12T10:00:00+02:00",img:null,ch:1}
