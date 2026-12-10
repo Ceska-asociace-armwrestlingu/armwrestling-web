@@ -1,5 +1,5 @@
 # Stránka Ochrana osobních údajů (ochrana-osobnich-udaju.html). Odkaz jen v patičce (šablona, .fbottom).
-# Spouští se z build_site.py (sdílený namespace). Text je návrh – před zveřejněním ho kontroluje ČAWA.
+# Spouští se z build_site.py (sdílený namespace). Text schválila ČAWA 10. 12. 2026.
 # Web nepoužívá cookies, analytiku ani vložený obsah třetích stran – při jejich přidání text upravit.
 
 _OU_CSS = '''<style>
