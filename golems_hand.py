@@ -70,7 +70,7 @@ _GH_BODY = f'''<section class="on-white"><div class="wrap"><div class="gh-grid">
   <div class="gh-hotels"><div>
     <div class="gh-hotel"><h3>Orea Congress Hotel Brno</h3><p>Křižanovského 458, 603 73 Brno – Střed · competition venue</p></div>
     <div class="gh-hotel"><h3>Orea Hotel Voro Brno</h3><p>Křižanovského 488, 603 73 Brno – Střed · next door</p></div>
-    <p>For a discounted rate, please write to <a href="mailto:jakub.dulawa@gmail.com" style="color:var(--blue);font-weight:700">jakub.dulawa@gmail.com</a>.</p>
+    <p>For a discounted rate, please write to <a href="mailto:jakub.dulawa@seznam.cz" style="color:var(--blue);font-weight:700">jakub.dulawa@seznam.cz</a>.</p>
     <div class="gh-actions"><a class="btn btn-blue" href="vysledky-golem26.html">Results 2026</a><a class="btn btn-line ink" href="souteze.html#ev-golemova-ruka-2027" hreflang="cs">Česká verze</a></div>
   </div>
   <a class="gh-poster" href="assets/img/golem-ubytovani.jpg" target="_blank" rel="noopener"><img src="assets/img/golem-ubytovani.jpg" alt="Official accommodation – Orea hotels Brno" width="900" height="1200" loading="lazy"></a></div>

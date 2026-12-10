@@ -26,6 +26,7 @@
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
+"clanek-silna-ruka-skol.html",
 "clanek-uspesne-mistrovstvi-evropy.html",
 "clanek-velka-cena-podivina-2024.html",
 "clanek-visegrad-junior-grand-prix-2024.html",
@@ -64,6 +65,7 @@
 "partneri.html",
 "prvni-zavod.html",
 "rozhodci.html",
+"silna-ruka-skol.html",
 "souteze.html",
 "treneri.html",
 "typografie.html",
@@ -103,6 +105,7 @@
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
+"clanek-silna-ruka-skol.html",
 "clanek-uspesne-mistrovstvi-evropy.html",
 "clanek-velka-cena-podivina-2024.html",
 "clanek-visegrad-junior-grand-prix-2024.html",
@@ -141,6 +144,7 @@
 "partneri.html",
 "prvni-zavod.html",
 "rozhodci.html",
+"silna-ruka-skol.html",
 "souteze.html",
 "treneri.html",
 "typografie.html",
@@ -180,6 +184,7 @@
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
+"clanek-silna-ruka-skol.html",
 "clanek-uspesne-mistrovstvi-evropy.html",
 "clanek-velka-cena-podivina-2024.html",
 "clanek-visegrad-junior-grand-prix-2024.html",
@@ -218,6 +223,7 @@
 "partneri.html",
 "prvni-zavod.html",
 "rozhodci.html",
+"silna-ruka-skol.html",
 "souteze.html",
 "treneri.html",
 "typografie.html",
@@ -257,6 +263,7 @@
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
+"clanek-silna-ruka-skol.html",
 "clanek-uspesne-mistrovstvi-evropy.html",
 "clanek-velka-cena-podivina-2024.html",
 "clanek-visegrad-junior-grand-prix-2024.html",
@@ -295,6 +302,7 @@
 "partneri.html",
 "prvni-zavod.html",
 "rozhodci.html",
+"silna-ruka-skol.html",
 "souteze.html",
 "treneri.html",
 "typografie.html",
@@ -376,6 +384,7 @@
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
+"clanek-silna-ruka-skol.html",
 "clanek-uspesne-mistrovstvi-evropy.html",
 "clanek-velka-cena-podivina-2024.html",
 "clanek-visegrad-junior-grand-prix-2024.html",
@@ -414,6 +423,7 @@
 "partneri.html",
 "prvni-zavod.html",
 "rozhodci.html",
+"silna-ruka-skol.html",
 "souteze.html",
 "treneri.html",
 "typografie.html",
@@ -453,6 +463,7 @@
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
+"clanek-silna-ruka-skol.html",
 "clanek-uspesne-mistrovstvi-evropy.html",
 "clanek-velka-cena-podivina-2024.html",
 "clanek-visegrad-junior-grand-prix-2024.html",
@@ -491,6 +502,7 @@
 "partneri.html",
 "prvni-zavod.html",
 "rozhodci.html",
+"silna-ruka-skol.html",
 "souteze.html",
 "treneri.html",
 "typografie.html",
@@ -626,6 +638,9 @@
 ],
 "https://www.armwrestling.cz/clanek-reprezentacni-soustredeni-11-04-2026.html": [
 "clanek-reprezentacni-soustredeni-11-04-2026.html"
+],
+"https://www.armwrestling.cz/clanek-silna-ruka-skol.html": [
+"clanek-silna-ruka-skol.html"
 ],
 "https://www.armwrestling.cz/clanek-uspesne-mistrovstvi-evropy.html": [
 "clanek-uspesne-mistrovstvi-evropy.html"
@@ -785,6 +800,9 @@
 ],
 "https://www.armwrestling.cz/rozhodci.html": [
 "rozhodci.html"
+],
+"https://www.armwrestling.cz/silna-ruka-skol.html": [
+"silna-ruka-skol.html"
 ],
 "https://www.armwrestling.cz/souteze.html": [
 "souteze.html"

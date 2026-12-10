@@ -4,8 +4,10 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Silná ruka škol (nová stránka `silna-ruka-skol.html`):** připravovaný projekt ČAWA a ČASPV, kontakt Jakub Dulawa. Položka v menu O asociaci (za Členstvím), červený pruh na úvodu pod kalendářem a na stránce Partneři, novinka „Připravujeme projekt Silná ruka škol“ (10. 12.).
+- [ ] **E-mail Jakuba Dulawy sjednocen na jakub.dulawa@seznam.cz** (u ubytování na Golemovu ruku byl gmail).
 - [ ] **Karty soutěží (stránka Soutěže):** plakát vlevo už nemá pod sebou prázdný černý pruh – je na bílém podkladu se stínem a zaoblenými rohy (na mobilu beze změny).
-- [ ] **Golemova ruka 2027:** nový plakát, karta doplněná o vážení (pá 12. 2. 17–20, so 13. 2. 8–10), program, startovné (EUR + členové ČAWA v Kč), prize money a ubytování (sleva přes jakub.dulawa@gmail.com). Odpočet a kalendář .ics na so 13. 2. 11:30. Soutěž je v sobotu 13. 2. (potvrzeno ČAWA); plakát vyměněn za opravenou verzi 9. 12.
+- [ ] **Golemova ruka 2027:** nový plakát, karta doplněná o vážení (pá 12. 2. 17–20, so 13. 2. 8–10), program, startovné (EUR + členové ČAWA v Kč), prize money a ubytování (sleva přes jakub.dulawa@seznam.cz). Odpočet a kalendář .ics na so 13. 2. 11:30. Soutěž je v sobotu 13. 2. (potvrzeno ČAWA); plakát vyměněn za opravenou verzi 9. 12.
 - [ ] **Golem's Hand 2027 – anglická stránka** `golems-hand.html` (termín, místo, timetable, weight classes, entry fee, prize money, ubytování s plakátem hotelů), odkaz „English version →“ z české karty.
 - [ ] **Převzaté články:** z tabulek se vyhazují sloupce, které jsou celé prázdné (např. článek o dopingových kontrolách MČR 2026 a několik starších výsledkových článků).
 

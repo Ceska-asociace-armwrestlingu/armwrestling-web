@@ -112,6 +112,7 @@ PARTNER_BODY = f'''<section class="on-white"><div class="wrap">
     <div><b>{len(EV_FULL)}</b><span>akcí v kalendáři 2027</span></div>
     <div><b>ME a MS</b><span>česká reprezentace v EAF a WAF</span></div>
   </div>
+  <a class="pz-promo srs-promo" style="margin-top:28px" href="silna-ruka-skol.html"><b>S ČASPV chystáme Silnou ruku škol</b><span>Společný projekt armwrestlingu pro školy →</span></a>
   <div class="sec-head" style="margin-top:56px"><div class="sec-title"><h2>Možnosti spolupráce</h2></div><p>Spolupráci připravíme na míru. Můžeme začít jednou soutěží nebo se domluvit na podpoře celé sezóny.</p></div>
   <div class="pt-grid">{"".join(f'<div class="pt-card"><span class="pt-i">{i + 1:02d}</span><b>{t}</b><span>{d}</span></div>' for i, (t, d) in enumerate(OFFER))}</div>
 </div></section>

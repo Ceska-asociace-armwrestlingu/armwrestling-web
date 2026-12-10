@@ -184,6 +184,13 @@ _h = re.sub(r'https://view\.officeapps\.live\.com/op/view\.aspx\?src=[^"]+', 'ht
 POSTS.insert(0, dict(slug='clenske-prispevky-2027', t='Členské příspěvky 2027', d='4. 12. 2026', iso='2026-12-04T08:00:00', tag='Asociace',
     ex='Předpis pro výběr členských příspěvků na rok 2027: dospělí 2 000 Kč, junioři do 18 let 500 Kč, splatnost do 31. 1. 2027.',
     author=_p26['author'], link='', cats=[1], res_id=None, kind='prose', html=posts_lib.clean_prose(_h)))
+# Silná ruka škol – oznámení připravovaného projektu (stránka: silna_ruka_skol.py)
+POSTS.insert(0, dict(slug='silna-ruka-skol', t='Připravujeme projekt Silná ruka škol', d='10. 12. 2026', iso='2026-12-10T18:00:00', tag='Asociace',
+    ex='ČAWA a ČASPV chystají společný projekt, který přinese armwrestling do škol. Školy, které mají zájem, se mohou ozvat Jakubu Dulawovi.',
+    author=_p26['author'], link='', cats=[1], res_id=None, kind='prose',
+    html='<p>Česká asociace armwrestlingu a Česká asociace Sport pro všechny (ČASPV) připravují společný projekt <b>Silná ruka škol</b>. Chceme přiblížit armwrestling žákům a studentům a dát školám možnost si ho vyzkoušet.</p>'
+         '<p>Podrobnosti projektu teď dokončujeme a zveřejníme je na stránce <a href="silna-ruka-skol.html">Silná ruka škol</a>.</p>'
+         '<p><b>Má vaše škola zájem?</b> Napište už teď kontaktní osobě projektu Jakubu Dulawovi na <a href="mailto:jakub.dulawa@seznam.cz?subject=Siln%C3%A1%20ruka%20%C5%A1kol">jakub.dulawa@seznam.cz</a>.</p>'))
 for _p in POSTS:
     if _p['kind'] == 'structured':
         _r = next(r for r in R if r['id'] == _p['res_id'])
@@ -195,7 +202,7 @@ ORIG = 'https://www.armwrestling.cz/'
 # ---------- layout ----------
 NAV = [('souteze.html', 'Soutěže'), ('vysledky.html', 'Výsledky'), ('zavodnici.html', 'Závodníci'), ('kluby.html', 'Kluby'), ('novinky.html', 'Novinky')]
 SUB = [('o-asociaci.html', 'O asociaci'), ('kontakty.html', 'Kontakty'), ('ke-stazeni.html', 'Pravidla a soutěžní řád'), ('rozhodci.html', 'Rozhodčí'),
-       ('treneri.html', 'Trenéři'), ('antidoping.html', 'Antidoping'), ('ke-stazeni.html', 'Ke stažení'), ('clenstvi.html', 'Členství'), ('partneri.html', 'Partneři')]
+       ('treneri.html', 'Trenéři'), ('antidoping.html', 'Antidoping'), ('ke-stazeni.html', 'Ke stažení'), ('clenstvi.html', 'Členství'), ('silna-ruka-skol.html', 'Silná ruka škol'), ('partneri.html', 'Partneři')]
 SUBPAGES = {p for p, _ in SUB}
 def header(active):
     nav = ''.join(f'<li><a href="{h}"{" class=\"active\"" if active == h else ""}>{l}</a></li>' for h, l in NAV)
@@ -326,7 +333,7 @@ home_news = f'''<section id="novinky" class="on-white"><div class="wrap">
 cl = S['clenstvi']
 home_member = cl[:cl.index('<div class="calc-wrap">')] + '<div class="more-link"><a class="btn btn-red" href="clenstvi.html">Výhody členství a přihláška →</a></div>\n    </div>\n  </section>\n'
 page('index.html', 'Česká asociace armwrestlingu', 'index.html',
-     links(fill(S['hero'] + home_cal + home_news + home_member)))
+     links(fill(S['hero'] + home_cal + wrap_section('<a class="pz-promo srs-promo" href="silna-ruka-skol.html"><b>Silná ruka škol</b><span>Připravujeme s ČASPV projekt armwrestlingu pro školy. Máte zájem? →</span></a>', 'srs-home') + home_news + home_member)))
 
 # ---------- 2) SOUTĚŽE ----------
 sz = S['souteze'].replace('<div class="sec-title"><h2>Kalendář</h2></div>', '<div class="sec-title"><h2>Nejbližší akce</h2></div>')
@@ -494,6 +501,7 @@ page('treneri.html', 'Trenéři', 'treneri.html',
 exec(open('antidoping_ext.py', encoding='utf-8').read())
 exec(open('prvni_zavod.py', encoding='utf-8').read())
 exec(open('golems_hand.py', encoding='utf-8').read())
+exec(open('silna_ruka_skol.py', encoding='utf-8').read())
 with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(AD_CSS)
 with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(AD_JS)
 page('antidoping.html', 'Antidoping', 'antidoping.html',
