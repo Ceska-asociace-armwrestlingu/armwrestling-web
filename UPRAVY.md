@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Opravy jmen z kontroly 11. 12.:** rozhodčí „Radek Vyleťal“ (bylo Vyletěl, jinde na webu i ve výsledcích Vyleťal); v tabulkách Challengeru opravené překlepy podle sloučených profilů (Lubomír Hadjak, Vojtěch Světlík).
+_(nic)_
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
@@ -19,6 +19,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [ ] Logo Jihomoravského kraje (`2022/06/…`) – článek MČR 2022
 
 ## Hotovo
+- 11. 12. 2026: opravy jmen z kontroly webu (rozhodčí Radek Vyleťal; Challenger: Lubomír Hadjak, Vojtěch Světlík). Anton Mykhailyk a Valerii Kobychev zůstávají bez profilu (startovali i za Ukrajinu) – potvrzeno ČAWA.
 - 10. 12. 2026: Golemova ruka 2027 (nový plakát, vážení, program, startovné, ubytování; odpočet na so 13. 2. 11:30) a anglická stránka Golem's Hand; karty soutěží bez černého pruhu pod plakátem; z tabulek převzatých článků vyřazeny prázdné sloupce; Silná ruka škol (stránka, menu, úvod, Partneři, novinka); e-mail J. Dulawy sjednocen na seznam.cz; Ochrana osobních údajů (text schválila ČAWA); přesměrování starých adres WordPressu (`_redirects`, projeví se po přepnutí domény).
 - 7. 12. 2026 (4): z převzatého článku „Dopingové kontroly – MČR 28. 3. 2026“ odstraněny nalezené látky (zůstala délka trestu); odstraněny i z `data/posts.json`. Pravidlo ve `features.py` vyřadí tabulku „Nalezené látky“ z každého převzatého článku.
 - 7. 12. 2026 (3): sloučení 4 duplicitních profilů závodníků (379 profilů).
