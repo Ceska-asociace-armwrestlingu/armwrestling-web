@@ -58,7 +58,7 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 - Síň slávy se nedělá (málo podkladů). Anglická verze Golem's Hand je stránka `golems-hand.html` (od 8. 12. 2026).
 - Bezpečnostní hlavičky: `site/_headers` (generuje `features.py`) – zákaz vkládání do cizích stránek, Referrer-Policy, Permissions-Policy. **HSTS přidat až po přepnutí domény** (nejdřív krátký max-age). **Content-Security-Policy**: povolené jen vlastní skripty – žádné inline `<script>` ani `onclick`/`onerror` (JS patří do `assets/*.js`). Vložená videa YouTube a Google Mapy jsou povolené; jinou vloženou službu (Facebook, Instagram, Spotify…) přidat do `_CSP` ve `features.py`.
 - Staré adresy WordPressu přesměrovává `site/_redirects` (generuje `features.py`, `OLD_PAGES` + články z `data/posts.json` + `OLD_FILES`). Nový článek tam nepatří.
-- Odkazy na `https://www.armwrestling.cz/wp-content/uploads/…` vedou na soubory starého WordPressu. **Před vypnutím starého hostingu je stáhnout do `site/` a odkazy přepsat.**
+- Na soubory starého WordPressu (`wp-content/uploads`) už web neodkazuje: potřebné jsou převzaté v `dokumenty/` (`OLD_FILES`), zbytek se odstraňuje (`_old_drop` ve `features.py`, rozhodnutí ČAWA 11. 12. 2026). Celá záloha starého webu je u ČAWA na Google Drive – **databázi ani celé uploads do repozitáře nedávat**.
 - Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).
 
 ## Interní poznámky

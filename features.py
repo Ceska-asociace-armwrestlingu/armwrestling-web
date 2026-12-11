@@ -501,7 +501,15 @@ OLD_FILES = {
     '2026/02/Standings-RIGHT-2026-done.pdf': 'dokumenty/Golem-2026-poradi-prava.pdf',
     '2024/09/cawa-koncepce-treneri.pdf': 'dokumenty/Koncepce-vzdelavani-treneru-CAWA-2027.pdf',
 }
+# soubory starého WordPressu, které na nový web nepřecházejí (rozhodnutí ČAWA 11. 12. 2026): odkaz/obrázek se odstraní
+_WP = r'https?://(?:www\.)?armwrestling\.cz/wp-content/uploads/'
+def _old_drop(h):
+    h = re.sub(r'<p><a href="' + _WP + r'2024/04/Pozva[^"]*\.pdf"[^>]*>[^<]*</a></p>', '', h)              # pozvánka 2024 – text je v článku
+    h = re.sub(r'<img src="' + _WP + r'2025/06/Obrazek-WhatsApp-[^"]*"[^>]*>', '', h)                         # fotky z ME 2025
+    h = re.sub(r'<img src="' + _WP + r'2022/06/Logotyp_jihomoravsky_kraj[^"]*"[^>]*>', 'Jihomoravský kraj', h)  # logo kraje -> text odkazu
+    return h
 def _old_files(h):
+    h = _old_drop(h)
     for old, new in OLD_FILES.items():
         h = re.sub(r'https?://(?:www\.)?armwrestling\.cz/wp-content/uploads/' + re.escape(old), new, h)
     return h
