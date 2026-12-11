@@ -628,6 +628,15 @@ for old, new in _rd:
     assert os.path.exists(f'{OUT}/{new}'), f'přesměrování {old} -> {new}: cíl neexistuje'
 open(f'{OUT}/_redirects', 'w', encoding='utf-8').write('# Staré adresy WordPressu -> nový web (generuje features.py)\n' +
     ''.join(f'{old:<75} /{new}  301\n' for old, new in _rd))
+# ---------- bezpečnostní hlavičky pro Netlify (soubor _headers) ----------
+# Zákaz vkládání webu do cizích stránek, neprozrazovat přesnou adresu při odchodu na jiný web, bez kamery/mikrofonu/polohy.
+# HSTS (jen https) se přidá až po přepnutí domény a ověření certifikátu. Content-Security-Policy zatím není (rozhodnutí ČAWA 11. 12. 2026).
+open(f'{OUT}/_headers', 'w', encoding='utf-8').write(
+    '/*\n'
+    '  X-Frame-Options: DENY\n'
+    '  X-Content-Type-Options: nosniff\n'
+    '  Referrer-Policy: strict-origin-when-cross-origin\n'
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n')
 open(f'{OUT}/sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(SITEMAP) + '\n</urlset>\n')
 open(f'{OUT}/robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 print('webp úspora KB:', WEBP_SAVED // 1024); print('features ok:', N_ATH, 'závodníků,', N_RES, 'výsledků,', len(SITEMAP), 'stránek v sitemap')
