@@ -534,6 +534,13 @@ def _rank(v):
     if isinstance(v, float): v = int(v)
     v = str(v).strip()
     return v if v.endswith('.') else v + '.'
+# opravy překlepů ve jménech podle ALIAS z features.py (Challenger má pořadí Jméno Příjmení)
+import unicodedata
+_fs = open('features.py', encoding='utf-8').read(); exec(_fs[_fs.index('def _fold'):_fs.index('COUNTRY =')])
+def _ch_name(n):
+    k = _akey0(n)
+    if k not in ALIAS_KEY: return n
+    p = DISPLAY[ALIAS_KEY[k]].split(); return ' '.join(p[1:] + p[:1])
 wb = openpyxl.load_workbook('data/Cawa_Challenger_Series.xlsx', data_only=True)
 CH = []
 for ws in wb.worksheets:
@@ -545,7 +552,7 @@ for ws in wb.worksheets:
         try: pts = int(round(float(pts)))
         except (TypeError, ValueError): continue
         club = _norm(club); club = '' if club.lower() == 'jednotlivec' else club
-        (ranked if _rank(r) else repre).append((_rank(r), _norm(name), club, pts))
+        (ranked if _rank(r) else repre).append((_rank(r), _ch_name(_norm(name)), club, pts))
     CH.append((ws.title, ranked, repre))
 CH_CATS = [c for c in CH if c[0] != 'Kluby']; CH_CLUBS = next(c for c in CH if c[0] == 'Kluby')[1]
 
