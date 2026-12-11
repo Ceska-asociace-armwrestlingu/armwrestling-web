@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Poslední soubory starého WordPressu:** z článků odstraněny 4 fotky z ME 2025 a odkaz na PDF pozvánky 2024, logo Jihomoravského kraje nahrazeno textovým odkazem. Web už na starý hosting neodkazuje.
+- [ ] **Poslední soubory starého WordPressu:** z článků odstraněny 4 fotky z ME 2025, článek s pozvánkou na konferenci 2024 vyřazen (stará adresa vede na Novinky), logo Jihomoravského kraje nahrazeno textovým odkazem. Web už na starý hosting neodkazuje.
 - [ ] **Bezpečnostní hlavičky** (`site/_headers`): web nejde vložit do cizí stránky, při odchodu na jiný web se neprozradí přesná adresa stránky, bez kamery/mikrofonu/polohy, prohlížeč spustí jen skripty z webu (výjimky pro YouTube a Google Mapy). Skripty z HTML přesunuty do souborů (menu, Můj první závod). HSTS až po přepnutí domény.
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
@@ -15,7 +15,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [x] Pravidla pro pořádání MČR (`2026/03/…`) – Ke stažení
 - [x] Koncepce vzdělávání trenérů – nahrazena novou verzí (`2024/09/cawa-koncepce-treneri.pdf`) – Ke stažení + Trenéři
 - [x] Pořadí Golemova ruka 2026 levá/pravá (`2026/02/Standings-*-2026-done.pdf`) – výsledky Golem 2026
-- [x] Pozvánka na konferenci 2024 – odkaz odstraněn, text pozvánky je v článku (11. 12.)
+- [x] Pozvánka na konferenci 2024 – celý článek z webu vyřazen (11. 12.)
 - [x] 4 fotky z ME 2025 – z článku odstraněny (11. 12.)
 - [x] Logo Jihomoravského kraje – nahrazeno textovým odkazem (11. 12.)
 

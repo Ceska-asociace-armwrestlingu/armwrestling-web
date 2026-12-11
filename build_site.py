@@ -170,6 +170,9 @@ for c in CLUBS: c.setdefault('rname', c['name'])
 # ---------- příspěvky z WordPress exportu ----------
 import posts_lib
 POSTS = posts_lib.load('data/posts.json')
+# články starého webu, které na nový web nepřecházejí (rozhodnutí ČAWA 11. 12. 2026); stará adresa vede na Novinky (OLD_PAGES ve features.py)
+DROP_POSTS = {'pozvanka-na-volebni-konferenci-cawa-2024'}
+POSTS = [p for p in POSTS if p['slug'] not in DROP_POSTS]
 for _p in POSTS:
     if _p.get('html'):
         _p['html'] = re.sub(r'https://view\.officeapps\.live\.com/op/view\.aspx\?src=[^"]*dev3\.directive\.cz[^"]*', 'https://www.armwrestling.cz/wp-content/uploads/2024/09/CAWA-evidence-clenu-klubu.xlsx', _p['html'])

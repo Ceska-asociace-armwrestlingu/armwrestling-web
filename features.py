@@ -626,7 +626,7 @@ OLD_PAGES = {
     '/blog/': 'novinky.html', '/novinky/': 'novinky.html', '/uredni-deska/': 'novinky.html', '/kontakty/': 'kontakty.html',
     '/ochrana-osobnich-udaju/': 'ochrana-osobnich-udaju.html', '/clenske-prispevky-2026-cloned/': 'clanek-clenske-prispevky-2027.html',
     '/udalost/*': 'souteze.html', '/category/*': 'novinky.html', '/tag/*': 'novinky.html', '/author/*': 'novinky.html',
-    '/feed/*': 'novinky.html',
+    '/feed/*': 'novinky.html', '/pozvanka-na-volebni-konferenci-cawa-2024/': 'novinky.html',
 }
 _rd = [(old, new) for old, new in OLD_PAGES.items()]
 _wp = {x['slug'] for x in json.load(open('data/posts.json', encoding='utf-8'))}
