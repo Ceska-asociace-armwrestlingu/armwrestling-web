@@ -127,7 +127,7 @@ def clean_prose(h):
         tag = m.group(0)
         src = re.search(r'data-orig-src="([^"]+)"', tag) or re.search(r'\ssrc="(http[^"]+)"', tag)
         alt = re.search(r'alt="([^"]*)"', tag)
-        return f'<img src="{src.group(1)}" alt="{alt.group(1) if alt else ""}" loading="lazy" onerror="this.remove()">' if src else ''
+        return f'<img src="{src.group(1)}" alt="{alt.group(1) if alt else ""}" loading="lazy" class="rm-err">' if src else ''
     h = re.sub(r'(?is)<img[^>]*>', img, h)
     # odkazy: ponechat jen href
     h = re.sub(r'(?is)<a\s[^>]*href="([^"]+)"[^>]*>', lambda m: f'<a href="{m.group(1)}" target="_blank" rel="noopener">' if m.group(1).startswith('http') else '<a>', h)

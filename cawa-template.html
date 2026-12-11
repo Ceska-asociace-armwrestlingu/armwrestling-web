@@ -580,7 +580,7 @@
       </ul>
     </nav>
     <a href="#clenstvi" class="btn btn-red">Přihláška</a>
-    <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <button class="menu-toggle" aria-label="Menu" aria-controls="menu">☰</button>
   </div>
 </header>
 
@@ -1180,6 +1180,8 @@
 
   document.getElementById('y').textContent = new Date().getFullYear();
   document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+  document.querySelectorAll('.menu-toggle').forEach(b => b.addEventListener('click', () => document.getElementById('menu').classList.toggle('open')));
+  document.querySelectorAll('img.rm-err').forEach(i => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove()); });
 </script>
 </body>
 </html>

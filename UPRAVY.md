@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Bezpečnostní hlavičky** (`site/_headers`): web nejde vložit do cizí stránky, při odchodu na jiný web se neprozradí přesná adresa stránky, bez kamery/mikrofonu/polohy. HSTS až po přepnutí domény.
+- [ ] **Bezpečnostní hlavičky** (`site/_headers`): web nejde vložit do cizí stránky, při odchodu na jiný web se neprozradí přesná adresa stránky, bez kamery/mikrofonu/polohy, prohlížeč spustí jen skripty z webu (výjimky pro YouTube a Google Mapy). Skripty z HTML přesunuty do souborů (menu, Můj první závod). HSTS až po přepnutí domény.
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:

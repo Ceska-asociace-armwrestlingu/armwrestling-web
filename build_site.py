@@ -229,7 +229,7 @@ def header(active):
         <a href="https://www.instagram.com/czech_armwrestling_association/" target="_blank" rel="noopener" aria-label="ČAWA na Instagramu" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
       </div>
       <a href="clenstvi.html" class="btn btn-red">Přihláška</a>
-      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+      <button class="menu-toggle" aria-label="Menu" aria-controls="menu">☰</button>
     </div>
   </div>
 </header>'''

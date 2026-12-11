@@ -56,7 +56,7 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 - AWK Kostice: kontakt Miroslav Kamba, kambamira@gmail.com. Šumavský Medvěd na mapě u Klatov.
 - Partneři: ČASPV a Stegram (s odkazy). Kontakt pro nové partnery info@armwrestling.cz.
 - Síň slávy se nedělá (málo podkladů). Anglická verze Golem's Hand je stránka `golems-hand.html` (od 8. 12. 2026).
-- Bezpečnostní hlavičky: `site/_headers` (generuje `features.py`) – zákaz vkládání do cizích stránek, Referrer-Policy, Permissions-Policy. **HSTS přidat až po přepnutí domény** (nejdřív krátký max-age). Content-Security-Policy zatím ne – kdyby se přidávala, povolit výjimky pro vložená videa/mapy.
+- Bezpečnostní hlavičky: `site/_headers` (generuje `features.py`) – zákaz vkládání do cizích stránek, Referrer-Policy, Permissions-Policy. **HSTS přidat až po přepnutí domény** (nejdřív krátký max-age). **Content-Security-Policy**: povolené jen vlastní skripty – žádné inline `<script>` ani `onclick`/`onerror` (JS patří do `assets/*.js`). Vložená videa YouTube a Google Mapy jsou povolené; jinou vloženou službu (Facebook, Instagram, Spotify…) přidat do `_CSP` ve `features.py`.
 - Staré adresy WordPressu přesměrovává `site/_redirects` (generuje `features.py`, `OLD_PAGES` + články z `data/posts.json` + `OLD_FILES`). Nový článek tam nepatří.
 - Odkazy na `https://www.armwrestling.cz/wp-content/uploads/…` vedou na soubory starého WordPressu. **Před vypnutím starého hostingu je stáhnout do `site/` a odkazy přepsat.**
 - Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).

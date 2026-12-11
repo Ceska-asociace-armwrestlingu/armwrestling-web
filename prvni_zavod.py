@@ -79,7 +79,7 @@ _PZ_CHECK = '''<div class="pz-check">
 </div>
 <p class="pz-note">Na soutěžní ruce nesmí být prsteny, náramky, obvazy ani bandáže. Závodníci do 15 let potřebují písemný souhlas zákonného zástupce.</p>'''
 
-_PZ_JS = '''<script>
+_PZ_JS = '''
 (function(){
 const EV=''' + _PZ_EVENTS + ''';
 const MON=['LED','ÚNO','BŘE','DUB','KVĚ','ČVN','ČVC','SRP','ZÁŘ','ŘÍJ','LIS','PRO'];
@@ -114,8 +114,9 @@ function calc(){
 }
 $('pzYr').addEventListener('input',calc);$('pzWt').addEventListener('input',calc);calc();
 })();
-</script>'''
+'''
 
+open(f'{OUT}/assets/prvni-zavod.js', 'w', encoding='utf-8').write(_PZ_JS)
 page('prvni-zavod.html', 'Můj první závod', 'souteze.html',
      page_head('Můj první závod', 'Zjistěte, kde budete startovat, a podívejte se, jak závod probíhá. Armwrestling si vyzkoušíte i bez zkušeností.', [('souteze.html', 'Soutěže'), (None, 'Můj první závod')], [('Pro nováčky', 'b')]) +
      _PZ_CSS +
@@ -123,5 +124,5 @@ page('prvni-zavod.html', 'Můj první závod', 'souteze.html',
      wrap_section('<div class="sec-head"><div class="sec-title"><h2>Jak závod probíhá</h2></div></div>' + _PZ_STEPS) +
      wrap_section('<div class="sec-head"><div class="sec-title"><h2>Co si vzít</h2></div></div>' + _PZ_CHECK +
                   '<div class="hero-actions" style="margin-top:28px"><a class="btn btn-red" href="souteze.html">Kalendář soutěží →</a><a class="btn btn-blue" href="kluby.html">Najít klub a začít trénovat</a></div>', 'on-white') +
-     _PZ_JS,
+     '<script src="assets/prvni-zavod.js"></script>',
      desc='Jak na první armwrestlingový závod: věková kategorie, registrace, vážení, průběh zápasu a co si vzít.')
