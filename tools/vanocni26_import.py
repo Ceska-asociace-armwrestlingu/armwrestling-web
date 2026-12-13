@@ -6,6 +6,7 @@ from collections import Counter
 R = json.load(open('results.json', encoding='utf-8'))
 R = [r for r in R if r['id'] != 'vanocni26']
 # celá jména podle protokolu s křestními jmény (13. 12. 2026); překlepy sjednocené s ostatními výsledky:
+# Lukačík Josef (100 kg) a Lukačík Josef st. (masters, +100 kg) jsou dva lidé – potvrzeno ČAWA 13. 12. 2026.
 # „Natáie“ -> Natálie, „Osmuk Igor“ -> Osmuk Ihor, „Kellych“ -> Kellykh. Dancha Sergeii (80 kg) a Dancha Mikhaylo (100 kg, open) jsou dva lidé.
 CATS = [
  ('Ženy','levá','open',1,'Nováková Natálie|Buršíková Klára|Rehnová Nicol'),
