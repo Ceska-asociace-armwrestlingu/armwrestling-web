@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Výsledky Vánoční páky 2026** (`vysledky-vanocni26.html`, 9 kategorií, `tools/vanocni26_import.py`): jména doplněná podle ostatních výsledků (potvrzeno ČAWA), u 11 závodníků jen příjmení (Sedláčková, Hrynchak, Hannych, Kellykh, Zygmunt, Birner, Shatanov, Nechanický, Tesař, Zahálka, Kubánek – bez profilu, doplnit křestní jména), kluby podle ostatních soutěží, jinak „—“. Profily: 382 závodníků. Karta Vánoční páky z kalendáře odebrána (akce proběhla).
+- [ ] **Výsledky Vánoční páky 2026** (`vysledky-vanocni26.html`, 9 kategorií, `tools/vanocni26_import.py`): celá jména z protokolu ČAWA, kluby podle ostatních soutěží, jinak „—“. Profily: 395 závodníků. Karta Vánoční páky z kalendáře odebrána (akce proběhla).
 - [ ] **Poslední soubory starého WordPressu:** z článků odstraněny 4 fotky z ME 2025, článek s pozvánkou na konferenci 2024 vyřazen (stará adresa vede na Novinky), logo Jihomoravského kraje nahrazeno textovým odkazem. Web už na starý hosting neodkazuje.
 - [ ] **Bezpečnostní hlavičky** (`site/_headers`): web nejde vložit do cizí stránky, při odchodu na jiný web se neprozradí přesná adresa stránky, bez kamery/mikrofonu/polohy, prohlížeč spustí jen skripty z webu (výjimky pro YouTube a Google Mapy). Skripty z HTML přesunuty do souborů (menu, Můj první závod). HSTS až po přepnutí domény.
 
