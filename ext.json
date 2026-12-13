@@ -77,6 +77,7 @@
 "vysledky-mcr26.html",
 "vysledky-podivin26.html",
 "vysledky-tlapa25.html",
+"vysledky-vanocni26.html",
 "vysledky-zivotice25.html",
 "vysledky.html",
 "zavodnici.html"
@@ -156,6 +157,7 @@
 "vysledky-mcr26.html",
 "vysledky-podivin26.html",
 "vysledky-tlapa25.html",
+"vysledky-vanocni26.html",
 "vysledky-zivotice25.html",
 "vysledky.html",
 "zavodnici.html"
@@ -235,6 +237,7 @@
 "vysledky-mcr26.html",
 "vysledky-podivin26.html",
 "vysledky-tlapa25.html",
+"vysledky-vanocni26.html",
 "vysledky-zivotice25.html",
 "vysledky.html",
 "zavodnici.html"
@@ -314,6 +317,7 @@
 "vysledky-mcr26.html",
 "vysledky-podivin26.html",
 "vysledky-tlapa25.html",
+"vysledky-vanocni26.html",
 "vysledky-zivotice25.html",
 "vysledky.html",
 "zavodnici.html"
@@ -435,6 +439,7 @@
 "vysledky-mcr26.html",
 "vysledky-podivin26.html",
 "vysledky-tlapa25.html",
+"vysledky-vanocni26.html",
 "vysledky-zivotice25.html",
 "vysledky.html",
 "zavodnici.html"
@@ -514,6 +519,7 @@
 "vysledky-mcr26.html",
 "vysledky-podivin26.html",
 "vysledky-tlapa25.html",
+"vysledky-vanocni26.html",
 "vysledky-zivotice25.html",
 "vysledky.html",
 "zavodnici.html"
@@ -807,9 +813,6 @@
 "https://www.armwrestling.cz/souteze.html": [
 "souteze.html"
 ],
-"https://calendar.google.com/calendar/render?action=TEMPLATE&text=V%C3%A1no%C4%8Dn%C3%AD%20p%C3%A1ka&dates=20261212T120000Z/20261212T180000Z&location=Kn%C4%9B%C5%BEice%20130%2C%20289%2002%20Kn%C4%9B%C5%BEice&details=V%C3%A1%C5%BEen%C3%AD%2010%3A00%E2%80%9312%3A00%2C%20start%2013%3A00.%20Startovn%C3%A9%20400%20K%C4%8D%20za%20kategorii.": [
-"souteze.html"
-],
 "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Semin%C3%A1%C5%99%20armwrestlingu%20pro%20%C5%BEeny&dates=20261219T090000Z/20261219T140000Z&location=%C4%8CASPV%2C%20Ohradsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%201628/7%2C%20Praha%205&details=Lektorka%20Ester%20Pol%C3%A1kov%C3%A1.%20Po%C5%99%C3%A1d%C3%A1%20%C4%8CAWA%20s%20%C4%8Ceskou%20asociac%C3%AD%20Sport%20pro%20v%C5%A1echny.": [
 "souteze.html"
 ],
@@ -848,6 +851,9 @@
 ],
 "https://www.armwrestling.cz/vysledky-tlapa25.html": [
 "vysledky-tlapa25.html"
+],
+"https://www.armwrestling.cz/vysledky-vanocni26.html": [
+"vysledky-vanocni26.html"
 ],
 "https://www.armwrestling.cz/vysledky-zivotice25.html": [
 "vysledky-zivotice25.html"

@@ -48,9 +48,9 @@ for ci, r in enumerate(R):
         lab = f"{cat['g']} · {cat['h']} ruka · {cat['w']}"
         for k, p in enumerate(cat['r']):
             nm = re.sub(r'\s+', ' ', p[0]).strip()
-            if not nm: continue
+            if not nm or ' ' not in nm: continue   # bez křestního jména (jen příjmení z protokolu) profil nevzniká
             a = _get(akey(nm)); a['names'][nm] += 1
-            if p[1]: a['clubs'][p[1]] += 1
+            if p[1] and p[1] != '—': a['clubs'][p[1]] += 1   # '—' = klub neznámý (Vánoční páka 2026)
             a['res'].append([ci, lab, k + 1])
 for t, ranked, repre in CH_CATS:
     for rk, n, c, pts in ranked + repre:
