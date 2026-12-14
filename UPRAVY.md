@@ -28,6 +28,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 7. Po týdnu: vypnout starý hosting (DIRECTIVE), smazat wildcard `*`, postupně zpřísnit DMARC.
 
 ## Hotovo
+- 14. 12. 2026 (večer): mapa klubů – značky AWK JMK a AWK Brno (stejné město) a Nový Jičín/Životice se už nepřekrývají (`MAP_NUDGE`).
 - 14. 12. 2026 (večer): odkazy na Google Mapy u míst konání; „Najděte svůj nejbližší klub“ na stránce Členství; nový klub AWK Brno (vedoucí Peter Čeleš) – 13 klubů; oprava: počty klubů/trenérů/rozhodčích se teď přepočítají i v úvodním textu.
 - 14. 12. 2026 (odpoledne): Členství bez pevných částek startovného (mění se podle soutěže, odkaz na kalendář); archiv výsledků doplněn o soutěže bez článku (Vánoční páka 2026).
 - 14. 12. 2026: výsledky Vánoční páky 2026 (395 profilů, karta akce z kalendáře odebrána); poslední odkazy na soubory starého WordPressu odstraněny, článek s pozvánkou na konferenci 2024 vyřazen; bezpečnostní hlavičky včetně CSP (HSTS až po přepnutí domény).
