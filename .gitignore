@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+
+# seznam členů ČAWA – osobní údaje, nepatří do veřejného repozitáře
+clenove*
+*clenove*
+data/members*
