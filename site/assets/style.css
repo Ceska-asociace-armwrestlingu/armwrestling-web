@@ -230,6 +230,20 @@
   .join-box>*{position:relative}
   .join-box h2{font-size:clamp(46px,6vw,76px)}
   .join-box p{opacity:.94;margin-top:16px;max-width:46ch}
+  .near-club{grid-column:1/-1;background:rgba(18,19,23,.28);backdrop-filter:blur(4px);border-radius:16px;padding:24px 26px}
+  .nc-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+  .near-club h3{font-size:28px;margin:0}
+  .nc-sel{display:flex;gap:10px;align-items:center;font-weight:600}
+  .nc-sel select{font:inherit;font-weight:600;padding:10px 14px;border-radius:10px;border:0;min-width:230px;color:var(--ink)}
+  .nc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .nc-list:empty{display:none}
+  .nc-card{background:#fff;color:var(--ink);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+  .nc-card b{font-family:var(--head);font-size:22px;font-weight:600;text-transform:uppercase;line-height:1}
+  .nc-card span{color:var(--muted);font-size:14px}
+  .nc-card .km{color:var(--red);font-weight:700}
+  .nc-card a{color:var(--blue);font-weight:700;margin-top:6px}
+  .nc-note{font-size:14px;margin-top:14px !important;max-width:none !important}
+  .nc-note a{color:#fff;font-weight:700;text-decoration:underline}
   .steps{list-style:none;display:grid;gap:12px;counter-reset:s}
   .steps li{counter-increment:s;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(4px);padding:16px 18px;border-radius:12px;font-weight:600}
   .steps li::before{content:counter(s);font-family:var(--head);font-size:24px;min-width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;padding-top:3px}
@@ -290,6 +304,10 @@
   .ev-date span{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
   .ev h3.t{font-size:36px;margin:8px 0 6px;font-weight:600}
   .ev-place{font-size:14px;font-weight:600;margin-bottom:14px}
+  .ev-place a{color:inherit;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+  .ev-place a:hover{color:var(--blue)}
+  .ev-place .map-go{color:var(--blue);font-size:12px;white-space:nowrap}
+  .timeline p a{color:inherit;text-decoration:underline;text-decoration-color:rgba(43,80,170,.5);text-underline-offset:3px}
   .facts{list-style:none;display:grid;gap:8px}
   .facts li{font-size:14px;color:var(--ink);padding-top:8px;border-top:1px solid var(--line)}
   .facts li b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
@@ -527,6 +545,9 @@
     .podium-card{position:static}
     .fgrid{grid-template-columns:1fr 1fr}
     .join-box{padding:40px 28px}
+    .nc-list{grid-template-columns:1fr}
+    .nc-sel,.nc-sel select{width:100%;min-width:0}
+    .near-club{padding:20px 18px}
     section{padding:72px 0}
   }
   @media (max-width:600px){

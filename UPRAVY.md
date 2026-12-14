@@ -4,8 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **„Najděte svůj nejbližší klub“** ve „Staňte se členem ČAWA“ (stránka Členství): výběr kraje → 3 nejbližší kluby vzdušnou čarou s odkazem na kontakt; když v kraji klub není, výzva napsat na info@armwrestling.cz.
-- [ ] **Odkazy na Google Mapy u míst konání:** karty akcí (Soutěže i úvod), časová osa sezóny (kromě MČR – zatím jen „Praha“) a anglická stránka Golem's Hand. Jen odkaz, nic se nevkládá (CSP beze změny).
+_(nic)_
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
@@ -29,6 +28,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 7. Po týdnu: vypnout starý hosting (DIRECTIVE), smazat wildcard `*`, postupně zpřísnit DMARC.
 
 ## Hotovo
+- 14. 12. 2026 (večer): odkazy na Google Mapy u míst konání; „Najděte svůj nejbližší klub“ na stránce Členství; nový klub AWK Brno (vedoucí Peter Čeleš) – 13 klubů; oprava: počty klubů/trenérů/rozhodčích se teď přepočítají i v úvodním textu.
 - 14. 12. 2026 (odpoledne): Členství bez pevných částek startovného (mění se podle soutěže, odkaz na kalendář); archiv výsledků doplněn o soutěže bez článku (Vánoční páka 2026).
 - 14. 12. 2026: výsledky Vánoční páky 2026 (395 profilů, karta akce z kalendáře odebrána); poslední odkazy na soubory starého WordPressu odstraněny, článek s pozvánkou na konferenci 2024 vyřazen; bezpečnostní hlavičky včetně CSP (HSTS až po přepnutí domény).
 - 11. 12. 2026: opravy jmen z kontroly webu (rozhodčí Radek Vyleťal; Challenger: Lubomír Hadjak, Vojtěch Světlík). Anton Mykhailyk a Valerii Kobychev zůstávají bez profilu (startovali i za Ukrajinu) – potvrzeno ČAWA.

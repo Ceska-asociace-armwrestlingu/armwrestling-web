@@ -152,6 +152,7 @@ CLUBS = [
  dict(slug='awk-zivotice-u-nj', name='AWK Životice u NJ', region='Moravskoslezský kraj', place='Nový Jičín', coaches=['Jaroslav Sládek', 'Stanislav Číp'], cp='Stanislav Číp', email='stanislav.cip@seznam.cz', tel='+420 603 527 266'),
  dict(slug='awk-cesky-tesin', name='AWK Český Těšín', region='Moravskoslezský kraj', place='Český Těšín', coaches=[], cp='Jakub Dulawa', cprole='Předseda', email='jakub.dulawa@seznam.cz', tel='+420 792 370 041', new=True),
  dict(slug='awk-jmk', name='AWK JMK', region='Jihomoravský kraj', place='Brno', coaches=[], cp='Ján Michalov', cprole='Vedoucí', email=None, tel=None, new=True),
+ dict(slug='awk-brno', name='AWK Brno', region='Jihomoravský kraj', place='Brno', coaches=[], cp='Peter Čeleš', cprole='Vedoucí', email=None, tel=None, new=True),
 ]
 # počty klubů v šabloně podle CLUBS (ať se nemusí přepisovat ručně)
 T = re.sub(r'<b>\d+</b><span>registrovaných klubů', f'<b>{len(CLUBS)}</b><span>registrovaných klubů', T)
@@ -165,6 +166,14 @@ _tr = _tr[:_tr.index('</ul>')]
 N_TR = _tr.count('<li>') + _tr.count('class="lead-p')
 T = re.sub(r'<b>\d+</b><span>trenérů', f'<b>{N_TR}</b><span>trenérů', T)
 T = re.sub(r'<b>\d+</b><span>licencovaných rozhodčích', f'<b>{N_REF}</b><span>licencovaných rozhodčích', T)
+# stejné počty i v už rozdělených sekcích šablony (S vzniká dřív než CLUBS)
+def _counts(x):
+    x = re.sub(r'<b>\d+</b><span>registrovaných klubů', f'<b>{len(CLUBS)}</b><span>registrovaných klubů', x)
+    x = re.sub(r'spojujeme \d+ klubů', f'spojujeme {len(CLUBS)} klubů', x)
+    x = re.sub(r'<h2>\d+ klubů</h2>', f'<h2>{len(CLUBS)} klubů</h2>', x)
+    x = re.sub(r'<b>\d+</b><span>trenérů', f'<b>{N_TR}</b><span>trenérů', x)
+    return re.sub(r'<b>\d+</b><span>licencovaných rozhodčích', f'<b>{N_REF}</b><span>licencovaných rozhodčích', x)
+S = {k: _counts(v) if isinstance(v, str) else v for k, v in S.items()}
 for c in CLUBS: c.setdefault('rname', c['name'])
 
 # ---------- příspěvky z WordPress exportu ----------
