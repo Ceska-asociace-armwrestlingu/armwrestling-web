@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-_(nic)_
+- [ ] **Odkazy na Google Mapy u míst konání:** karty akcí (Soutěže i úvod), časová osa sezóny (kromě MČR – zatím jen „Praha“) a anglická stránka Golem's Hand. Jen odkaz, nic se nevkládá (CSP beze změny).
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:

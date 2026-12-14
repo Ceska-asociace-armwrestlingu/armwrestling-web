@@ -43,6 +43,7 @@ Po každé změně spusť build a všechny tři kontroly. Výsledek musí být b
 - **Nové výsledky:** doplnit do `results_data.txt` a spustit `build_results.py`, nebo přidat záznam přímo do `results.json` (formát: `{"id","n","d","u","cats":[{"g","h","w","o","r":[[jméno, klub],…]}],"teams":[],"sup":[]}`). Pořadí v `r` = umístění.
 - **Challenger:** nahradit `data/Cawa_Challenger_Series.xlsx` novou verzí (stejná struktura listů).
 - **Antidoping – nový trest:** přidat do `SANCTIONS` v `antidoping_ext.py` (jméno, soutěž, místo, datum kontroly, délka, start, until, odkaz na oznámení). **Nezveřejňovat nalezené látky** (přání ČAWA). Karta po skončení trestu automaticky zmizí.
+- **Místo konání a mapa:** text v `<p class="ev-place">📍 …</p>` (karta akce) a `<p>` v časové ose se automaticky prolinkuje na Google Mapy (`_maps` ve `features.py`); text v závorce se do hledání nedává. Obecné místo („Praha“) se neprolinkuje.
 - **Kluby:** `CLUBS` v `build_site.py` (kontakty) a `GEO` v `clubs_partners.py` (poloha na mapě).
 
 ## Počty na webu

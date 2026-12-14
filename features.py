@@ -503,6 +503,15 @@ OLD_FILES = {
 }
 # soubory starého WordPressu, které na nový web nepřecházejí (rozhodnutí ČAWA 11. 12. 2026): odkaz/obrázek se odstraní
 _WP = r'https?://(?:www\.)?armwrestling\.cz/wp-content/uploads/'
+# odkaz na Google Mapy u místa konání (karty akcí, časová osa, anglická stránka Golem's Hand) – jen odkaz, nic se nevkládá
+from urllib.parse import quote as _q
+def _gmap(place): return 'https://www.google.com/maps/search/?api=1&amp;query=' + _q(re.sub(r'\s*\(.*?\)', '', place))
+def _maps(h):
+    h = re.sub(r'<p class="ev-place">📍 ([^<]+)</p>',
+               lambda m: f'<p class="ev-place">📍 <a href="{_gmap(m.group(1))}" target="_blank" rel="noopener">{m.group(1)}</a> <span class="map-go">Mapa ↗</span></p>', h)
+    h = re.sub(r'(<ol class="timeline">.*?</ol>)', lambda o: re.sub(r'<p>([^<]+)</p>', lambda m: m.group(0) if m.group(1).strip() in ('Praha',) else
+               f'<p><a href="{_gmap(m.group(1))}" target="_blank" rel="noopener">{m.group(1)}</a></p>', o.group(1)), h, flags=re.S)
+    return h
 def _old_drop(h):
     h = re.sub(r'<p><a href="' + _WP + r'2024/04/Pozva[^"]*\.pdf"[^>]*>[^<]*</a></p>', '', h)              # pozvánka 2024 – text je v článku
     h = re.sub(r'<img src="' + _WP + r'2025/06/Obrazek-WhatsApp-[^"]*"[^>]*>', '', h)                         # fotky z ME 2025
@@ -521,7 +530,7 @@ if os.path.exists(_rj):
 SITEMAP = []
 for path in sorted(glob.glob(f'{OUT}/*.html')):
     fn = os.path.basename(path); h = open(path, encoding='utf-8').read()
-    h = _old_files(h)
+    h = _maps(_old_files(h))
     if fn == 'golems-hand.html':   # anglická stránka
         h = h.replace('<html lang="cs">', '<html lang="en">', 1)
     # antidoping: nalezené látky se nezveřejňují (přání ČAWA) – z převzatých článků vyřadit, ponechat délku trestu
