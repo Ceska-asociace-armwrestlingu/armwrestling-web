@@ -429,6 +429,9 @@
 
 
   /* ===== Srovnání startovného ===== */
+  .prices{display:flex;flex-direction:column;justify-content:center}
+  .prices .pr-note{font-size:16px;line-height:1.6;margin:6px 0 22px;max-width:46ch}
+  .prices .btn{align-self:flex-start;width:auto}
   .prices{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px}
   .prices .kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
   .prices .t{font-size:44px;margin-bottom:6px}

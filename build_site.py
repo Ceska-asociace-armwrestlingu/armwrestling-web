@@ -470,7 +470,15 @@ for i, p in enumerate(POSTS):
 # archiv výsledků (pro stránku Výsledky)
 RES_ARCHIVE = [p for p in POSTS if p['tag'] == 'Výsledky']
 
-arch_rows = ''.join(f'<a class="comp-row" href="{post_url(p)}"><span class="d">{p["d"]}</span><div><h3>{esc(p["t"])}</h3><small>{"Kompletní výsledky v tabulkách" if p["kind"] in ("structured","results") else "Výsledky a informace"}</small></div><span class="go">Otevřít →</span></a>' for p in RES_ARCHIVE)
+# soutěže z results.json, ke kterým není článek (např. Vánoční páka 2026), se do archivu přidají odkazem na stránku výsledků
+_post_slugs = {p['slug'] for p in POSTS}
+def _dkey(d):
+    m = re.match(r'(\d+)\.\s*(\d+)\.\s*(\d{4})', d); return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else (0, 0, 0)
+_arch = [(_dkey(p['d']), f'<a class="comp-row" href="{post_url(p)}"><span class="d">{p["d"]}</span><div><h3>{esc(p["t"])}</h3><small>{"Kompletní výsledky v tabulkách" if p["kind"] in ("structured","results") else "Výsledky a informace"}</small></div><span class="go">Otevřít →</span></a>') for p in RES_ARCHIVE]
+_arch += [(_dkey(r['d']), f'<a class="comp-row" href="{comp_url(r["id"])}"><span class="d">{r["d"]}</span><div><h3>{esc(r["n"])}</h3><small>Kompletní výsledky v tabulkách</small></div><span class="go">Otevřít →</span></a>') for r in R if r.get('u') not in _post_slugs and r['cats']]
+_arch.sort(key=lambda x: x[0], reverse=True)
+RES_ARCHIVE = _arch
+arch_rows = ''.join(h for _, h in _arch)
 page('vysledky.html', 'Výsledky', 'vysledky.html',
      page_head('Výsledky', 'Kompletní pořadí soutěží ČAWA včetně hodnocení klubů a supermatchů.', [(None, 'Výsledky')]) + links(fill(vy)) +
      wrap_section(f'<div class="sec-head" id="archiv"><div class="sec-title"><h2>Archiv výsledků</h2></div><p>Všech {len(RES_ARCHIVE)} soutěží od roku 2021.</p></div><div class="comp-list">{arch_rows}</div>', 'on-white'), results=True)

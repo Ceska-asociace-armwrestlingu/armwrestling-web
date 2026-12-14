@@ -28,6 +28,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 7. Po týdnu: vypnout starý hosting (DIRECTIVE), smazat wildcard `*`, postupně zpřísnit DMARC.
 
 ## Hotovo
+- 14. 12. 2026 (odpoledne): Členství bez pevných částek startovného (mění se podle soutěže, odkaz na kalendář); archiv výsledků doplněn o soutěže bez článku (Vánoční páka 2026).
 - 14. 12. 2026: výsledky Vánoční páky 2026 (395 profilů, karta akce z kalendáře odebrána); poslední odkazy na soubory starého WordPressu odstraněny, článek s pozvánkou na konferenci 2024 vyřazen; bezpečnostní hlavičky včetně CSP (HSTS až po přepnutí domény).
 - 11. 12. 2026: opravy jmen z kontroly webu (rozhodčí Radek Vyleťal; Challenger: Lubomír Hadjak, Vojtěch Světlík). Anton Mykhailyk a Valerii Kobychev zůstávají bez profilu (startovali i za Ukrajinu) – potvrzeno ČAWA.
 - 10. 12. 2026: Golemova ruka 2027 (nový plakát, vážení, program, startovné, ubytování; odpočet na so 13. 2. 11:30) a anglická stránka Golem's Hand; karty soutěží bez černého pruhu pod plakátem; z tabulek převzatých článků vyřazeny prázdné sloupce; Silná ruka škol (stránka, menu, úvod, Partneři, novinka); e-mail J. Dulawy sjednocen na seznam.cz; Ochrana osobních údajů (text schválila ČAWA); přesměrování starých adres WordPressu (`_redirects`, projeví se po přepnutí domény).
