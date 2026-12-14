@@ -236,6 +236,20 @@
   .join-box>*{position:relative}
   .join-box h2{font-size:clamp(46px,6vw,76px)}
   .join-box p{opacity:.94;margin-top:16px;max-width:46ch}
+  .near-club{grid-column:1/-1;background:rgba(18,19,23,.28);backdrop-filter:blur(4px);border-radius:16px;padding:24px 26px}
+  .nc-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+  .near-club h3{font-size:28px;margin:0}
+  .nc-sel{display:flex;gap:10px;align-items:center;font-weight:600}
+  .nc-sel select{font:inherit;font-weight:600;padding:10px 14px;border-radius:10px;border:0;min-width:230px;color:var(--ink)}
+  .nc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .nc-list:empty{display:none}
+  .nc-card{background:#fff;color:var(--ink);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+  .nc-card b{font-family:var(--head);font-size:22px;font-weight:600;text-transform:uppercase;line-height:1}
+  .nc-card span{color:var(--muted);font-size:14px}
+  .nc-card .km{color:var(--red);font-weight:700}
+  .nc-card a{color:var(--blue);font-weight:700;margin-top:6px}
+  .nc-note{font-size:14px;margin-top:14px !important;max-width:none !important}
+  .nc-note a{color:#fff;font-weight:700;text-decoration:underline}
   .steps{list-style:none;display:grid;gap:12px;counter-reset:s}
   .steps li{counter-increment:s;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(4px);padding:16px 18px;border-radius:12px;font-weight:600}
   .steps li::before{content:counter(s);font-family:var(--head);font-size:24px;min-width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;padding-top:3px}
@@ -537,6 +551,9 @@
     .podium-card{position:static}
     .fgrid{grid-template-columns:1fr 1fr}
     .join-box{padding:40px 28px}
+    .nc-list{grid-template-columns:1fr}
+    .nc-sel,.nc-sel select{width:100%;min-width:0}
+    .near-club{padding:20px 18px}
     section{padding:72px 0}
   }
   @media (max-width:600px){
@@ -1031,6 +1048,12 @@
           <li>Vyplňte přihlášku a zaplaťte členský příspěvek.</li>
           <li>Sbírejte body v Challenger Series a bojujte o šampionský pás.</li>
         </ol>
+        <div class="near-club" id="nearClub">
+          <div class="nc-head"><h3 class="t">Najděte svůj nejbližší klub</h3>
+            <label class="nc-sel"><span>Odkud jste?</span><select id="ncKraj" aria-label="Vyberte kraj"><option value="">Vyberte kraj…</option></select></label></div>
+          <div class="nc-list" id="ncList" aria-live="polite"></div>
+          <p class="nc-note">Vzdálenost vzdušnou čarou od krajského města. Ve vašem kraji klub není? Napište na <a href="mailto:info@armwrestling.cz">info@armwrestling.cz</a>, pomůžeme vám založit vlastní.</p>
+        </div>
       </div>
     </div>
   </section>

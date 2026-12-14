@@ -4,6 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **„Najděte svůj nejbližší klub“** ve „Staňte se členem ČAWA“ (stránka Členství): výběr kraje → 3 nejbližší kluby vzdušnou čarou s odkazem na kontakt; když v kraji klub není, výzva napsat na info@armwrestling.cz.
 - [ ] **Odkazy na Google Mapy u míst konání:** karty akcí (Soutěže i úvod), časová osa sezóny (kromě MČR – zatím jen „Praha“) a anglická stránka Golem's Hand. Jen odkaz, nic se nevkládá (CSP beze změny).
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)

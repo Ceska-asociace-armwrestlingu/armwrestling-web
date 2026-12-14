@@ -146,6 +146,22 @@ PT_CSS = '''
 
 with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(MAP_CSS + PT_CSS)
 with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(MAP_JS)
+
+# ---------- „Najděte svůj nejbližší klub“ (stránka Členství, #nearClub) – kraj -> 3 nejbližší kluby vzdušnou čarou ----------
+KRAJE = [('Hlavní město Praha', 14.42, 50.08), ('Středočeský kraj', 14.70, 49.95), ('Jihočeský kraj', 14.47, 48.97), ('Plzeňský kraj', 13.38, 49.74),
+         ('Karlovarský kraj', 12.87, 50.23), ('Ústecký kraj', 14.03, 50.66), ('Liberecký kraj', 15.06, 50.77), ('Královéhradecký kraj', 15.83, 50.21),
+         ('Pardubický kraj', 15.78, 50.04), ('Kraj Vysočina', 15.59, 49.40), ('Jihomoravský kraj', 16.61, 49.20), ('Olomoucký kraj', 17.25, 49.59),
+         ('Zlínský kraj', 17.67, 49.22), ('Moravskoslezský kraj', 18.29, 49.82)]
+_nc = [dict(n=c['name'], p=c.get('place') or c['region'], u=f"klub-{c['slug']}.html", x=GEO[c['slug']][0], y=GEO[c['slug']][1]) for c in CLUBS if c['slug'] in GEO]
+NC_JS = '\n(function(){var s=document.getElementById("ncKraj"),L=document.getElementById("ncList");if(!s||!L)return;' \
+        f'var K={json.dumps(KRAJE, ensure_ascii=False)},C={json.dumps(_nc, ensure_ascii=False)};' + \
+        'K.forEach(function(k,i){var o=document.createElement("option");o.value=i;o.textContent=k[0];s.appendChild(o)});' \
+        'function d(a,b,c,e){var r=Math.PI/180,x=(c-a)*r*Math.cos((b+e)/2*r),y=(e-b)*r;return Math.sqrt(x*x+y*y)*6371}' \
+        'function esc(t){var q=document.createElement("span");q.textContent=t;return q.innerHTML}' \
+        's.addEventListener("change",function(){if(s.value===""){L.innerHTML="";return}var k=K[+s.value];' \
+        'var r=C.map(function(c){return [d(k[1],k[2],c.x,c.y),c]}).sort(function(a,b){return a[0]-b[0]}).slice(0,3);' \
+        'L.innerHTML=r.map(function(z){var km=Math.round(z[0]/5)*5;return \'<div class="nc-card"><b>\'+esc(z[1].n)+\'</b><span>\'+esc(z[1].p)+\'</span><span class="km">\'+(km<10?"do 10 km":"cca "+km+" km")+\'</span><a href="\'+z[1].u+\'">Kontakt na klub →</a></div>\'}).join("")});})();\n'
+with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(NC_JS)
 page('kluby.html', 'Kluby', 'kluby.html',
      page_head('Kluby', f'{len(CLUBS)} klubů po celé republice. Najděte klub ve svém okolí, ozvěte se mu a přijďte na trénink.', [(None, 'Kluby')], [(f'{len(CLUBS)} klubů', 'b')]) +
      MAP_HTML + f'<section class="on-blue"><div class="wrap"><div class="sec-head"><div class="sec-title"><h2>Všechny kluby</h2></div><p>Trenéři a kontakty. Kliknutím na klub zobrazíte jeho stránku s výsledky.</p></div><div class="clubs club-cards">{"".join(club_card_fn(c) for c in CLUBS)}</div></div></section>',
