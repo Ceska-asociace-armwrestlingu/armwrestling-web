@@ -18,6 +18,15 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [x] 4 fotky z ME 2025 – z článku odstraněny (11. 12.)
 - [x] Logo Jihomoravského kraje – nahrazeno textovým odkazem (11. 12.)
 
+## Přepnutí domény na Netlify (technický postup)
+1. Netlify → Domain management: přidat `www.armwrestling.cz` (hlavní) a `armwrestling.cz`.
+2. Subreg DNS: `@` A → `75.2.60.5`; `www` smazat A, přidat CNAME → `armwrestling-web.netlify.app`.
+3. SPF → `v=spf1 include:_spf.google.com ~all`; `_dmarc` → `v=DMARC1; p=none; rua=mailto:info@armwrestling.cz; fo=1`.
+4. **MX, DKIM (`google._domainkey`), google-site-verification beze změny.** Wildcard `*` zatím nechat.
+5. Ověřit certifikát (https bez www i s www), přesměrování starých adres, zkušební e-mail tam a zpět.
+6. Den po přepnutí: HSTS do `_headers` s `max-age=86400`; po týdnu bez potíží `max-age=31536000`.
+7. Po týdnu: vypnout starý hosting (DIRECTIVE), smazat wildcard `*`, postupně zpřísnit DMARC.
+
 ## Hotovo
 - 14. 12. 2026: výsledky Vánoční páky 2026 (395 profilů, karta akce z kalendáře odebrána); poslední odkazy na soubory starého WordPressu odstraněny, článek s pozvánkou na konferenci 2024 vyřazen; bezpečnostní hlavičky včetně CSP (HSTS až po přepnutí domény).
 - 11. 12. 2026: opravy jmen z kontroly webu (rozhodčí Radek Vyleťal; Challenger: Lubomír Hadjak, Vojtěch Světlík). Anton Mykhailyk a Valerii Kobychev zůstávají bez profilu (startovali i za Ukrajinu) – potvrzeno ČAWA.
