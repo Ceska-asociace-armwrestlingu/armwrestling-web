@@ -58,7 +58,6 @@
 
   // ===== Nejbližší akce s odpočtem =====
   const EVENTS=[
-    {n:"Vánoční páka",p:"Kněžice 130 · 12. 12. 2026",d:"2026-12-12T13:00:00+01:00",img:0},
     {n:"Seminář armwrestlingu pro ženy",p:"ČASPV, Praha 5 · 19. 12. 2026",d:"2026-12-19T10:00:00+01:00",img:1},
     {n:"Velká cena Podivína v páce",p:"Sportovní hala Podivín · 16. 1. 2027",d:"2027-01-16T09:30:00+01:00",img:3,ch:1},
     {n:"Golemova ruka 2027",p:"Orea Congress Hotel, Brno · 13. 2. 2027",d:"2027-02-13T11:30:00+01:00",img:2,ch:1},
@@ -85,6 +84,8 @@
 
   document.getElementById('y').textContent = new Date().getFullYear();
   document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+  document.querySelectorAll('.menu-toggle').forEach(b => b.addEventListener('click', () => document.getElementById('menu').classList.toggle('open')));
+  document.querySelectorAll('img.rm-err').forEach(i => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove()); });
 
   // ===== Filtr novinek =====
   const nf=document.getElementById('newsFilter');

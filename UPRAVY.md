@@ -4,9 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Výsledky Vánoční páky 2026** (`vysledky-vanocni26.html`, 9 kategorií, `tools/vanocni26_import.py`): celá jména z protokolu ČAWA, kluby podle ostatních soutěží, jinak „—“. Profily: 395 závodníků. Karta Vánoční páky z kalendáře odebrána (akce proběhla).
-- [ ] **Poslední soubory starého WordPressu:** z článků odstraněny 4 fotky z ME 2025, článek s pozvánkou na konferenci 2024 vyřazen (stará adresa vede na Novinky), logo Jihomoravského kraje nahrazeno textovým odkazem. Web už na starý hosting neodkazuje.
-- [ ] **Bezpečnostní hlavičky** (`site/_headers`): web nejde vložit do cizí stránky, při odchodu na jiný web se neprozradí přesná adresa stránky, bez kamery/mikrofonu/polohy, prohlížeč spustí jen skripty z webu (výjimky pro YouTube a Google Mapy). Skripty z HTML přesunuty do souborů (menu, Můj první závod). HSTS až po přepnutí domény.
+_(nic)_
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
@@ -21,6 +19,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [x] Logo Jihomoravského kraje – nahrazeno textovým odkazem (11. 12.)
 
 ## Hotovo
+- 14. 12. 2026: výsledky Vánoční páky 2026 (395 profilů, karta akce z kalendáře odebrána); poslední odkazy na soubory starého WordPressu odstraněny, článek s pozvánkou na konferenci 2024 vyřazen; bezpečnostní hlavičky včetně CSP (HSTS až po přepnutí domény).
 - 11. 12. 2026: opravy jmen z kontroly webu (rozhodčí Radek Vyleťal; Challenger: Lubomír Hadjak, Vojtěch Světlík). Anton Mykhailyk a Valerii Kobychev zůstávají bez profilu (startovali i za Ukrajinu) – potvrzeno ČAWA.
 - 10. 12. 2026: Golemova ruka 2027 (nový plakát, vážení, program, startovné, ubytování; odpočet na so 13. 2. 11:30) a anglická stránka Golem's Hand; karty soutěží bez černého pruhu pod plakátem; z tabulek převzatých článků vyřazeny prázdné sloupce; Silná ruka škol (stránka, menu, úvod, Partneři, novinka); e-mail J. Dulawy sjednocen na seznam.cz; Ochrana osobních údajů (text schválila ČAWA); přesměrování starých adres WordPressu (`_redirects`, projeví se po přepnutí domény).
 - 7. 12. 2026 (4): z převzatého článku „Dopingové kontroly – MČR 28. 3. 2026“ odstraněny nalezené látky (zůstala délka trestu); odstraněny i z `data/posts.json`. Pravidlo ve `features.py` vyřadí tabulku „Nalezené látky“ z každého převzatého článku.
