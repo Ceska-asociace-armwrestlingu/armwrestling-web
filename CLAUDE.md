@@ -63,5 +63,13 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 - Na soubory starého WordPressu (`wp-content/uploads`) už web neodkazuje: potřebné jsou převzaté v `dokumenty/` (`OLD_FILES`), zbytek se odstraňuje (`_old_drop` ve `features.py`, rozhodnutí ČAWA 11. 12. 2026). Celá záloha starého webu je u ČAWA na Google Drive – **databázi ani celé uploads do repozitáře nedávat**.
 - Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).
 
+## Pravidla ČAWA Challenger Series (potvrzeno ČAWA 14. 12. 2026)
+- Bodují jen **členové ČAWA**, státní reprezentanti ne. Kategorie série: Senioři, Seniorky, Masters (muži), Junioři U15, U18, U23, Juniorky. **Nováčci se nepočítají.**
+- Za každou kategorii série, ve které závodník na soutěži startuje: **5 bodů za účast** (jednou za soutěž, ne za ruku) + body za umístění **za každou ruku zvlášť**: 1. 10, 2. 7, 3. 5, 4. 3, 5. 2, 6. 1. Junior startující i mezi seniory sbírá body do obou sérií (včetně 5 za účast v každé).
+- Kluby: body za týmové pořadí soutěže (10, 7, 5, 3, 2, 1), bez bodů za účast. Vítěz = Nejlepší klub roku.
+- Shoda bodů: rozhoduje víc 1. míst, pak 2., pak 3.
+- Bodované soutěže 2026: Podivín, Golemova ruka, MČR, Břeclavská páka, Šumperk, Dobrá Voda Cup, EVLS (Malín a Vánoční páka ne).
+- Příspěvky na nový rok jsou splatné do 31. 1.: na lednové soutěži (Podivín) se body počítají členům z minulého roku i těm, kdo už zaplatili nový rok; do 31. 1. je pořadí **předběžné**, kdo nový rok nezaplatí, jeho body se škrtnou.
+
 ## Interní poznámky
 Stav jednání o doméně, hostingu a přístupech **nepatří do tohoto veřejného repozitáře**. Vede je ČAWA v soukromém souboru `interni-poznamky.md`. Pokud je potřebuješ, požádej o něj.
