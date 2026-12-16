@@ -18,10 +18,10 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [x] 4 fotky z ME 2025 – z článku odstraněny (11. 12.)
 - [x] Logo Jihomoravského kraje – nahrazeno textovým odkazem (11. 12.)
 
-## Po nejbližším zveřejnění (nezapomenout!)
+## Netlify Forms (hotovo)
 - [x] **Netlify → Forms → Enable form detection** – zapnuto 16. 12. 2026, poté nové zveřejnění (formulář má pole „zdroj“: úvod / novinky).
-- [ ] **Netlify → Forms → Form notifications → Email notification** na info@armwrestling.cz.
-- [ ] Vyzkoušet přihlášku na webu a ověřit, že přišel e-mail.
+- [x] **Netlify → Forms → Form notifications → Email notification** na info@armwrestling.cz – nastaveno 16. 12. 2026.
+- [x] Zkušební přihláška ověřena 16. 12. 2026 (stránka Děkujeme, Submissions i e-mail fungují).
 - Staré odběratele z WordPressu **neexportujeme** (rozhodnutí ČAWA 16. 12. 2026).
 
 ## Přepnutí domény na Netlify (technický postup)
