@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-_(nic)_
+- [ ] **Ochrana osobních údajů:** u členství doplněna adresa trvalého bydliště, e-mail, telefon a u mladších 18 let údaje zákonného zástupce (podle vzorové evidence klubu); „aktualizováno 16. 12. 2026“. Schváleno ČAWA.
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:

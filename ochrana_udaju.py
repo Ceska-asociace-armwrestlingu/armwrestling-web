@@ -18,7 +18,7 @@ _OU_BODY = '''<section class="on-white"><div class="wrap"><div class="ou">
 
   <h2>Jaké údaje zpracováváme a proč</h2>
   <ul>
-    <li><b>Členství a přihláška:</b> jméno a příjmení, datum narození, kontaktní údaje a klub. Údaje potřebujeme k vedení členské evidence a k plnění členských povinností podle stanov ČAWA.</li>
+    <li><b>Členství a přihláška:</b> jméno a příjmení, datum narození, adresa trvalého bydliště, e-mail, telefon a klub; u členů mladších 18 let také jméno a datum narození zákonného zástupce. Údaje potřebujeme k vedení členské evidence a k plnění členských povinností podle stanov ČAWA.</li>
     <li><b>Výsledky soutěží a profily závodníků:</b> jméno a příjmení, klub, kategorie a umístění. Výsledky zveřejňujeme na webu jako součást sportovní historie českého armwrestlingu, a to na základě oprávněného zájmu.</li>
     <li><b>Antidoping:</b> u pravomocně uložených trestů zveřejňujeme jméno, soutěž a délku trestu, jak to vyžadují antidopingová pravidla.</li>
     <li><b>Fotografie a videa ze soutěží:</b> zveřejňujeme je v článcích a na sociálních sítích ČAWA jako záznam ze sportovních akcí.</li>
@@ -42,7 +42,7 @@ _OU_BODY = '''<section class="on-white"><div class="wrap"><div class="ou">
   <h2>Cookies</h2>
   <p>Tento web nepoužívá cookies, analytické nástroje ani vložený obsah jiných služeb. Písma i obrázky se načítají přímo z našeho webu. Odkazy na sociální sítě a další weby vás přesměrují na jejich stránky, kde platí jejich vlastní pravidla.</p>
 
-  <p class="upd">Platné od 10. 12. 2026.</p>
+  <p class="upd">Platné od 10. 12. 2026, aktualizováno 16. 12. 2026.</p>
 </div></div></section>'''
 
 page('ochrana-osobnich-udaju.html', 'Ochrana osobních údajů', None,
