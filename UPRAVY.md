@@ -4,11 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Antidoping – decentnější tresty:** sekce přesunuta na konec stránky, místo velké karty s odpočtem dní a ukazatelem průběhu je malá tabulka „Zveřejněné tresty“ (sportovec, soutěž, trest, platí do, oznámení); na mobilu pod sebou. Po skončení trestu záznam dál automaticky zmizí.
-- [ ] **Vlastní stránka „Stránka nenalezena“ (404.html)** v designu webu s odkazy na hlavní stránky (noindex, mimo sitemap, funguje i na vnořených adresách).
-- [ ] **Challenger na stránce Soutěže:** doplněn jen řádek o Nejlepším klubu roku (body za týmové pořadí); tlačítko „Pravidla série“ vede na článek na novém webu místo starého WordPressu. Ostatní pravidla výpočtu jsou jen v CLAUDE.md (přání ČAWA).
-- [ ] **Odběr novinek e-mailem** (náhrada formuláře ze starého webu): blok „Novinky e-mailem“ na úvodu a v Novinkách (jméno, e-mail, souhlas), Netlify Forms (zdarma), stránka `dekujeme-odber.html`; Ochrana osobních údajů doplněna o odběr novinek. **Po zveřejnění v Netlify zapnout Forms → Form detection a e-mailové upozornění na info@armwrestling.cz.**
-- [ ] **Ochrana osobních údajů:** u členství doplněna adresa trvalého bydliště, e-mail, telefon a u mladších 18 let údaje zákonného zástupce (podle vzorové evidence klubu); „aktualizováno 16. 12. 2026“. Schváleno ČAWA.
+_(nic)_
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:
@@ -38,6 +34,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 7. Po týdnu: vypnout starý hosting (DIRECTIVE), smazat wildcard `*`, postupně zpřísnit DMARC.
 
 ## Hotovo
+- 16. 12. 2026: Ochrana osobních údajů (údaje z evidence, odběr novinek); odběr novinek e-mailem (Netlify Forms); vlastní stránka 404; Challenger – řádek o Nejlepším klubu roku a „Pravidla série“ na novém webu; Antidoping – zveřejněné tresty decentně (tabulka na konci stránky).
 - 16. 12. 2026: AWK Brno skryt (přání ČAWA) – je v `CLUBS_HIDDEN` v `build_site.py`, na webu zase 12 klubů.
 - 14. 12. 2026 (večer): mapa klubů – značky AWK JMK a AWK Brno (stejné město) a Nový Jičín/Životice se už nepřekrývají (`MAP_NUDGE`).
 - 14. 12. 2026 (večer): odkazy na Google Mapy u míst konání; „Najděte svůj nejbližší klub“ na stránce Členství; nový klub AWK Brno (vedoucí Peter Čeleš) – 13 klubů; oprava: počty klubů/trenérů/rozhodčích se teď přepočítají i v úvodním textu.

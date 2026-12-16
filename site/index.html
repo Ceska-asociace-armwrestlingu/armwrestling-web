@@ -133,7 +133,31 @@
   <div class="sec-head"><div class="sec-title"><h2>Novinky</h2></div><p>To nejnovější z české armwrestlingové scény.</p></div>
   <div class="news"><a class="post feat" data-kind="zpravy" data-year="2026" href="clanek-silna-ruka-skol.html"><span class="pill">Asociace</span><time>10. 12. 2026 · Viktor Kerel</time><h3>Připravujeme projekt Silná ruka škol</h3><p>ČAWA a ČASPV chystají společný projekt, který přinese armwrestling do škol. Školy, které mají zájem, se mohou ozvat Jakubu Dulawovi.</p></a><a class="post" data-kind="zpravy" data-year="2026" href="clanek-clenske-prispevky-2027.html"><span class="pill">Asociace</span><time>4. 12. 2026 · Viktor Kerel</time><h3>Členské příspěvky 2027</h3><p>Předpis pro výběr členských příspěvků na rok 2027: dospělí 2 000 Kč, junioři do 18 let 500 Kč, splatnost do 31. 1. 2027.</p></a><a class="post" data-kind="vysledky" data-year="2026" href="vysledky-evls.html"><span class="pill">Výsledky</span><time>11. 10. 2026 · Viktor Kerel</time><h3>Výsledky EVLS Armwrestling cup + Supermatches</h3><p>Kompletní výsledky soutěže – 38 kategorií.</p></a><a class="post" data-kind="zpravy" data-year="2026" href="clanek-finalni-nominace-na-mistrovstvi-sveta-v-indii-2026.html"><span class="pill">Reprezentace</span><time>23. 9. 2026 · Viktor Kerel</time><h3>Finální nominace na mistrovství světa v Indii 2026</h3><p>Finální nominace na mistrovství Evropy 2026 Juniorské kategorie Kryštof Korčík – AWK Šumavský Medvěd (Junior men 75kg) Lukáš Michna – AWK Fryšták…</p></a><a class="post" data-kind="vysledky" data-year="2026" href="vysledky-malin.html"><span class="pill">Výsledky</span><time>22. 7. 2026 · Viktor Kerel</time><h3>Výsledky Malínského Burger festivalu</h3><p>Kompletní výsledky soutěže – 23 kategorií.</p></a></div>
   <div class="more-link"><a class="btn btn-blue" href="novinky.html">Všechny novinky →</a></div>
-</div></section><!-- ===== ČLENSTVÍ ===== -->
+</div></section><section class="nl-home"><div class="wrap"><style>
+.nl{background:var(--ink);color:#fff;border-radius:20px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.nl h2{font-family:var(--head);font-size:44px;font-weight:600;text-transform:uppercase;line-height:1;margin:0 0 10px}
+.nl p{color:#c4c9d6;margin:0}
+.nl form{display:grid;grid-template-columns:1fr 1fr auto;grid-template-areas:'j e b' 'ok ok ok';gap:10px;align-items:end}
+.nl .nl-j{grid-area:j}.nl .nl-e{grid-area:e}.nl form .btn{grid-area:b}.nl .nl-ok{grid-area:ok}
+.nl label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#aab2c5}
+.nl input[type=text],.nl input[type=email]{font:inherit;padding:13px 14px;border-radius:10px;border:0;width:100%;color:var(--ink)}
+.nl .btn{height:48px;justify-content:center}
+.nl .nl-ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;color:#c4c9d6}
+.nl .nl-ok input{margin-top:3px;flex:none}
+.nl .nl-ok a{color:#fff;text-decoration:underline}
+.nl .hp{display:none}
+@media (max-width:900px){.nl{grid-template-columns:1fr;padding:28px 22px}.nl form{grid-template-columns:1fr;grid-template-areas:'j' 'e' 'ok' 'b'}.nl h2{font-size:36px}}
+</style><div class="nl" id="odber">
+  <div><h2>Novinky e-mailem</h2><p>Nezmeškejte novinky o soutěžích a akcích. Pošleme vám je přímo do e-mailu.</p></div>
+  <form name="novinky" method="POST" action="dekujeme-odber.html" data-netlify="true" netlify-honeypot="obor">
+    <input type="hidden" name="form-name" value="novinky">
+    <p class="hp"><label>Nevyplňujte <input name="obor" tabindex="-1" autocomplete="off"></label></p>
+    <label class="nl-j">Jméno<input type="text" name="jmeno" required autocomplete="name"></label>
+    <label class="nl-e">E-mail<input type="email" name="email" required autocomplete="email"></label>
+    <label class="nl-ok"><input type="checkbox" name="souhlas" value="ano" required><span>Souhlasím se zasíláním novinek ČAWA na tento e-mail. Odhlásit se můžu kdykoli. <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></span></label>
+    <button class="btn btn-red" type="submit">Odebírat</button>
+  </form>
+</div></div></section><!-- ===== ČLENSTVÍ ===== -->
   <section id="clenstvi" class="on-white">
     <div class="wrap">
       <div class="sec-head">

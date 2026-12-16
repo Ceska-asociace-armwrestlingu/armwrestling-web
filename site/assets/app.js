@@ -100,16 +100,9 @@
 (function(){
   // Aktuální tresty: odpočet, průběh, automatické skrytí po skončení
   const bans=document.querySelectorAll('.ban'); if(bans.length){
-    const day=864e5, now=new Date(); let live=0;
-    bans.forEach(b=>{
-      const s=new Date(b.dataset.start+'T00:00:00'), u=new Date(b.dataset.until+'T23:59:59');
-      if(now>u){b.remove();return;} live++;
-      const left=Math.max(0,Math.ceil((u-now)/day)), pct=Math.min(100,Math.max(0,Math.round((now-s)/(u-s)*100)));
-      b.querySelector('[data-days]').textContent=left.toLocaleString('cs-CZ');
-      b.querySelector('[data-pct]').textContent='Uplynulo '+pct+' % trestu';
-      const bar=b.querySelector('[data-bar]'); requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=pct+'%'));
-    });
-    if(!live){const e=document.querySelector('.ban-empty'); if(e) e.hidden=false;}
+    const now=new Date(); let live=0;
+    bans.forEach(b=>{ if(now>new Date(b.dataset.until+'T23:59:59')) b.remove(); else live++; });
+    if(!live){const t=document.querySelector('.ban-wrap'); if(t) t.hidden=true; const e=document.querySelector('.ban-empty'); if(e) e.hidden=false;}
   }
   // Záložky „Co dělat, když…“
   const tl=document.querySelector('.ad-tablist'); if(tl){
