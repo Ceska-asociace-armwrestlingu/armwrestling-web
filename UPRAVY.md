@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Odběr novinek e-mailem** (náhrada formuláře ze starého webu): blok „Novinky e-mailem“ na úvodu a v Novinkách (jméno, e-mail, souhlas), Netlify Forms (zdarma), stránka `dekujeme-odber.html`; Ochrana osobních údajů doplněna o odběr novinek. **Po zveřejnění v Netlify zapnout Forms → Form detection a e-mailové upozornění na info@armwrestling.cz.** Před vypnutím starého webu vyexportovat jeho dosavadní odběratele.
+- [ ] **Odběr novinek e-mailem** (náhrada formuláře ze starého webu): blok „Novinky e-mailem“ na úvodu a v Novinkách (jméno, e-mail, souhlas), Netlify Forms (zdarma), stránka `dekujeme-odber.html`; Ochrana osobních údajů doplněna o odběr novinek. **Po zveřejnění v Netlify zapnout Forms → Form detection a e-mailové upozornění na info@armwrestling.cz.**
 - [ ] **Ochrana osobních údajů:** u členství doplněna adresa trvalého bydliště, e-mail, telefon a u mladších 18 let údaje zákonného zástupce (podle vzorové evidence klubu); „aktualizováno 16. 12. 2026“. Schváleno ČAWA.
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
@@ -18,6 +18,12 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [x] Pozvánka na konferenci 2024 – celý článek z webu vyřazen (11. 12.)
 - [x] 4 fotky z ME 2025 – z článku odstraněny (11. 12.)
 - [x] Logo Jihomoravského kraje – nahrazeno textovým odkazem (11. 12.)
+
+## Po nejbližším zveřejnění (nezapomenout!)
+- [ ] **Netlify → Forms → Enable form detection** (jinak formulář „Novinky e-mailem“ nepřijímá přihlášky).
+- [ ] **Netlify → Forms → Form notifications → Email notification** na info@armwrestling.cz.
+- [ ] Vyzkoušet přihlášku na webu a ověřit, že přišel e-mail.
+- Staré odběratele z WordPressu **neexportujeme** (rozhodnutí ČAWA 16. 12. 2026).
 
 ## Přepnutí domény na Netlify (technický postup)
 1. Netlify → Domain management: přidat `www.armwrestling.cz` (hlavní) a `armwrestling.cz`.
