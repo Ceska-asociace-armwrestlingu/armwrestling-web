@@ -73,19 +73,19 @@ AD_BODY = (
 <section class="on-white"><div class="wrap">
   <div class="sec-head"><div class="sec-title"><h2>Nástroje a odkazy</h2></div><p>Všechno, co potřebujete k ověření léků, vzdělávání i nahlášení podezření.</p></div>
   <div class="tools">{_tools()}</div>
-</div></section>
-<section class="ad-bans"><div class="wrap">
+  <div class="ad-bans">
   <h3 class="ban-h">Zveřejněné tresty</h3>
   <p class="ban-intro">Podle Světového antidopingového kodexu zveřejňujeme po dobu trvání trestu sportovce, kterým byl uložen zákaz činnosti. Po skončení trestu záznam automaticky zmizí.</p>
   <div class="ban-wrap"><table class="ban-tbl"><thead><tr><th>Sportovec</th><th>Soutěž</th><th>Trest</th><th>Platí do</th><th></th></tr></thead>
   <tbody>{''.join(_sanction_card(s) for s in SANCTIONS)}</tbody></table></div>
   <p class="ban-empty" hidden>Momentálně není zveřejněn žádný trest.</p>
   <p class="ban-note">Tresty uložené jinými federacemi ověříte v <a href="https://www.waf-armwrestling.com/WAFSUSP/" {EXT}>databázi WAF ↗</a>.</p>
+  </div>
 </div></section>''')
 
 AD_CSS = '''
   /* ===== Antidoping ===== */
-  .ad-bans{padding-top:0}
+  .ad-bans{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
   .ban-h{font-family:inherit;font-size:18px;font-weight:700;text-transform:none;letter-spacing:0;margin:0 0 6px}
   .ban-intro{font-size:14px;color:var(--muted);max-width:80ch;margin-bottom:12px}
   .ban-wrap{overflow-x:auto}
