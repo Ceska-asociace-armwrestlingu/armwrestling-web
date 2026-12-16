@@ -4,9 +4,13 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Rozhodčí:** odebrán Václav Pech (není rozhodčí, převzato ze starého webu); počet rozhodčích se přepočítal sám.
-- [ ] **Armwrestling Nový Jičín:** e-mail jeremy6666@email.cz místo belunek@armwrestling.cz (karta klubu, stránka klubu, mapa).
-- [ ] **Nejbližší akce na úvodu:** štítek „Challenger“ u dalších akcí vždy na vlastním řádku pod místem (dřív se jednou zalomil, jednou ne); odpočet s českými tvary (1 den / 2 dny / 5 dní, hodina/hodiny/hodin, minuta/minuty/minut).
+_(nic)_
+
+## Zveřejněno 16. 12. 2026
+- [x] **Rozhodčí:** odebrán Václav Pech (není rozhodčí, převzato ze starého webu); počet rozhodčích se přepočítal sám.
+- [x] **Armwrestling Nový Jičín:** e-mail jeremy6666@email.cz místo belunek@armwrestling.cz (karta klubu, stránka klubu, mapa).
+- [x] **Nejbližší akce na úvodu:** štítek „Challenger“ u dalších akcí vždy na vlastním řádku pod místem (dřív se jednou zalomil, jednou ne); odpočet s českými tvary (1 den / 2 dny / 5 dní, hodina/hodiny/hodin, minuta/minuty/minut).
+- [x] **Antidoping podle doporučení Českého Antidopingu (12/2026):** úvod o Českém Antidopingu, kontakt Jaroslav Sládek (viceprezident, jaroslavsladek@seznam.cz), oddíl „Antidoping v našem sportu“ (Český Antidoping, WAF, EAF), název „Český Antidoping“ místo „Antidopingový výbor ČR“; Antidoping v hlavním menu místo Závodníků (Závodníci přesunuti pod „O asociaci“).
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
 Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat odkazy:

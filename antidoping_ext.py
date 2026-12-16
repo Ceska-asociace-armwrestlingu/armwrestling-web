@@ -32,8 +32,8 @@ TABS = [
   '<p>Doplňky stravy neprocházejí kontrolou jako léky a mohou být kontaminované zakázanou látkou, aniž by to stálo na obalu. Za to, co je ve vašem těle, odpovídáte vždy vy, i když jste o látce nevěděli.</p><ul class="do"><li>Kupujte jen ověřené výrobky od důvěryhodných výrobců.</li><li>Vyhněte se přípravkům, které slibují „rychlý nárůst síly“ nebo „hormonální podporu“.</li><li>Schovejte si obal a účtenku, mohou se hodit jako důkaz.</li></ul>',
   [('https://www.antidoping.cz/zakazane-latky/doplnky-stravy', 'Doplňky stravy na antidoping.cz')]),
  ('tue', 'doc', 'Potřebuju zakázaný lék', 'Terapeutická výjimka (TUE)',
-  '<p>Pokud kvůli nemoci musíte užívat lék se zakázanou látkou, požádejte o terapeutickou výjimku hned, jak to vaše situace vyžaduje. U látek zakázaných jen při soutěži podejte žádost nejméně 30 dní před soutěží.</p><ul class="do"><li>Žádost vyplňuje lékař a přikládá zdravotní dokumentaci.</li><li>Pro domácí soutěže ji vyřizuje Antidopingový výbor ČR.</li><li>Výjimka od ADV ČR platí jen v Česku. Před ME a MS si ověřte, zda ji musí uznat WAF, případně o ni požádejte přímo u WAF.</li></ul>',
-  [('https://www.antidoping.cz/zakazane-latky/terapeuticke-vyjimky', 'Terapeutické výjimky (ADV ČR)'), ('https://www.waf-armwrestling.com/tue/', 'TUE u WAF')]),
+  '<p>Pokud kvůli nemoci musíte užívat lék se zakázanou látkou, požádejte o terapeutickou výjimku hned, jak to vaše situace vyžaduje. U látek zakázaných jen při soutěži podejte žádost nejméně 30 dní před soutěží.</p><ul class="do"><li>Žádost vyplňuje lékař a přikládá zdravotní dokumentaci.</li><li>Pro domácí soutěže ji vyřizuje Český Antidoping.</li><li>Výjimka od Českého Antidopingu platí jen v Česku. Před ME a MS si ověřte, zda ji musí uznat WAF, případně o ni požádejte přímo u WAF.</li></ul>',
+  [('https://www.antidoping.cz/zakazane-latky/terapeuticke-vyjimky', 'Terapeutické výjimky (Český Antidoping)'), ('https://www.waf-armwrestling.com/tue/', 'TUE u WAF')]),
  ('kontrola', 'cup', 'Přišel kontrolor', 'Jak probíhá dopingová kontrola',
   '<ol class="ad-steps"><li><b>Oznámení.</b> Kontrolor vám oznámí výběr ke kontrole. Od té chvíle jste stále pod dohledem.</li><li><b>Dostavení.</b> Na kontrolní stanoviště se dostavte co nejdříve. Vezměte si doklad totožnosti a můžete mít s sebou doprovod.</li><li><b>Výběr sady.</b> Sami si vyberete zapečetěnou sadu a zkontrolujete, že je neporušená.</li><li><b>Odběr.</b> Vzorek se rozdělí na A a B. Zapečetíte je sami.</li><li><b>Protokol.</b> Uveďte léky a doplňky, které jste v posledních dnech užili. Zkontrolujte údaje, podepište a vezměte si kopii.</li></ol><p class="warn">Odmítnutí nebo vyhýbání se kontrole je samo o sobě porušením pravidel a trestá se stejně přísně jako pozitivní nález.</p>',
   [('https://www.antidoping.cz/dopingova-kontrola/prava-a-povinnosti', 'Vaše práva a povinnosti'), ('https://www.antidoping.cz/dopingova-kontrola/prubeh', 'Průběh kontroly')]),
@@ -52,13 +52,21 @@ TOOLS = [
  ('book', 'E-learning ADEL', 'Online kurzy WADA v češtině pro závodníky i trenéry.', 'https://www.antidoping.cz/vzdelavani/e-learning'),
  ('search', 'Ověřit status u WAF', 'Databáze WAF: je závodník suspendován nebo v trestu?', 'https://www.waf-armwrestling.com/WAFSUSP/'),
  ('doc', 'Tresty WAF', 'Přehled sportovců potrestaných Světovou federací armwrestlingu.', 'https://www.waf-armwrestling.com/anti-doping/tested-athletes/'),
- ('flag', 'Nahlásit doping', 'Podezření můžete nahlásit Antidopingovému výboru ČR, i zcela anonymně.', 'https://www.antidoping.cz/nahlasit-doping'),
+ ('flag', 'Nahlásit doping', 'Podezření můžete nahlásit Českému Antidopingu, i zcela anonymně.', 'https://www.antidoping.cz/nahlasit-doping'),
 ]
 def _tools():
     return ''.join(f'<a class="tool" href="{u}" {EXT}><span class="tool-ic">{ic(i)}</span><b>{t} <em>↗</em></b><span>{d}</span></a>' for i, t, d, u in TOOLS)
 
 AD_BODY = (
- f'''<section class="ad-what"><div class="wrap">
+ f'''<section class="ad-orgs"><div class="wrap">
+  <div class="sec-head"><div class="sec-title"><h2>Antidoping v našem sportu</h2></div><p>Organizace, které se antidopingem v armwrestlingu zabývají.</p></div>
+  <div class="org-grid">
+    <a class="org" href="https://www.antidoping.cz" {EXT}><b>Český Antidoping <em>↗</em></b><span>Národní antidopingová organizace. Provádí dopingové kontroly v ČR včetně soutěží ČAWA, uděluje terapeutické výjimky pro domácí soutěže a vede vzdělávání.</span></a>
+    <a class="org" href="https://www.waf-armwrestling.com/anti-doping/tested-athletes/" {EXT}><b>WAF <em>↗</em></b><span>Světová federace armwrestlingu, signatář Světového antidopingového kodexu. Na mistrovství světa provádí kontroly, uděluje terapeutické výjimky pro mezinárodní soutěže a zveřejňuje tresty.</span></a>
+    <a class="org" href="https://www.eaf-armwrestling.com/" {EXT}><b>EAF <em>↗</em></b><span>Evropská federace armwrestlingu, pořadatel mistrovství Evropy. Na jejích soutěžích platí antidopingová pravidla WAF.</span></a>
+  </div>
+</div></section>
+<section class="ad-what"><div class="wrap">
   <div class="sec-head"><div class="sec-title"><h2>Co dělat, když…</h2></div><p>Nejčastější situace, ve kterých se závodníci dostanou do problému. Většině se dá předejít.</p></div>
   {_tabs()}
 </div></section>
@@ -98,6 +106,13 @@ AD_CSS = '''
   .ban-note{margin-top:10px;font-size:13px;color:var(--muted)}.ban-note a{color:var(--blue)}
   .ad-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
   .btn-line.ink{color:var(--ink)}
+  .ad-orgs{background:#fff}
+  .org-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .org{display:grid;gap:6px;align-content:start;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);transition:border-color .2s}
+  .org:hover{border-color:var(--blue)}
+  .org b{font-size:17px}.org b em{font-style:normal;color:var(--blue)}
+  .org span{font-size:14px;color:var(--muted)}
+  @media (max-width:980px){.org-grid{grid-template-columns:1fr}}
   .ad-what{background:var(--paper)}
   .ad-tabs{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
   .ad-tablist{display:grid;gap:10px}

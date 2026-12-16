@@ -215,9 +215,9 @@ def post_url(p):
 ORIG = 'https://www.armwrestling.cz/'
 
 # ---------- layout ----------
-NAV = [('souteze.html', 'Soutěže'), ('vysledky.html', 'Výsledky'), ('zavodnici.html', 'Závodníci'), ('kluby.html', 'Kluby'), ('novinky.html', 'Novinky')]
-SUB = [('o-asociaci.html', 'O asociaci'), ('kontakty.html', 'Kontakty'), ('ke-stazeni.html', 'Pravidla a soutěžní řád'), ('rozhodci.html', 'Rozhodčí'),
-       ('treneri.html', 'Trenéři'), ('antidoping.html', 'Antidoping'), ('ke-stazeni.html', 'Ke stažení'), ('clenstvi.html', 'Členství'), ('silna-ruka-skol.html', 'Silná ruka škol'), ('partneri.html', 'Partneři')]
+NAV = [('souteze.html', 'Soutěže'), ('vysledky.html', 'Výsledky'), ('antidoping.html', 'Antidoping'), ('kluby.html', 'Kluby'), ('novinky.html', 'Novinky')]
+SUB = [('o-asociaci.html', 'O asociaci'), ('zavodnici.html', 'Závodníci'), ('kontakty.html', 'Kontakty'), ('ke-stazeni.html', 'Pravidla a soutěžní řád'), ('rozhodci.html', 'Rozhodčí'),
+       ('treneri.html', 'Trenéři'), ('ke-stazeni.html', 'Ke stažení'), ('clenstvi.html', 'Členství'), ('silna-ruka-skol.html', 'Silná ruka škol'), ('partneri.html', 'Partneři')]
 SUBPAGES = {p for p, _ in SUB}
 def header(active):
     nav = ''.join(f'<li><a href="{h}"{" class=\"active\"" if active == h else ""}>{l}</a></li>' for h, l in NAV)

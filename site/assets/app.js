@@ -73,12 +73,14 @@
     const img=document.getElementById('neImg'), pw=img.parentElement;
     if(ev.img!==null){img.src=['assets/img/vanocni.webp','assets/img/seminar.webp','assets/img/golem.webp','assets/img/podivin.webp'][ev.img];img.alt='Plakát '+ev.n;pw.style.display='';} else pw.style.display='none';
     const diff=Math.max(0,new Date(ev.d).getTime()-now);
-    document.getElementById('cdD').textContent=Math.floor(diff/864e5);
-    document.getElementById('cdH').textContent=Math.floor(diff/36e5)%24;
-    document.getElementById('cdM').textContent=Math.floor(diff/6e4)%60;
+    const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);  // český tvar: 1 den, 2–4 dny, 5+ dní
+    const dd=Math.floor(diff/864e5), hh=Math.floor(diff/36e5)%24, mm=Math.floor(diff/6e4)%60;
+    document.getElementById('cdD').textContent=dd; document.getElementById('cdDl').textContent=pl(dd,'den','dny','dní');
+    document.getElementById('cdH').textContent=hh; document.getElementById('cdHl').textContent=pl(hh,'hodina','hodiny','hodin');
+    document.getElementById('cdM').textContent=mm; document.getElementById('cdMl').textContent=pl(mm,'minuta','minuty','minut');
     const rest=EVENTS.filter(e=>new Date(e.d).getTime()>now).slice(1,3);
     const M=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
-    document.getElementById('neMore').innerHTML=rest.length?'<span class="nm-h">Další akce</span>'+rest.map(e=>{const d=new Date(e.d);return `<div class="nm"><div class="nm-d"><b>${d.getDate()}</b>${M[d.getMonth()]}</div><div><strong>${e.n}${e.ch?'<span class="nm-ch">Challenger</span>':''}</strong><small>${e.p.split(' · ')[0]}</small></div></div>`}).join(''):'';
+    document.getElementById('neMore').innerHTML=rest.length?'<span class="nm-h">Další akce</span>'+rest.map(e=>{const d=new Date(e.d);return `<div class="nm"><div class="nm-d"><b>${d.getDate()}</b>${M[d.getMonth()]}</div><div><strong>${e.n}</strong><small>${e.p.includes(' · ')?e.p.split(' · ')[0]:''}${e.ch?'<span class="nm-ch'+(e.p.includes(' · ')?'':' solo')+'">Challenger</span>':''}</small></div></div>`}).join(''):'';
   }
   nextEvent(); setInterval(nextEvent,30000);
 
