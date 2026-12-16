@@ -452,6 +452,9 @@
   @media (prefers-reduced-motion:reduce){.pc-row s::after,.pc-row strong,.pc-row em{transition:none!important;opacity:1!important;transform:none!important}.reveal,.belt,.shine-bar,.belt-glow,.save::after,.pts-dots span{animation:none!important;transition:none!important;opacity:1;transform:none}}
 
 
+  .ch-rules{list-style:none;display:grid;gap:8px;margin:16px 0 18px;padding:0;font-size:15px;line-height:1.5}
+  .ch-rules li{padding-left:18px;position:relative}
+  .ch-rules li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--red)}
   /* ===== Srovnání startovného ===== */
   .prices{display:flex;flex-direction:column;justify-content:center}
   .prices .pr-note{font-size:17px;line-height:1.6;margin:6px 0 22px;max-width:46ch}
@@ -722,6 +725,13 @@
           <h3 class="t">ČAWA <span>Challenger</span> Series</h3>
           <p>Celoroční bodovaná série domácích soutěží. Body se sčítají za celý kalendářní rok a nejvšestrannější závodníci jsou oceněni na konci roku. Odměňuje se pravidelná účast, ne jen jedno vítězství.</p>
           <p class="member">Sérii může vyhrát každý člen ČAWA – členové jsou do hodnocení zařazeni automaticky. Reprezentanti ČR se do bodování nezapočítávají.</p>
+          <ul class="ch-rules">
+            <li>Body za umístění se počítají <b>za každou ruku zvlášť</b>. Za účast je 5 bodů jednou za soutěž v každé kategorii série, ve které startujete.</li>
+            <li>Junior, který startuje i mezi dospělými, sbírá body do obou kategorií. Kategorie nováčků se nepočítají.</li>
+            <li><b>Shoda bodů:</b> rozhoduje víc 1. míst, pak víc 2. a pak víc 3. míst.</li>
+            <li><b>Nejlepší klub roku:</b> kluby sbírají body za týmové pořadí na soutěžích série (10, 7, 5, 3, 2, 1).</li>
+            <li><b>Lednová soutěž:</b> členské příspěvky na nový rok jsou splatné do 31. 1. Do té doby je pořadí předběžné – body se počítají členům z minulého roku i těm, kdo už zaplatili nový. Kdo do 31. 1. nezaplatí, jeho body se škrtnou.</li>
+          </ul>
           <ul class="prizes">
             <li>🏆 Šampionské pásy pro celkové vítěze kategorií</li>
             <li>🥈 Ocenění za 2. a 3. místo</li>
@@ -736,8 +746,8 @@
               <tr><td>4. místo</td><td>3</td></tr><tr><td>5. místo</td><td>2</td></tr><tr><td>6. místo</td><td>1</td></tr>
             </tbody>
           </table>
-          <p class="pts-note">+ 5 bodů za každou účast na soutěži série</p>
-          <a class="btn btn-red" href="https://www.armwrestling.cz/cawa-challenger-series/" target="_blank" rel="noopener" style="margin-top:16px">Pravidla série →</a>
+          <p class="pts-note">+ 5 bodů za účast na každé soutěži série</p>
+          <a class="btn btn-red" href="clanek-cawa-challenger-series.html" style="margin-top:16px">Pravidla série →</a>
         </div>
       </div>
     </div>
