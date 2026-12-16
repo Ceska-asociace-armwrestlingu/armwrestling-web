@@ -67,10 +67,11 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 - Přihláška: Google formulář `1g4cJFmDgt9_-HbyvmnZS6aHxR_wQclXs4dMNeIcVH1E` (musí mít zapnuté „Přijímat odpovědi“).
 
 ## Pravidla ČAWA Challenger Series (potvrzeno ČAWA 14. 12. 2026)
+Podrobná pravidla výpočtu jsou **jen pro nás** – na webu je jen tabulka bodů, text o členech/reprezentantech a řádek o Nejlepším klubu roku (přání ČAWA 16. 12. 2026).
 - Bodují jen **členové ČAWA**, státní reprezentanti ne. Kategorie série: Senioři, Seniorky, Masters (muži), Junioři U15, U18, U23, Juniorky. **Nováčci se nepočítají.**
 - Za každou kategorii série, ve které závodník na soutěži startuje: **5 bodů za účast** (jednou za soutěž, ne za ruku) + body za umístění **za každou ruku zvlášť**: 1. 10, 2. 7, 3. 5, 4. 3, 5. 2, 6. 1. Junior startující i mezi seniory sbírá body do obou sérií (včetně 5 za účast v každé).
 - Kluby: body za týmové pořadí soutěže (10, 7, 5, 3, 2, 1), bez bodů za účast. Vítěz = Nejlepší klub roku.
-- Shoda bodů: rozhoduje víc 1. míst, pak 2., pak 3.; při úplné shodě (body i medaile) **sdílejí stejné místo** v pořadí (např. dva na 4. místě, další je 6.). Dělená místa ve výsledcích soutěží se neřeší – výsledky přicházejí ze scorekeepingového systému.
+- Shoda bodů: závodníci se stejnými body **sdílejí místo** v pořadí (např. dva na 4. místě, další je 6.). **Jen u 1.–3. místa** rozhodují medaile ze soutěží: víc 1. míst, pak 2., pak 3. (při úplné shodě i tam sdílejí). Dělená místa ve výsledcích soutěží se neřeší – výsledky přicházejí ze scorekeepingového systému.
 - Bodované soutěže 2026: Podivín, Golemova ruka, MČR, Břeclavská páka, Šumperk, Dobrá Voda Cup, EVLS (Malín a Vánoční páka ne).
 - **Seznam členů** (jména, roky narození, platby) posílá ČAWA zvlášť – obsahuje osobní údaje, **nikdy ho nedávat do repozitáře** (je veřejný). Na web jdou jen jména a body ze soutěží.
 - Postup od 2027: protokol soutěže → výsledky na web → výpočet (`tools/challenger_calc.py`) → kontrolní přehled ČAWA (nečlenové, jiné tvary jmen, shody bodů) → zveřejnění.

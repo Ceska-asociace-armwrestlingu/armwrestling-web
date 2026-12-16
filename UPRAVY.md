@@ -5,8 +5,7 @@ Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
 - [ ] **Vlastní stránka „Stránka nenalezena“ (404.html)** v designu webu s odkazy na hlavní stránky (noindex, mimo sitemap, funguje i na vnořených adresách).
-- [ ] **Challenger – sdílená místa:** při úplné shodě bodů i medailí sdílejí závodníci místo (text v pravidlech + výpočet `standings()` v `tools/challenger_calc.py`).
-- [ ] **Pravidla Challengeru na webu** (Soutěže → ČAWA Challenger Series): body za každou ruku, 5 za účast, junioři v obou kategoriích, nováčci ne, shoda bodů, Nejlepší klub roku, předběžné pořadí do 31. 1.; tlačítko „Pravidla série“ vede na článek na novém webu místo starého WordPressu.
+- [ ] **Challenger na stránce Soutěže:** doplněn jen řádek o Nejlepším klubu roku (body za týmové pořadí); tlačítko „Pravidla série“ vede na článek na novém webu místo starého WordPressu. Ostatní pravidla výpočtu jsou jen v CLAUDE.md (přání ČAWA).
 - [ ] **Odběr novinek e-mailem** (náhrada formuláře ze starého webu): blok „Novinky e-mailem“ na úvodu a v Novinkách (jméno, e-mail, souhlas), Netlify Forms (zdarma), stránka `dekujeme-odber.html`; Ochrana osobních údajů doplněna o odběr novinek. **Po zveřejnění v Netlify zapnout Forms → Form detection a e-mailové upozornění na info@armwrestling.cz.**
 - [ ] **Ochrana osobních údajů:** u členství doplněna adresa trvalého bydliště, e-mail, telefon a u mladších 18 let údaje zákonného zástupce (podle vzorové evidence klubu); „aktualizováno 16. 12. 2026“. Schváleno ČAWA.
 
