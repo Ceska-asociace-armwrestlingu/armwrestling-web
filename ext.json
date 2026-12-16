@@ -1,8 +1,9 @@
 {
-"https://www.armwrestling.cz/antidoping.html": [
-"antidoping.html"
+"https://www.armwrestling.cz/404.html": [
+"404.html"
 ],
 "https://www.eaf-armwrestling.com/": [
+"404.html",
 "antidoping.html",
 "challenger-2026.html",
 "clanek-cawa-challanger-series-2026.html",
@@ -84,6 +85,7 @@
 "zavodnici.html"
 ],
 "https://www.waf-armwrestling.com/": [
+"404.html",
 "antidoping.html",
 "challenger-2026.html",
 "clanek-cawa-challanger-series-2026.html",
@@ -165,6 +167,7 @@
 "zavodnici.html"
 ],
 "https://www.facebook.com/czecharmwrestling": [
+"404.html",
 "antidoping.html",
 "challenger-2026.html",
 "clanek-cawa-challanger-series-2026.html",
@@ -246,6 +249,7 @@
 "zavodnici.html"
 ],
 "https://www.instagram.com/czech_armwrestling_association/": [
+"404.html",
 "antidoping.html",
 "challenger-2026.html",
 "clanek-cawa-challanger-series-2026.html",
@@ -326,49 +330,8 @@
 "vysledky.html",
 "zavodnici.html"
 ],
-"https://www.antidoping.cz": [
-"antidoping.html"
-],
-"https://www.wada-ama.org/en": [
-"antidoping.html"
-],
-"https://www.waf-armwrestling.com/WAFSUSP/": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/zakazane-latky/lecive-pripravky-oznacene-pro-doping": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/zakazane-latky/doplnky-stravy": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/zakazane-latky/terapeuticke-vyjimky": [
-"antidoping.html"
-],
-"https://www.waf-armwrestling.com/tue/": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/dopingova-kontrola/prava-a-povinnosti": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/dopingova-kontrola/prubeh": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/aplikace-cisty-sport": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/zakazane-latky/zakazane-latky-a-metody": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/vzdelavani/e-learning": [
-"antidoping.html"
-],
-"https://www.waf-armwrestling.com/anti-doping/tested-athletes/": [
-"antidoping.html"
-],
-"https://www.antidoping.cz/nahlasit-doping": [
-"antidoping.html"
-],
 "https://www.caspv.cz/": [
+"404.html",
 "antidoping.html",
 "challenger-2026.html",
 "clanek-cawa-challanger-series-2026.html",
@@ -450,6 +413,7 @@
 "zavodnici.html"
 ],
 "https://stegram.cz/": [
+"404.html",
 "antidoping.html",
 "challenger-2026.html",
 "clanek-cawa-challanger-series-2026.html",
@@ -529,6 +493,51 @@
 "vysledky-zivotice25.html",
 "vysledky.html",
 "zavodnici.html"
+],
+"https://www.armwrestling.cz/antidoping.html": [
+"antidoping.html"
+],
+"https://www.antidoping.cz": [
+"antidoping.html"
+],
+"https://www.wada-ama.org/en": [
+"antidoping.html"
+],
+"https://www.waf-armwrestling.com/WAFSUSP/": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/zakazane-latky/lecive-pripravky-oznacene-pro-doping": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/zakazane-latky/doplnky-stravy": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/zakazane-latky/terapeuticke-vyjimky": [
+"antidoping.html"
+],
+"https://www.waf-armwrestling.com/tue/": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/dopingova-kontrola/prava-a-povinnosti": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/dopingova-kontrola/prubeh": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/aplikace-cisty-sport": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/zakazane-latky/zakazane-latky-a-metody": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/vzdelavani/e-learning": [
+"antidoping.html"
+],
+"https://www.waf-armwrestling.com/anti-doping/tested-athletes/": [
+"antidoping.html"
+],
+"https://www.antidoping.cz/nahlasit-doping": [
+"antidoping.html"
 ],
 "https://www.armwrestling.cz/challenger-2026.html": [
 "challenger-2026.html"

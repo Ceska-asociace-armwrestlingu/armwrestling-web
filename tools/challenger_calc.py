@@ -25,6 +25,14 @@ for cid in COMPS:
             k = fold(n)
             if (k, s) not in seen: seen.add((k, s)); pts[s][k] += 5
             pts[s][k] += PTS.get(i + 1, 0); det[(s, k)].append(f'{cid}:{c["h"][0]}{i+1}')
+def standings(table, medals):
+    '''Pořadí série: body, pak počet 1., 2., 3. míst; při úplné shodě stejné místo (1, 2, 2, 4 …).'''
+    key = lambda k: (table[k], *medals.get(k, (0, 0, 0)))
+    order = sorted(table, key=key, reverse=True); out = []; prev = None
+    for i, k in enumerate(order):
+        rank = out[-1][0] if prev is not None and key(k) == prev else i + 1
+        out.append((rank, k, table[k])); prev = key(k)
+    return out
 wb = openpyxl.load_workbook('data/Cawa_Challenger_Series.xlsx', data_only=True)
 ok = bad = 0
 for ws in wb.worksheets:

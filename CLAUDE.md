@@ -29,6 +29,7 @@ Po každé změně spusť build a **všechny čtyři kontroly – vždy, i před
 | `silna_ruka_skol.py` | Stránka projektu Silná ruka škol (ČAWA × ČASPV, `silna-ruka-skol.html`). Projekt se připravuje – nevymýšlet termíny ani formát. Kontakt `SRS_MAIL` (Jakub Dulawa). Odkazy: menu, úvod (`srs-promo`), Partneři, novinka v `build_site.py`. |
 | `ochrana_udaju.py` | Stránka Ochrana osobních údajů (odkaz jen v patičce). Web nemá cookies ani analytiku – při jejich přidání upravit text. |
 | `novinky_odber.py` | Odběr novinek e-mailem (`NL_FORM` – úvod a Novinky), Netlify Forms (`data-netlify`, honeypot), děkovná stránka `dekujeme-odber.html` (noindex, mimo sitemap). Rozesílání je ruční. |
+| `stranka_404.py` | Vlastní stránka „Stránka nenalezena“ (`404.html`, `<base href="/">` kvůli vnořeným adresám, noindex, mimo sitemap). |
 | `clubs_partners.py` | Mapa klubů (`GEO` souřadnice), „Jak začít“, stránka Partneři (`OFFER`). |
 | `results.json` | Strukturované výsledky soutěží (generuje `build_results.py` z `results_data.txt`). |
 | `data/posts.json` | Export článků z původního WordPressu (wp-json). |
@@ -69,7 +70,7 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 - Bodují jen **členové ČAWA**, státní reprezentanti ne. Kategorie série: Senioři, Seniorky, Masters (muži), Junioři U15, U18, U23, Juniorky. **Nováčci se nepočítají.**
 - Za každou kategorii série, ve které závodník na soutěži startuje: **5 bodů za účast** (jednou za soutěž, ne za ruku) + body za umístění **za každou ruku zvlášť**: 1. 10, 2. 7, 3. 5, 4. 3, 5. 2, 6. 1. Junior startující i mezi seniory sbírá body do obou sérií (včetně 5 za účast v každé).
 - Kluby: body za týmové pořadí soutěže (10, 7, 5, 3, 2, 1), bez bodů za účast. Vítěz = Nejlepší klub roku.
-- Shoda bodů: rozhoduje víc 1. míst, pak 2., pak 3.
+- Shoda bodů: rozhoduje víc 1. míst, pak 2., pak 3.; při úplné shodě (body i medaile) **sdílejí stejné místo** v pořadí (např. dva na 4. místě, další je 6.). Dělená místa ve výsledcích soutěží se neřeší – výsledky přicházejí ze scorekeepingového systému.
 - Bodované soutěže 2026: Podivín, Golemova ruka, MČR, Břeclavská páka, Šumperk, Dobrá Voda Cup, EVLS (Malín a Vánoční páka ne).
 - **Seznam členů** (jména, roky narození, platby) posílá ČAWA zvlášť – obsahuje osobní údaje, **nikdy ho nedávat do repozitáře** (je veřejný). Na web jdou jen jména a body ze soutěží.
 - Postup od 2027: protokol soutěže → výsledky na web → výpočet (`tools/challenger_calc.py`) → kontrolní přehled ČAWA (nečlenové, jiné tvary jmen, shody bodů) → zveřejnění.

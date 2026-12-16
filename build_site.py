@@ -528,6 +528,7 @@ exec(open('golems_hand.py', encoding='utf-8').read())
 exec(open('silna_ruka_skol.py', encoding='utf-8').read())
 exec(open('ochrana_udaju.py', encoding='utf-8').read())
 exec(open('novinky_odber.py', encoding='utf-8').read())
+exec(open('stranka_404.py', encoding='utf-8').read())
 with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(AD_CSS)
 with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(AD_JS)
 page('antidoping.html', 'Antidoping', 'antidoping.html',
