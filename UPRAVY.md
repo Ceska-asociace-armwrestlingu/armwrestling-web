@@ -7,6 +7,7 @@ Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 _(nic)_
 
 ## Zveřejněno 16. 12. 2026
+- [x] **Mobilní menu:** po rozkliknutí jde posunout až na poslední položku (výška podle viditelné části obrazovky v Safari, `100dvh`).
 - [x] **Rozhodčí:** odebrán Václav Pech (není rozhodčí, převzato ze starého webu); počet rozhodčích se přepočítal sám.
 - [x] **Armwrestling Nový Jičín:** e-mail jeremy6666@email.cz místo belunek@armwrestling.cz (karta klubu, stránka klubu, mapa).
 - [x] **Nejbližší akce na úvodu:** štítek „Challenger“ u dalších akcí vždy na vlastním řádku pod místem (dřív se jednou zalomil, jednou ne); odpočet s českými tvary (1 den / 2 dny / 5 dní, hodina/hodiny/hodin, minuta/minuty/minut).
