@@ -4,6 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Antidoping – decentnější tresty:** sekce přesunuta na konec stránky, místo velké karty s odpočtem dní a ukazatelem průběhu je malá tabulka „Zveřejněné tresty“ (sportovec, soutěž, trest, platí do, oznámení); na mobilu pod sebou. Po skončení trestu záznam dál automaticky zmizí.
 - [ ] **Vlastní stránka „Stránka nenalezena“ (404.html)** v designu webu s odkazy na hlavní stránky (noindex, mimo sitemap, funguje i na vnořených adresách).
 - [ ] **Challenger na stránce Soutěže:** doplněn jen řádek o Nejlepším klubu roku (body za týmové pořadí); tlačítko „Pravidla série“ vede na článek na novém webu místo starého WordPressu. Ostatní pravidla výpočtu jsou jen v CLAUDE.md (přání ČAWA).
 - [ ] **Odběr novinek e-mailem** (náhrada formuláře ze starého webu): blok „Novinky e-mailem“ na úvodu a v Novinkách (jméno, e-mail, souhlas), Netlify Forms (zdarma), stránka `dekujeme-odber.html`; Ochrana osobních údajů doplněna o odběr novinek. **Po zveřejnění v Netlify zapnout Forms → Form detection a e-mailové upozornění na info@armwrestling.cz.**

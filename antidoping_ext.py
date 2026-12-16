@@ -5,17 +5,10 @@ SANCTIONS = [
          until_h='28. 4. 2029', src='clanek-dopingove-kontroly-mistrovstvi-ceske-republiky-28-03-2026.html'),
 ]
 def _sanction_card(s):
-    return f'''<article class="ban" data-start="{s['start']}" data-until="{s['until']}">
-  <div class="ban-top"><span class="ban-pill">Zákaz činnosti</span><span class="ban-left"><b data-days>–</b> dní do konce trestu</span></div>
-  <h3>{esc(s['name'])}</h3>
-  <dl class="ban-meta">
-    <div><dt>Soutěž</dt><dd>{esc(s['event'])}<small>{esc(s['where'])}</small></dd></div>
-    <div><dt>Kontrola</dt><dd>{esc(s['test'])}</dd></div>
-    <div><dt>Trest</dt><dd>{esc(s['length'])}<small>do {esc(s['until_h'])}</small></dd></div>
-  </dl>
-  <div class="ban-bar" role="img" aria-label="Uplynulá část trestu"><span data-bar></span></div>
-  <div class="ban-foot"><span data-pct></span><a href="{s['src']}">Veřejné oznámení ČAWA →</a></div>
-</article>'''
+    # decentní řádek: bez odpočtu dní a ukazatele průběhu (přání ČAWA 16. 12. 2026)
+    return (f'<tr class="ban" data-start="{s['start']}" data-until="{s['until']}"><td data-l="Sportovec">{esc(s['name'])}</td>'
+            f'<td data-l="Soutěž">{esc(s['event'])}</td><td data-l="Trest">{esc(s['length'])}</td><td data-l="Platí do">{esc(s['until_h'])}</td>'
+            f'<td><a href="{s['src']}">Oznámení</a></td></tr>')
 
 ICON = {
  'pill': '<path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="M8.5 8.5l7 7"/>',
@@ -65,14 +58,7 @@ def _tools():
     return ''.join(f'<a class="tool" href="{u}" {EXT}><span class="tool-ic">{ic(i)}</span><b>{t} <em>↗</em></b><span>{d}</span></a>' for i, t, d, u in TOOLS)
 
 AD_BODY = (
- f'''<section class="on-white ad-bans"><div class="wrap">
-  <div class="sec-head"><div class="sec-title"><h2>Aktuální tresty</h2></div><p>Sportovci, kterým ČAWA zveřejnila zákaz činnosti. Po dobu trestu nesmějí startovat na žádné soutěži ani se jí účastnit v jiné roli, například jako trenér nebo rozhodčí.</p></div>
-  <div class="ban-list">{''.join(_sanction_card(s) for s in SANCTIONS)}</div>
-  <p class="ban-empty" hidden>Momentálně není zveřejněn žádný aktivní trest.</p>
-  <p class="ban-note">Údaje zveřejňujeme podle Světového antidopingového kodexu po dobu trvání trestu. Po jeho skončení záznam ze seznamu automaticky zmizí. Tresty uložené jinými federacemi ověříte v databázi WAF.</p>
-  <div class="ad-cta"><a class="btn btn-line ink" href="https://www.waf-armwrestling.com/WAFSUSP/" {EXT}>Ověřit závodníka u WAF ↗</a></div>
-</div></section>
-<section class="ad-what"><div class="wrap">
+ f'''<section class="ad-what"><div class="wrap">
   <div class="sec-head"><div class="sec-title"><h2>Co dělat, když…</h2></div><p>Nejčastější situace, ve kterých se závodníci dostanou do problému. Většině se dá předejít.</p></div>
   {_tabs()}
 </div></section>
@@ -87,27 +73,29 @@ AD_BODY = (
 <section class="on-white"><div class="wrap">
   <div class="sec-head"><div class="sec-title"><h2>Nástroje a odkazy</h2></div><p>Všechno, co potřebujete k ověření léků, vzdělávání i nahlášení podezření.</p></div>
   <div class="tools">{_tools()}</div>
+</div></section>
+<section class="ad-bans"><div class="wrap">
+  <h3 class="ban-h">Zveřejněné tresty</h3>
+  <p class="ban-intro">Podle Světového antidopingového kodexu zveřejňujeme po dobu trvání trestu sportovce, kterým byl uložen zákaz činnosti. Po skončení trestu záznam automaticky zmizí.</p>
+  <div class="ban-wrap"><table class="ban-tbl"><thead><tr><th>Sportovec</th><th>Soutěž</th><th>Trest</th><th>Platí do</th><th></th></tr></thead>
+  <tbody>{''.join(_sanction_card(s) for s in SANCTIONS)}</tbody></table></div>
+  <p class="ban-empty" hidden>Momentálně není zveřejněn žádný trest.</p>
+  <p class="ban-note">Tresty uložené jinými federacemi ověříte v <a href="https://www.waf-armwrestling.com/WAFSUSP/" {EXT}>databázi WAF ↗</a>.</p>
 </div></section>''')
 
 AD_CSS = '''
   /* ===== Antidoping ===== */
-  .ad-bans .sec-head p{max-width:60ch}
-  .ban-list{display:grid;gap:18px}
-  .ban{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:4px solid #d9a3a6;border-radius:12px;padding:16px 20px 14px}
-  .ban-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  .ban-pill{background:#f4f5f8;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
-  .ban-left{font-size:13px;color:var(--muted)}.ban-left b{font-weight:700;color:var(--ink);margin-right:3px}
-  .ban h3{font-family:inherit;letter-spacing:0;font-size:18px;line-height:1.3;font-weight:700;text-transform:none;margin:10px 0 12px}
-  .ban-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
-  .ban-meta dt{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-  .ban-meta dd{font-weight:600;overflow-wrap:anywhere}.ban-meta small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
-  .ban-meta ul{list-style:none;display:grid;gap:2px}
-  .ban-bar{height:4px;border-radius:99px;background:#eef0f4;margin-top:14px;overflow:hidden}
-  .ban-bar span{display:block;height:100%;width:0;background:#9aa3b5;border-radius:inherit;transition:width 1.2s ease}
-  .ban-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}
-  .ban-foot a{color:var(--blue);font-weight:600}
-  .ban-empty{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-  .ban-note{margin-top:18px;font-size:14px;color:var(--muted);max-width:80ch}
+  .ad-bans{padding-top:0}
+  .ban-h{font-family:inherit;font-size:18px;font-weight:700;text-transform:none;letter-spacing:0;margin:0 0 6px}
+  .ban-intro{font-size:14px;color:var(--muted);max-width:80ch;margin-bottom:12px}
+  .ban-wrap{overflow-x:auto}
+  .ban-tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .ban-tbl th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+  .ban-tbl td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .ban-tbl td a{color:var(--blue);font-weight:600}
+  .ban-empty{font-size:14px;color:var(--muted)}
+  @media (max-width:700px){.ban-tbl thead{display:none}.ban-tbl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.ban-tbl td{display:flex;gap:10px;border:0;padding:2px 0;white-space:normal}.ban-tbl td[data-l]::before{content:attr(data-l);color:var(--muted);min-width:80px;font-size:13px}}
+  .ban-note{margin-top:10px;font-size:13px;color:var(--muted)}.ban-note a{color:var(--blue)}
   .ad-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
   .btn-line.ink{color:var(--ink)}
   .ad-what{background:var(--paper)}
@@ -146,7 +134,7 @@ AD_CSS = '''
   .tool-ic{width:48px;height:48px;border-radius:12px;background:var(--blue-lt);color:var(--blue);display:grid;place-items:center;margin-bottom:6px}
   .tool b{font-size:17px}.tool b em{font-style:normal;color:var(--blue)}
   .tool span:last-child{font-size:14px;color:var(--muted)}
-  @media (max-width:980px){.ban-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-tabs{grid-template-columns:1fr}.ad-tablist{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-2027 .wrap{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:980px){.ad-tabs{grid-template-columns:1fr}.ad-tablist{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-2027 .wrap{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:600px){.ban{padding:14px 16px}.ban-meta{grid-template-columns:1fr}.ad-tablist{grid-template-columns:1fr}.y27-grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.ad-panel{padding:22px}}
   @media (prefers-reduced-motion:reduce){.ban-bar span,.ad-panel,.tool,.ad-tablist button{transition:none;animation:none}}
 '''
@@ -155,16 +143,9 @@ AD_JS = '''
 (function(){
   // Aktuální tresty: odpočet, průběh, automatické skrytí po skončení
   const bans=document.querySelectorAll('.ban'); if(bans.length){
-    const day=864e5, now=new Date(); let live=0;
-    bans.forEach(b=>{
-      const s=new Date(b.dataset.start+'T00:00:00'), u=new Date(b.dataset.until+'T23:59:59');
-      if(now>u){b.remove();return;} live++;
-      const left=Math.max(0,Math.ceil((u-now)/day)), pct=Math.min(100,Math.max(0,Math.round((now-s)/(u-s)*100)));
-      b.querySelector('[data-days]').textContent=left.toLocaleString('cs-CZ');
-      b.querySelector('[data-pct]').textContent='Uplynulo '+pct+' % trestu';
-      const bar=b.querySelector('[data-bar]'); requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=pct+'%'));
-    });
-    if(!live){const e=document.querySelector('.ban-empty'); if(e) e.hidden=false;}
+    const now=new Date(); let live=0;
+    bans.forEach(b=>{ if(now>new Date(b.dataset.until+'T23:59:59')) b.remove(); else live++; });
+    if(!live){const t=document.querySelector('.ban-wrap'); if(t) t.hidden=true; const e=document.querySelector('.ban-empty'); if(e) e.hidden=false;}
   }
   // Záložky „Co dělat, když…“
   const tl=document.querySelector('.ad-tablist'); if(tl){

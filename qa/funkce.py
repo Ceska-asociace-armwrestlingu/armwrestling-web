@@ -61,7 +61,8 @@ with sync_playwright() as p:
     if not m.locator('nav>ul').is_visible(): P.append('mobilní menu se neotevřelo')
     # Antidoping: karta trestu
     pg.goto(site('antidoping.html')); pg.wait_for_timeout(1800)
-    if pg.locator('.ban').count()==0 or '–' in pg.inner_text('[data-days]'): P.append('antidoping: karta / odpočet')
+    # zveřejněné tresty: aktivní trest je v tabulce, skončený zmizí (tabulka bez odpočtu – přání ČAWA 16. 12. 2026)
+    if pg.locator('tr.ban').count()==0 and pg.locator('.ban-empty:not([hidden])').count()==0: P.append('antidoping: tabulka trestů')
     # Kluby mapa
     pg.goto(site('kluby.html')); pg.wait_for_timeout(300)
     print('kluby: bodů na mapě', pg.locator('svg circle, svg .pin, .map-pin').count())
