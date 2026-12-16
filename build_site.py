@@ -459,7 +459,7 @@ filt = ('<div class="news-filter" id="newsFilter">'
         '<select id="newsYear" aria-label="Rok"><option value="all">Všechny roky</option>' + ''.join(f'<option>{y}</option>' for y in years) + '</select></div>')
 page('novinky.html', 'Novinky', 'novinky.html',
      page_head('Novinky', f'Všech {len(POSTS)} zpráv a výsledků od roku {years[-1]}.', [(None, 'Novinky')]) +
-     wrap_section(f'{filt}<div class="news-list" id="newsList">{news_cards(POSTS, feat=False)}</div><p class="news-empty" id="newsEmpty" hidden>V tomto výběru nejsou žádné příspěvky.</p>') + wrap_section(NL_FORM))
+     wrap_section(f'{filt}<div class="news-list" id="newsList">{news_cards(POSTS, feat=False)}</div><p class="news-empty" id="newsEmpty" hidden>V tomto výběru nejsou žádné příspěvky.</p>') + wrap_section(NL_FORM_NEWS))
 
 for i, p in enumerate(POSTS):
     if p['kind'] == 'structured': continue

@@ -17,10 +17,10 @@ NL_CSS = '''<style>
 .nl .hp{display:none}
 @media (max-width:900px){.nl{grid-template-columns:1fr;padding:28px 22px}.nl form{grid-template-columns:1fr;grid-template-areas:'j' 'e' 'ok' 'b'}.nl h2{font-size:36px}}
 </style>'''
-NL_FORM = NL_CSS + '''<div class="nl" id="odber">
+NL_FORM_T = NL_CSS + '''<div class="nl" id="odber">
   <div><h2>Novinky e-mailem</h2><p>Nezmeškejte novinky o soutěžích a akcích. Pošleme vám je přímo do e-mailu.</p></div>
   <form name="novinky" method="POST" action="dekujeme-odber.html" data-netlify="true" netlify-honeypot="obor">
-    <input type="hidden" name="form-name" value="novinky">
+    <input type="hidden" name="form-name" value="novinky"><input type="hidden" name="zdroj" value="{ZDROJ}">
     <p class="hp"><label>Nevyplňujte <input name="obor" tabindex="-1" autocomplete="off"></label></p>
     <label class="nl-j">Jméno<input type="text" name="jmeno" required autocomplete="name"></label>
     <label class="nl-e">E-mail<input type="email" name="email" required autocomplete="email"></label>
@@ -28,6 +28,8 @@ NL_FORM = NL_CSS + '''<div class="nl" id="odber">
     <button class="btn btn-red" type="submit">Odebírat</button>
   </form>
 </div>'''
+NL_FORM = NL_FORM_T.replace('{ZDROJ}', 'úvod')            # odkud se člověk přihlásil (vidět v Netlify u každé přihlášky)
+NL_FORM_NEWS = NL_FORM_T.replace('{ZDROJ}', 'novinky')
 
 page('dekujeme-odber.html', 'Děkujeme za přihlášení k odběru', None,
      page_head('Děkujeme!', 'Jste přihlášeni k odběru novinek ČAWA. Novinky vám budeme posílat e-mailem.', [(None, 'Odběr novinek')]) +

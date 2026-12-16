@@ -19,7 +19,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - [x] Logo Jihomoravského kraje – nahrazeno textovým odkazem (11. 12.)
 
 ## Po nejbližším zveřejnění (nezapomenout!)
-- [ ] **Netlify → Forms → Enable form detection** (jinak formulář „Novinky e-mailem“ nepřijímá přihlášky).
+- [x] **Netlify → Forms → Enable form detection** – zapnuto 16. 12. 2026, poté nové zveřejnění (formulář má pole „zdroj“: úvod / novinky).
 - [ ] **Netlify → Forms → Form notifications → Email notification** na info@armwrestling.cz.
 - [ ] Vyzkoušet přihlášku na webu a ověřit, že přišel e-mail.
 - Staré odběratele z WordPressu **neexportujeme** (rozhodnutí ČAWA 16. 12. 2026).
