@@ -4,6 +4,8 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Rozhodčí:** odebrán Václav Pech (není rozhodčí, převzato ze starého webu); počet rozhodčích se přepočítal sám.
+- [ ] **Armwrestling Nový Jičín:** e-mail jeremy6666@email.cz místo belunek@armwrestling.cz (karta klubu, stránka klubu, mapa).
 - [ ] **Nejbližší akce na úvodu:** štítek „Challenger“ u dalších akcí vždy na vlastním řádku pod místem (dřív se jednou zalomil, jednou ne); odpočet s českými tvary (1 den / 2 dny / 5 dní, hodina/hodiny/hodin, minuta/minuty/minut).
 
 ## Před vypnutím starého hostingu (soubory ze starého WordPressu)
