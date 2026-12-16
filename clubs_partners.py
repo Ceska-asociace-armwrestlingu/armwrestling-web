@@ -7,8 +7,8 @@ GEO = {
  'awk-kostice': (17.03, 48.72), 'awk-frystak': (17.68, 49.29), 'armwrestling-novy-jicin': (17.94, 49.67),
  'awk-zivotice-u-nj': (18.12, 49.52), 'awk-cesky-tesin': (18.63, 49.75), 'awk-jmk': (16.61, 49.20), 'awk-brno': (16.61, 49.20),
 }
-# posun značek na mapě v px, když jsou kluby ve stejném městě (vzdálenosti se počítají z GEO bez posunu)
-MAP_NUDGE = {'awk-jmk': (-24, -10), 'awk-brno': (24, -10), 'armwrestling-novy-jicin': (-8, -8), 'awk-zivotice-u-nj': (8, 8)}
+# posun značek na mapě v px, když jsou kluby ve stejném městě (při zobrazení AWK Brno: 'awk-jmk': (-24, -10), 'awk-brno': (24, -10)) (vzdálenosti se počítají z GEO bez posunu)
+MAP_NUDGE = {'armwrestling-novy-jicin': (-8, -8), 'awk-zivotice-u-nj': (8, 8)}
 CZ = [(12.09,50.32),(12.32,50.18),(12.55,50.40),(12.95,50.42),(13.35,50.62),(13.86,50.73),(14.31,51.05),(14.62,50.92),(14.82,50.87),(15.02,51.00),
       (15.27,50.97),(15.45,50.80),(15.86,50.67),(16.24,50.67),(16.44,50.58),(16.20,50.43),(16.42,50.31),(16.84,50.20),(16.95,50.44),(17.28,50.32),
       (17.72,50.32),(17.62,50.17),(18.04,50.06),(18.38,49.99),(18.57,49.91),(18.85,49.52),(18.55,49.48),(18.13,49.29),(17.92,49.02),(17.62,48.86),

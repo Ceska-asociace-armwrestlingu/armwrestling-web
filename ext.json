@@ -46,7 +46,6 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
-"klub-awk-brno.html",
 "klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
@@ -127,7 +126,6 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
-"klub-awk-brno.html",
 "klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
@@ -208,7 +206,6 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
-"klub-awk-brno.html",
 "klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
@@ -289,7 +286,6 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
-"klub-awk-brno.html",
 "klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
@@ -412,7 +408,6 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
-"klub-awk-brno.html",
 "klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
@@ -493,7 +488,6 @@
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
-"klub-awk-brno.html",
 "klub-awk-cesky-tesin.html",
 "klub-awk-dolni-bousov.html",
 "klub-awk-frystak.html",
@@ -765,9 +759,6 @@
 ],
 "https://www.armwrestling.cz/klub-armwrestling-novy-jicin.html": [
 "klub-armwrestling-novy-jicin.html"
-],
-"https://www.armwrestling.cz/klub-awk-brno.html": [
-"klub-awk-brno.html"
 ],
 "https://www.armwrestling.cz/klub-awk-cesky-tesin.html": [
 "klub-awk-cesky-tesin.html"

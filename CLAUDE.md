@@ -45,7 +45,7 @@ Po každé změně spusť build a **všechny čtyři kontroly – vždy, i před
 - **Challenger:** nahradit `data/Cawa_Challenger_Series.xlsx` novou verzí (stejná struktura listů).
 - **Antidoping – nový trest:** přidat do `SANCTIONS` v `antidoping_ext.py` (jméno, soutěž, místo, datum kontroly, délka, start, until, odkaz na oznámení). **Nezveřejňovat nalezené látky** (přání ČAWA). Karta po skončení trestu automaticky zmizí.
 - **Místo konání a mapa:** text v `<p class="ev-place">📍 …</p>` (karta akce) a `<p>` v časové ose se automaticky prolinkuje na Google Mapy (`_maps` ve `features.py`); text v závorce se do hledání nedává. Obecné místo („Praha“) se neprolinkuje.
-- **Kluby:** `CLUBS` v `build_site.py` (kontakty) a `GEO` v `clubs_partners.py` (poloha na mapě i pro „Najděte svůj nejbližší klub“ na stránce Členství – `KRAJE`, `NC_JS`). Bez sdílení polohy prohlížeče (Permissions-Policy ji zakazuje).
+- **Kluby:** `CLUBS` v `build_site.py` (kontakty) a `GEO` v `clubs_partners.py` (poloha na mapě i pro „Najděte svůj nejbližší klub“ na stránce Členství – `KRAJE`, `NC_JS`). Bez sdílení polohy prohlížeče (Permissions-Policy ji zakazuje). Připravené, ale skryté kluby jsou v `CLUBS_HIDDEN` (AWK Brno, vedoucí Peter Čeleš – skryt na přání ČAWA 16. 12. 2026).
 
 ## Počty na webu
 Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site.py` je spočítá z `CLUBS` a ze seznamů rozhodčích/trenérů v šabloně (`N_REF`, `N_TR`). Stačí přidat/odebrat záznam.
