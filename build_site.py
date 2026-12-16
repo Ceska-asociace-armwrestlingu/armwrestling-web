@@ -346,9 +346,10 @@ home_news = f'''<section id="novinky" class="on-white"><div class="wrap">
   <div class="more-link"><a class="btn btn-blue" href="novinky.html">Všechny novinky →</a></div>
 </div></section>'''
 cl = S['clenstvi']
+exec(open('novinky_odber.py', encoding='utf-8').read().split('page(\'dekujeme-odber.html\'')[0])
 home_member = cl[:cl.index('<div class="calc-wrap">')] + '<div class="more-link"><a class="btn btn-red" href="clenstvi.html">Výhody členství a přihláška →</a></div>\n    </div>\n  </section>\n'
 page('index.html', 'Česká asociace armwrestlingu', 'index.html',
-     links(fill(S['hero'] + home_cal + wrap_section('<a class="pz-promo srs-promo" href="silna-ruka-skol.html"><b>Silná ruka škol</b><span>Připravujeme s ČASPV projekt armwrestlingu pro školy. Máte zájem? →</span></a>', 'srs-home') + home_news + home_member)))
+     links(fill(S['hero'] + home_cal + wrap_section('<a class="pz-promo srs-promo" href="silna-ruka-skol.html"><b>Silná ruka škol</b><span>Připravujeme s ČASPV projekt armwrestlingu pro školy. Máte zájem? →</span></a>', 'srs-home') + home_news + wrap_section(NL_FORM, 'nl-home') + home_member)))
 
 # ---------- 2) SOUTĚŽE ----------
 sz = S['souteze'].replace('<div class="sec-title"><h2>Kalendář</h2></div>', '<div class="sec-title"><h2>Nejbližší akce</h2></div>')
@@ -458,7 +459,7 @@ filt = ('<div class="news-filter" id="newsFilter">'
         '<select id="newsYear" aria-label="Rok"><option value="all">Všechny roky</option>' + ''.join(f'<option>{y}</option>' for y in years) + '</select></div>')
 page('novinky.html', 'Novinky', 'novinky.html',
      page_head('Novinky', f'Všech {len(POSTS)} zpráv a výsledků od roku {years[-1]}.', [(None, 'Novinky')]) +
-     wrap_section(f'{filt}<div class="news-list" id="newsList">{news_cards(POSTS, feat=False)}</div><p class="news-empty" id="newsEmpty" hidden>V tomto výběru nejsou žádné příspěvky.</p>'))
+     wrap_section(f'{filt}<div class="news-list" id="newsList">{news_cards(POSTS, feat=False)}</div><p class="news-empty" id="newsEmpty" hidden>V tomto výběru nejsou žádné příspěvky.</p>') + wrap_section(NL_FORM))
 
 for i, p in enumerate(POSTS):
     if p['kind'] == 'structured': continue
@@ -526,6 +527,7 @@ exec(open('prvni_zavod.py', encoding='utf-8').read())
 exec(open('golems_hand.py', encoding='utf-8').read())
 exec(open('silna_ruka_skol.py', encoding='utf-8').read())
 exec(open('ochrana_udaju.py', encoding='utf-8').read())
+exec(open('novinky_odber.py', encoding='utf-8').read())
 with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(AD_CSS)
 with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(AD_JS)
 page('antidoping.html', 'Antidoping', 'antidoping.html',

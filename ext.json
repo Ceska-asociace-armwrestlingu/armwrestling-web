@@ -42,6 +42,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"dekujeme-odber.html",
 "golems-hand.html",
 "index.html",
 "ke-stazeni.html",
@@ -122,6 +123,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"dekujeme-odber.html",
 "golems-hand.html",
 "index.html",
 "ke-stazeni.html",
@@ -202,6 +204,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"dekujeme-odber.html",
 "golems-hand.html",
 "index.html",
 "ke-stazeni.html",
@@ -282,6 +285,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"dekujeme-odber.html",
 "golems-hand.html",
 "index.html",
 "ke-stazeni.html",
@@ -404,6 +408,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"dekujeme-odber.html",
 "golems-hand.html",
 "index.html",
 "ke-stazeni.html",
@@ -484,6 +489,7 @@
 "clanek-vysledky-xxii-velke-ceny-podivina.html",
 "clanek-zruseni-golemovy-ruky-2025.html",
 "clenstvi.html",
+"dekujeme-odber.html",
 "golems-hand.html",
 "index.html",
 "ke-stazeni.html",
@@ -734,6 +740,9 @@
 ],
 "https://www.armwrestling.cz/clenstvi.html": [
 "clenstvi.html"
+],
+"https://www.armwrestling.cz/dekujeme-odber.html": [
+"dekujeme-odber.html"
 ],
 "https://www.armwrestling.cz/golems-hand.html": [
 "golems-hand.html"

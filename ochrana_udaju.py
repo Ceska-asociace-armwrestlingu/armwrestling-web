@@ -21,6 +21,7 @@ _OU_BODY = '''<section class="on-white"><div class="wrap"><div class="ou">
     <li><b>Členství a přihláška:</b> jméno a příjmení, datum narození, adresa trvalého bydliště, e-mail, telefon a klub; u členů mladších 18 let také jméno a datum narození zákonného zástupce. Údaje potřebujeme k vedení členské evidence a k plnění členských povinností podle stanov ČAWA.</li>
     <li><b>Výsledky soutěží a profily závodníků:</b> jméno a příjmení, klub, kategorie a umístění. Výsledky zveřejňujeme na webu jako součást sportovní historie českého armwrestlingu, a to na základě oprávněného zájmu.</li>
     <li><b>Antidoping:</b> u pravomocně uložených trestů zveřejňujeme jméno, soutěž a délku trestu, jak to vyžadují antidopingová pravidla.</li>
+    <li><b>Odběr novinek:</b> jméno a e-mail, pokud se přihlásíte k odběru novinek na webu. Uchováváme je, dokud se neodhlásíte – stačí odpovědět na kterýkoli náš e-mail nebo napsat na info@armwrestling.cz.</li>
     <li><b>Fotografie a videa ze soutěží:</b> zveřejňujeme je v článcích a na sociálních sítích ČAWA jako záznam ze sportovních akcí.</li>
     <li><b>Komunikace:</b> když nám napíšete, použijeme vaše údaje jen k vyřízení vaší zprávy.</li>
   </ul>
@@ -29,7 +30,7 @@ _OU_BODY = '''<section class="on-white"><div class="wrap"><div class="ou">
   <p>Údaje neprodáváme ani je nepředáváme pro reklamní účely. K jejich zpracování využíváme tyto služby:</p>
   <ul>
     <li><b>Google</b> – e-mail a formulář přihlášky (Google Workspace),</li>
-    <li><b>Netlify</b> – provoz tohoto webu.</li>
+    <li><b>Netlify</b> – provoz tohoto webu a formulář pro odběr novinek.</li>
   </ul>
   <p>Výsledky a přihlášky na soutěže mohou mít k dispozici také pořadatelé soutěží a u mezinárodních soutěží Evropská a Světová armwrestlingová federace (EAF, WAF).</p>
 

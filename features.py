@@ -622,7 +622,7 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     if 'property="og:title"' not in h:
         h = h.replace('<link rel="icon"', og + '<link rel="icon"', 1)
     open(path, 'w', encoding='utf-8').write(h)
-    if fn == 'typografie.html': continue
+    if fn in ('typografie.html', 'dekujeme-odber.html'): continue
     pri = '1.0' if fn == 'index.html' else '0.8' if not fn.startswith(('clanek-', 'vysledky-', 'klub-')) else '0.6'
     SITEMAP.append(f'  <url><loc>{url}</loc><lastmod>{TODAY}</lastmod><priority>{pri}</priority></url>')
 # ---------- přesměrování starých adres WordPressu (soubor _redirects pro Netlify) ----------

@@ -28,6 +28,7 @@ Po každé změně spusť build a **všechny čtyři kontroly – vždy, i před
 | `golems_hand.py` | Anglická stránka Golem's Hand (`golems-hand.html`, `lang="en"`). Česká verze = karta Golemovy ruky v šabloně – při změně upravit obojí. |
 | `silna_ruka_skol.py` | Stránka projektu Silná ruka škol (ČAWA × ČASPV, `silna-ruka-skol.html`). Projekt se připravuje – nevymýšlet termíny ani formát. Kontakt `SRS_MAIL` (Jakub Dulawa). Odkazy: menu, úvod (`srs-promo`), Partneři, novinka v `build_site.py`. |
 | `ochrana_udaju.py` | Stránka Ochrana osobních údajů (odkaz jen v patičce). Web nemá cookies ani analytiku – při jejich přidání upravit text. |
+| `novinky_odber.py` | Odběr novinek e-mailem (`NL_FORM` – úvod a Novinky), Netlify Forms (`data-netlify`, honeypot), děkovná stránka `dekujeme-odber.html` (noindex, mimo sitemap). Rozesílání je ruční. |
 | `clubs_partners.py` | Mapa klubů (`GEO` souřadnice), „Jak začít“, stránka Partneři (`OFFER`). |
 | `results.json` | Strukturované výsledky soutěží (generuje `build_results.py` z `results_data.txt`). |
 | `data/posts.json` | Export článků z původního WordPressu (wp-json). |
