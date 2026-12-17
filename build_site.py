@@ -358,7 +358,7 @@ past = ''.join(f'<a class="comp-row" href="{comp_url(r["id"])}"><span class="d">
 page('souteze.html', 'Soutěže', 'souteze.html',
      page_head('Soutěže a kalendář', 'Nejbližší akce, termíny sezóny 2027 a pravidla ČAWA Challenger Series.', [(None, 'Soutěže')]) +
      links(fill(sz)) +
-     wrap_section('<a class="pz-promo" href="prvni-zavod.html"><b>Jdete na závod poprvé?</b><span>Zjistěte svou kategorii a podívejte se, jak závod probíhá →</span></a>') +
+     wrap_section('<a class="pz-promo" href="prvni-zavod.html"><b>Jdete na závod poprvé?</b><span>Zjistěte svou kategorii a podívejte se, jak závod probíhá →</span></a>', 'pz-sec') +
      wrap_section(f'<div class="sec-head"><div class="sec-title"><h2>Proběhlé soutěže</h2></div><p>Výsledky soutěží sezóny 2025 a 2026.</p></div><div class="comp-list">{past}</div><div class="more-link"><a class="btn btn-blue" href="vysledky.html#archiv">Archiv výsledků od roku 2021 →</a></div>', 'on-white'))
 
 # ---------- 3) VÝSLEDKY ----------
@@ -652,7 +652,8 @@ def patch(fn, old, new, count=1):
 cta = '<a class="btn btn-red" href="challenger-2026.html">Pořadí 2026 →</a>'
 patch('souteze.html', '<a class="btn btn-red" href="https://www.armwrestling.cz/cawa-challenger-series/" target="_blank" rel="noopener" style="margin-top:16px">Pravidla série →</a>',
       '<a class="btn btn-red" href="challenger-2026.html" style="margin-top:16px">Pořadí 2026 →</a>')
-patch('clanek-cawa-challanger-series-2026.html', '<article class="prose wp">', f'<div class="ch-cta" style="margin-bottom:24px">{cta}</div><article class="prose wp">')
+patch('clanek-cawa-challanger-series-2026.html', '<article class="prose wp"><p><p><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSea4atxuQ7EtFDKexhPJoonidntCC-bZVQCvJ5ZTA4MaIArb8fEYGR2Uvlm61yWtZ8pyQcScjngH5R/pubhtml" target="_blank" rel="noopener">Otevřít tabulku ↗</a></p></p></article>',
+      f'<article class="prose wp"><p>Pořadí ČAWA Challenger Series 2026 ve všech kategoriích a v hodnocení klubů najdete na stránce Pořadí 2026. Pravidla bodování popisuje článek <a href="clanek-cawa-challenger-series.html">ČAWA Challenger Series</a>.</p></article><div class="ch-cta">{cta}</div>')
 patch('clanek-cawa-challenger-series.html', '<article class="prose wp">', f'<div class="ch-cta" style="margin-bottom:24px">{cta}</div><article class="prose wp">')
 # klub: umístění v hodnocení klubů
 for c in CLUBS:

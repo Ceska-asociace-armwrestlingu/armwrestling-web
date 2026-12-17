@@ -4,6 +4,9 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Místa konání:** MČR 2027 – Kino Dlabačov, Bělohorská 24, Praha 6; Visegrad GP – Bük, Maďarsko (kalendář, odpočet, .ics).
+- [ ] **Soutěže:** zmenšená mezera nad pruhem „Jdete na závod poprvé?“.
+- [ ] **Článek Challenger Series 2026:** odstraněn odkaz na tabulku Google; místo něj krátký text a tlačítko Pořadí 2026.
 - [ ] **AWK JMK:** e-mail michalovjan@gmail.com (seznam klubů, stránka klubu).
 - [ ] **Antidoping – kontakt:** Martin Minarovič, reprezentační trenér, mminarovic2@gmail.com (místo Jaroslava Sládka).
 
