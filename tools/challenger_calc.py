@@ -2,7 +2,7 @@
 import json, re, sys, unicodedata, openpyxl
 from collections import defaultdict, Counter
 R = {r['id']: r for r in json.load(open('results.json', encoding='utf-8'))}
-COMPS = ['podivin26', 'golem26', 'mcr26', 'brec26', 'malin', 'evls']   # malin = Šumperk; chybí Dobrá Voda Cup
+COMPS = ['podivin26', 'golem26', 'mcr26', 'brec26', 'malin', 'dobravoda26', 'evls']   # malin = Šumperk
 PTS = {1: 10, 2: 7, 3: 5, 4: 3, 5: 2, 6: 1}
 def series(g):
     if g.startswith('Nováč'): return None

@@ -42,6 +42,8 @@ Po každé změně spusť build a **všechny čtyři kontroly – vždy, i před
 - **Nový článek / novinka:** přidat záznam do seznamu článků v `build_site.py` (vzor: článek „Členské příspěvky 2027“, který se vkládá jako kopie článku 2026 s úpravami). Text v HTML, štítek (Výsledky, Reprezentace, Antidoping, Vzdělávání…), datum, autor. Objeví se v Novinkách, na úvodní stránce a dostane vlastní stránku `clanek-<slug>.html`.
 - **Nová soutěž v kalendáři:** upravit `const EVENTS` v šabloně (odpočet na úvodní stránce), kartu v sekci SOUTĚŽE (`<article class="ev">`) a `EV_FULL` ve `features.py` (soubory .ics a data pro Google). Plakát do `posters/` a do seznamu kopírovaných obrázků na začátku `build_site.py`.
 - **Výsledky bez křestních jmen/klubů (fotka protokolu):** vzor `tools/vanocni26_import.py` – mapa příjmení → celé jméno, klub z ostatních soutěží, jinak `'—'` (klub neznámý, nepočítá se do profilu). Jméno bez křestního jména profil nedostane.
+- **Výsledky bez data:** pole `d` prázdné, interní řazení v `sd` (např. Vánoční páka 2025 – datum ani místo se neuvádí, přání ČAWA).
+- **Výsledky ze scorekeepingu (PDF „Oficiální výsledky“):** vzor `tools/dobravoda26_import.py` (kategorie z nadpisu stránky, země → kód, Češi dostanou klub z ostatních soutěží).
 - **Výsledky z PDF:** vzor `tools/golem26_import.py` (Golemova ruka 2026 – párování jmen z PDF na jména z ostatních výsledků, opravy v `FIX`).
 - **Nové výsledky:** doplnit do `results_data.txt` a spustit `build_results.py`, nebo přidat záznam přímo do `results.json` (formát: `{"id","n","d","u","cats":[{"g","h","w","o","r":[[jméno, klub],…]}],"teams":[],"sup":[]}`). Pořadí v `r` = umístění.
 - **Challenger:** nahradit `data/Cawa_Challenger_Series.xlsx` novou verzí (stejná struktura listů).

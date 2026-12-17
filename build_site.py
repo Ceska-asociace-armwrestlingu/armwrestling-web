@@ -185,6 +185,7 @@ POSTS = posts_lib.load('data/posts.json')
 # články starého webu, které na nový web nepřecházejí (rozhodnutí ČAWA 11. 12. 2026); stará adresa vede na Novinky (OLD_PAGES ve features.py)
 DROP_POSTS = {'pozvanka-na-volebni-konferenci-cawa-2024'}
 POSTS = [p for p in POSTS if p['slug'] not in DROP_POSTS]
+for p in POSTS: p['t'] = p['t'].replace('ČAWA Challanger Series 2026', 'ČAWA Challenger Series 2026 – průběžné výsledky')   # překlep v nadpisu původního článku (adresa zůstává); jiný titulek než stránka Pořadí
 for _p in POSTS:
     if _p.get('html'):
         _p['html'] = re.sub(r'https://view\.officeapps\.live\.com/op/view\.aspx\?src=[^"]*dev3\.directive\.cz[^"]*', 'https://www.armwrestling.cz/wp-content/uploads/2024/09/CAWA-evidence-clenu-klubu.xlsx', _p['html'])
@@ -369,7 +370,7 @@ VYS_PLACEHOLDER = True
 
 GROUP_ORDER = ['Muži', 'Ženy']
 def comp_page(r):
-    chips = [(r['d'], 'r')]
+    chips = [(r['d'], 'r')] if r['d'] else []
     if r['cats']:
         chips.append((f'{len(r["cats"])} kategorií', 'b'))
         groups = []
@@ -399,7 +400,7 @@ def comp_page(r):
     else:
         body = '<p style="margin-bottom:16px">Výsledky této soutěže jsou zveřejněné v PDF souborech.</p><div class="pdfs" style="max-width:520px">' + ''.join(f'<a class="doc" href="{p[1]}" target="_blank" rel="noopener">{p[0]} <em>PDF</em></a>' for p in r['pdf']) + '</div>'
     page(comp_url(r['id']), r['n'], 'vysledky.html',
-         page_head(esc(r['n']), 'Výsledky zveřejněné ' + r['d'] + '.', [('vysledky.html', 'Výsledky'), (None, esc(r['n']))], chips) +
+         page_head(esc(r['n']), ('Výsledky zveřejněné ' + r['d'] + '.') if r['d'] else 'Kompletní výsledky soutěže.', [('vysledky.html', 'Výsledky'), (None, esc(r['n']))], chips) +
          wrap_section(body))
 for r in R: comp_page(r)
 
@@ -488,7 +489,7 @@ _post_slugs = {p['slug'] for p in POSTS}
 def _dkey(d):
     m = re.match(r'(\d+)\.\s*(\d+)\.\s*(\d{4})', d); return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else (0, 0, 0)
 _arch = [(_dkey(p['d']), f'<a class="comp-row" href="{post_url(p)}"><span class="d">{p["d"]}</span><div><h3>{esc(p["t"])}</h3><small>{"Kompletní výsledky v tabulkách" if p["kind"] in ("structured","results") else "Výsledky a informace"}</small></div><span class="go">Otevřít →</span></a>') for p in RES_ARCHIVE]
-_arch += [(_dkey(r['d']), f'<a class="comp-row" href="{comp_url(r["id"])}"><span class="d">{r["d"]}</span><div><h3>{esc(r["n"])}</h3><small>Kompletní výsledky v tabulkách</small></div><span class="go">Otevřít →</span></a>') for r in R if r.get('u') not in _post_slugs and r['cats']]
+_arch += [(_dkey(r.get('sd') or r['d']), f'<a class="comp-row" href="{comp_url(r["id"])}"><span class="d">{r["d"]}</span><div><h3>{esc(r["n"])}</h3><small>Kompletní výsledky v tabulkách</small></div><span class="go">Otevřít →</span></a>') for r in R if r.get('u') not in _post_slugs and r['cats']]
 _arch.sort(key=lambda x: x[0], reverse=True)
 RES_ARCHIVE = _arch
 arch_rows = ''.join(h for _, h in _arch)

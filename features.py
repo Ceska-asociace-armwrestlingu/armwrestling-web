@@ -43,7 +43,7 @@ def _get(key):
     return ATH[key]
 COMPS = []
 for ci, r in enumerate(R):
-    COMPS.append([r['id'], r['n'], r['d'], _dparse(r['d'])])
+    COMPS.append([r['id'], r['n'], r['d'], _dparse(r.get('sd') or r['d'])])
     for cat in r['cats']:
         lab = f"{cat['g']} · {cat['h']} ruka · {cat['w']}"
         for k, p in enumerate(cat['r']):
