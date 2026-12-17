@@ -4,7 +4,8 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-_(nic)_
+- [ ] **AWK JMK:** e-mail michalovjan@gmail.com (seznam klubů, stránka klubu).
+- [ ] **Antidoping – kontakt:** Martin Minarovič, reprezentační trenér, mminarovic2@gmail.com (místo Jaroslava Sládka).
 
 ## Zveřejněno 16. 12. 2026
 - [x] **Mobilní menu:** po rozkliknutí jde posunout až na poslední položku (výška podle viditelné části obrazovky v Safari, `100dvh`).

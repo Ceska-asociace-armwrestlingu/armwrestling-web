@@ -151,7 +151,7 @@ CLUBS = [
  dict(slug='armwrestling-novy-jicin', name='Armwrestling Nový Jičín', region='Moravskoslezský kraj', place='Nový Jičín', coaches=['Jaromír Bělunek'], cp='Jaromír Bělunek', email='jeremy6666@email.cz', tel='+420 731 930 456'),
  dict(slug='awk-zivotice-u-nj', name='AWK Životice u NJ', region='Moravskoslezský kraj', place='Nový Jičín', coaches=['Jaroslav Sládek', 'Stanislav Číp'], cp='Stanislav Číp', email='stanislav.cip@seznam.cz', tel='+420 603 527 266'),
  dict(slug='awk-cesky-tesin', name='AWK Český Těšín', region='Moravskoslezský kraj', place='Český Těšín', coaches=[], cp='Jakub Dulawa', cprole='Předseda', email='jakub.dulawa@seznam.cz', tel='+420 792 370 041', new=True),
- dict(slug='awk-jmk', name='AWK JMK', region='Jihomoravský kraj', place='Brno', coaches=[], cp='Ján Michalov', cprole='Vedoucí', email=None, tel=None, new=True),
+ dict(slug='awk-jmk', name='AWK JMK', region='Jihomoravský kraj', place='Brno', coaches=[], cp='Ján Michalov', cprole='Vedoucí', email='michalovjan@gmail.com', tel=None, new=True),
 ]
 # kluby připravené, ale zatím skryté (na webu nejsou; pro zobrazení přesunout do CLUBS a doplnit GEO/MAP_NUDGE v clubs_partners.py)
 CLUBS_HIDDEN = [
