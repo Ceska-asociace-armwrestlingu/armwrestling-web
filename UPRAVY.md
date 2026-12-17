@@ -4,14 +4,20 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Výsledky Dobrá Voda Cup 2026** (11. 7. 2026, 49 kategorií z PDF, `tools/dobravoda26_import.py`). Zahraniční závodníci bez profilu; 11 lidí, kteří dřív měli profil a tady startovali za jiný stát (např. Tulyk Stanislav, Mazurik Leonid), profil ztratili podle pravidla.
-- [ ] **Výsledky Vánoční páky 2025** z fotky protokolu, bez data a místa (přání ČAWA), `tools/vanocni25_import.py`. Jména bez křestního jména bez profilu.
-- [ ] **Článek Challenger Series 2026:** opravený nadpis („Challenger“, + „– průběžné výsledky“, aby se nepletl se stránkou Pořadí).
-- [ ] **Místa konání:** MČR 2027 – Kino Dlabačov, Bělohorská 24, Praha 6; Visegrad GP – Bük, Maďarsko (kalendář, odpočet, .ics).
-- [ ] **Soutěže:** zmenšená mezera nad pruhem „Jdete na závod poprvé?“.
-- [ ] **Článek Challenger Series 2026:** odstraněn odkaz na tabulku Google; místo něj krátký text a tlačítko Pořadí 2026.
-- [ ] **AWK JMK:** e-mail michalovjan@gmail.com (seznam klubů, stránka klubu).
-- [ ] **Antidoping – kontakt:** Martin Minarovič, reprezentační trenér, mminarovic2@gmail.com (místo Jaroslava Sládka).
+_(nic)_
+
+## Zveřejněno 17. 12. 2026
+- [x] **Výsledkové tabulky:** u klubu se zobrazoval rozbitý okraj řádku (na stránky výsledků prosakoval styl karty klubu) – opraveno na všech stránkách výsledků.
+- [x] **Novinky:** zmenšená mezera nad odběrem novinek; trenér Josef Lukačík – „Šumavský Medvěd“ velkým M; z dat pro Google a kalendáře odstraněna už proběhlá Vánoční páka 2026.
+- [x] **Nová kontrola `qa/rozlozeni.py`:** všech 82 stránek na 5 šířkách (mezery, oříznutí, přesahy).
+- [x] **Výsledky Dobrá Voda Cup 2026** (11. 7. 2026, 49 kategorií z PDF, `tools/dobravoda26_import.py`). Zahraniční závodníci bez profilu; 11 lidí, kteří dřív měli profil a tady startovali za jiný stát (např. Tulyk Stanislav, Mazurik Leonid), profil ztratili podle pravidla.
+- [x] **Výsledky Vánoční páky 2025** z fotky protokolu, bez data a místa (přání ČAWA), `tools/vanocni25_import.py`. Jména bez křestního jména bez profilu.
+- [x] **Článek Challenger Series 2026:** opravený nadpis („Challenger“, + „– průběžné výsledky“, aby se nepletl se stránkou Pořadí).
+- [x] **Místa konání:** MČR 2027 – Kino Dlabačov, Bělohorská 24, Praha 6; Visegrad GP – Bük, Maďarsko (kalendář, odpočet, .ics).
+- [x] **Soutěže:** zmenšená mezera nad pruhem „Jdete na závod poprvé?“.
+- [x] **Článek Challenger Series 2026:** odstraněn odkaz na tabulku Google; místo něj krátký text a tlačítko Pořadí 2026.
+- [x] **AWK JMK:** e-mail michalovjan@gmail.com (seznam klubů, stránka klubu).
+- [x] **Antidoping – kontakt:** Martin Minarovič, reprezentační trenér, mminarovic2@gmail.com (místo Jaroslava Sládka).
 
 ## Zveřejněno 16. 12. 2026
 - [x] **Mobilní menu:** po rozkliknutí jde posunout až na poslední položku (výška podle viditelné části obrazovky v Safari, `100dvh`).

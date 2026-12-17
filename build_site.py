@@ -83,7 +83,8 @@ css += '''
   .cat-card td.pos{width:40px;font-weight:800;color:var(--muted)}
   .cat-card tr:nth-child(1) td.pos{color:#b8861b}.cat-card tr:nth-child(2) td.pos{color:#80868f}.cat-card tr:nth-child(3) td.pos{color:#a4653a}
   .cat-card tr:nth-child(-n+3) td{font-weight:700}
-  .cat-card td.club{color:var(--muted);font-size:13px;text-align:right}
+  .cat-card td.club{display:table-cell;min-width:0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 14px;transition:none;color:var(--muted);font-size:13px;text-align:right}
+  .cat-card tr:first-child td.club{border-top:0}
   .comp-list{display:grid;gap:10px}
   .comp-row{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;transition:border-color .2s,transform .2s}
   .comp-row:hover{border-color:var(--blue);transform:translateX(4px)}
@@ -460,7 +461,7 @@ filt = ('<div class="news-filter" id="newsFilter">'
         '<select id="newsYear" aria-label="Rok"><option value="all">Všechny roky</option>' + ''.join(f'<option>{y}</option>' for y in years) + '</select></div>')
 page('novinky.html', 'Novinky', 'novinky.html',
      page_head('Novinky', f'Všech {len(POSTS)} zpráv a výsledků od roku {years[-1]}.', [(None, 'Novinky')]) +
-     wrap_section(f'{filt}<div class="news-list" id="newsList">{news_cards(POSTS, feat=False)}</div><p class="news-empty" id="newsEmpty" hidden>V tomto výběru nejsou žádné příspěvky.</p>') + wrap_section(NL_FORM_NEWS))
+     wrap_section(f'{filt}<div class="news-list" id="newsList">{news_cards(POSTS, feat=False)}</div><p class="news-empty" id="newsEmpty" hidden>V tomto výběru nejsou žádné příspěvky.</p>') + wrap_section(NL_FORM_NEWS, 'pz-sec'))
 
 for i, p in enumerate(POSTS):
     if p['kind'] == 'structured': continue

@@ -68,6 +68,7 @@
   .hero p.lead{font-size:clamp(17px,2vw,20px);color:#c4c9d6;max-width:50ch;margin:22px 0 34px}
   .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
   .first-race{display:inline-block;margin-top:18px;color:#c4c9d6;font-weight:600;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}.first-race:hover{color:#fff;border-color:#fff}
+  section.pz-sec{padding-top:0}
   .pz-promo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--blue);color:#fff;border-radius:14px;padding:18px 22px;text-decoration:none}.pz-promo b{font-family:var(--head);font-size:24px;font-weight:600;text-transform:uppercase;line-height:1}.pz-promo span{color:#dfe6fb}.pz-promo:hover{background:var(--blue-dk)}.srs-promo{background:var(--red)}.srs-promo span{color:#ffe1e2}.srs-promo:hover{background:#a81c22}section.srs-home{padding-top:0;margin-top:-40px}
   .hero-logo{justify-self:center;background:#fff;border-radius:50%;width:min(360px,80vw);aspect-ratio:1;display:grid;place-items:center;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.06)}
   .hero-logo img{width:76%}
@@ -636,7 +637,8 @@
   .cat-card td.pos{width:40px;font-weight:700;color:var(--muted)}
   .cat-card tr:nth-child(1) td.pos{color:#b8861b}.cat-card tr:nth-child(2) td.pos{color:#80868f}.cat-card tr:nth-child(3) td.pos{color:#a4653a}
   .cat-card tr:nth-child(-n+3) td{font-weight:700}
-  .cat-card td.club{color:var(--muted);font-size:13px;text-align:right}
+  .cat-card td.club{display:table-cell;min-width:0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 14px;transition:none;color:var(--muted);font-size:13px;text-align:right}
+  .cat-card tr:first-child td.club{border-top:0}
   .comp-list{display:grid;gap:10px}
   .comp-row{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;transition:border-color .2s,transform .2s}
   .comp-row:hover{border-color:var(--blue);transform:translateX(4px)}

@@ -1,6 +1,6 @@
 
 (function(){
-const EV=[{"n": "Velká cena Podivína v páce", "p": "Sportovní hala Podivín · 16. 1. 2027", "d": "2027-01-16T09:30:00+01:00", "ch": true}, {"n": "Golemova ruka 2027", "p": "Orea Congress Hotel, Brno · 13. 2. 2027", "d": "2027-02-13T11:30:00+01:00", "ch": true}, {"n": "Visegrad GP", "p": "Ajka, Maďarsko · 20. 3. 2027", "d": "2027-03-20T10:00:00+01:00", "ch": false}, {"n": "Mistrovství České republiky", "p": "Praha · 3. 4. 2027", "d": "2027-04-03T10:00:00+02:00", "ch": true}, {"n": "Břeclavská páka", "p": "12. 6. 2027", "d": "2027-06-12T10:00:00+02:00", "ch": true}];
+const EV=[{"n": "Velká cena Podivína v páce", "p": "Sportovní hala Podivín · 16. 1. 2027", "d": "2027-01-16T09:30:00+01:00", "ch": true}, {"n": "Golemova ruka 2027", "p": "Orea Congress Hotel, Brno · 13. 2. 2027", "d": "2027-02-13T11:30:00+01:00", "ch": true}, {"n": "Visegrad GP", "p": "Bük, Maďarsko · 20. 3. 2027", "d": "2027-03-20T10:00:00+01:00", "ch": false}, {"n": "Mistrovství České republiky", "p": "Kino Dlabačov, Praha 6 · 3. 4. 2027", "d": "2027-04-03T10:00:00+02:00", "ch": true}, {"n": "Břeclavská páka", "p": "12. 6. 2027", "d": "2027-06-12T10:00:00+02:00", "ch": true}];
 const MON=['LED','ÚNO','BŘE','DUB','KVĚ','ČVN','ČVC','SRP','ZÁŘ','ŘÍJ','LIS','PRO'];
 let sx='m';
 const $=id=>document.getElementById(id);

@@ -13,8 +13,9 @@ python3 qa/audit.py                         # odkazy, kotvy, titulky
 python3 qa/gfx.py                           # přetečení a chyby JS na 1360/1024/768/440/402/390/360 px + naplnění skriptů (Playwright + Chrome)
 python3 qa/funkce.py                        # proklikání funkcí: výsledky všech soutěží, hledání závodníků, filtry, Můj první závod, menu
 python3 qa/obsah.py                         # obsah: duplicitní id, obrázky, zástupné texty, sitemap, výsledky, přesměrování
+python3 qa/rozlozeni.py                     # všechny stránky na 5 šířkách: prázdné mezery navíc, oříznutý obsah, text trčící z rámečku
 ```
-Po každé změně spusť build a **všechny čtyři kontroly – vždy, i před každým zveřejněním** (přání ČAWA 14. 12. 2026). Výsledek musí být bez chyb (jediné povolené hlášení: „nenačtený obrázek null“ = skrytý lightbox).
+Po každé změně spusť build a **všech pět kontrol – vždy, i před každým zveřejněním** (přání ČAWA 14. 12. 2026). Po každé nové věci od ČAWA projít pečlivě celý web (přání ČAWA 17. 12. 2026): kromě kontrol i počty (kluby, rozhodčí, trenéři, závodníci, novinky), kontakty a lidi (vedení, trenéři v klubech, rozhodčí), data akcí a dny v týdnu. Výsledek musí být bez chyb (jediné povolené hlášení: „nenačtený obrázek null“ = skrytý lightbox).
 
 ## Soubory
 | Soubor | Co obsahuje |

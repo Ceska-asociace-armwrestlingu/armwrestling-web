@@ -6,20 +6,8 @@ METHOD:PUBLISH
 X-WR-CALNAME:Soutěže ČAWA
 X-WR-TIMEZONE:Europe/Prague
 BEGIN:VEVENT
-UID:vanocni-paka-2026@armwrestling.cz
-DTSTAMP:20261216T173641Z
-DTSTART:20261212T120000Z
-DTEND:20261212T180000Z
-SUMMARY:Vánoční páka
-LOCATION:Kněžice 130\, 289 02 Kněžice
-DESCRIPTION:Vážení 10:00–12:00\, start 13:00. Startovné 400 Kč za k
- ategorii. Čas konce je orientační. Více na https://www.armwrestling.c
- z/souteze.html
-URL:https://www.armwrestling.cz/souteze.html
-END:VEVENT
-BEGIN:VEVENT
 UID:seminar-zeny-2026@armwrestling.cz
-DTSTAMP:20261216T173641Z
+DTSTAMP:20261217T141705Z
 DTSTART:20261219T090000Z
 DTEND:20261219T140000Z
 SUMMARY:Seminář armwrestlingu pro ženy
@@ -31,7 +19,7 @@ URL:https://www.armwrestling.cz/souteze.html
 END:VEVENT
 BEGIN:VEVENT
 UID:podivin-2027@armwrestling.cz
-DTSTAMP:20261216T173641Z
+DTSTAMP:20261217T141705Z
 DTSTART:20270116T083000Z
 DTEND:20270116T170000Z
 SUMMARY:Velká cena Podivína v páce
@@ -43,7 +31,7 @@ URL:https://www.armwrestling.cz/souteze.html
 END:VEVENT
 BEGIN:VEVENT
 UID:golemova-ruka-2027@armwrestling.cz
-DTSTAMP:20261216T173641Z
+DTSTAMP:20261217T141705Z
 DTSTART:20270213T103000Z
 DTEND:20270213T180000Z
 SUMMARY:Golemova ruka 2027
@@ -56,29 +44,29 @@ URL:https://www.armwrestling.cz/souteze.html
 END:VEVENT
 BEGIN:VEVENT
 UID:visegrad-gp-2027@armwrestling.cz
-DTSTAMP:20261216T173641Z
+DTSTAMP:20261217T141705Z
 DTSTART:20270320T090000Z
 DTEND:20270320T170000Z
 SUMMARY:Visegrad GP
-LOCATION:Ajka\, Maďarsko
+LOCATION:Bük\, Maďarsko
 DESCRIPTION:Mezinárodní soutěž. Čas konce je orientační. Více na h
  ttps://www.armwrestling.cz/souteze.html
 URL:https://www.armwrestling.cz/souteze.html
 END:VEVENT
 BEGIN:VEVENT
 UID:mcr-2027@armwrestling.cz
-DTSTAMP:20261216T173641Z
+DTSTAMP:20261217T141705Z
 DTSTART:20270403T080000Z
 DTEND:20270403T160000Z
 SUMMARY:Mistrovství České republiky v armwrestlingu
-LOCATION:Praha
+LOCATION:Kino Dlabačov\, Bělohorská 24\, Praha 6
 DESCRIPTION:Mistrovství ČR 2027. ČAWA Challenger Series. Čas konce je 
  orientační. Více na https://www.armwrestling.cz/souteze.html
 URL:https://www.armwrestling.cz/souteze.html
 END:VEVENT
 BEGIN:VEVENT
 UID:breclavska-paka-2027@armwrestling.cz
-DTSTAMP:20261216T173641Z
+DTSTAMP:20261217T141705Z
 DTSTART:20270612T080000Z
 DTEND:20270612T160000Z
 SUMMARY:Břeclavská páka
