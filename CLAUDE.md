@@ -72,7 +72,7 @@ Počty klubů, rozhodčích a trenérů se **nepíšou ručně** – `build_site
 
 ## Pravidla ČAWA Challenger Series (potvrzeno ČAWA 14. 12. 2026)
 Podrobná pravidla výpočtu jsou **jen pro nás** – na webu je jen tabulka bodů, text o členech/reprezentantech a řádek o Nejlepším klubu roku (přání ČAWA 16. 12. 2026).
-- Bodují jen **členové ČAWA**, státní reprezentanti ne. Kategorie série: Senioři, Seniorky, Masters (muži), Junioři U15, U18, U23, Juniorky. **Nováčci se nepočítají.**
+- Bodují jen **členové ČAWA**, státní reprezentanti ne. Reprezentace se nominuje až kolem dubna/května – **do nominace se počítají všichni členové** (i budoucí reprezentanti), teprve po nominaci se reprezentanti vyřadí z pořadí (potvrzeno ČAWA 18. 12. 2026). Kategorie série: Senioři, Seniorky, Masters (muži), Junioři U15, U18, U23, Juniorky. **Nováčci se nepočítají.**
 - Za každou kategorii série, ve které závodník na soutěži startuje: **5 bodů za účast** (jednou za soutěž, ne za ruku) + body za umístění **za každou ruku zvlášť**: 1. 10, 2. 7, 3. 5, 4. 3, 5. 2, 6. 1. Junior startující i mezi seniory sbírá body do obou sérií (včetně 5 za účast v každé).
 - Kluby: body za týmové pořadí soutěže (10, 7, 5, 3, 2, 1), bez bodů za účast. Vítěz = Nejlepší klub roku.
 - Shoda bodů: závodníci se stejnými body **sdílejí místo** v pořadí (např. dva na 4. místě, další je 6.). **Jen u 1.–3. místa** rozhodují medaile ze soutěží: víc 1. míst, pak 2., pak 3. (při úplné shodě i tam sdílejí). Dělená místa ve výsledcích soutěží se neřeší – výsledky přicházejí ze scorekeepingového systému.
