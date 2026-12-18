@@ -45,6 +45,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - Staré odběratele z WordPressu **neexportujeme** (rozhodnutí ČAWA 16. 12. 2026).
 
 ## Přepnutí domény na Netlify (technický postup)
+**Hotovo 18. 12. 2026:** web běží na https://www.armwrestling.cz (A `@` → 75.2.60.5, CNAME `www` → armwrestling-web.netlify.app, certifikát vystaven, hlavní adresa www, produkce veřejná, náhledy soukromé). Zbývá: HSTS (krok 6), Search Console, po týdnu vypnout starý hosting a smazat wildcard `*`.
 1. Netlify → Domain management: přidat `www.armwrestling.cz` (hlavní) a `armwrestling.cz`.
 2. Subreg DNS: `@` A → `75.2.60.5`; `www` smazat A, přidat CNAME → `armwrestling-web.netlify.app`.
 3. **SPF, DMARC, MX, DKIM a ověřovací záznamy Googlu při přepnutí neměnit** (web na Netlify poštu neposílá). Případnou úpravu SPF/DMARC řešit až samostatně později, po dohodě.
