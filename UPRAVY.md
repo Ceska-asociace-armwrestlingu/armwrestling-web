@@ -47,11 +47,11 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 ## Přepnutí domény na Netlify (technický postup)
 1. Netlify → Domain management: přidat `www.armwrestling.cz` (hlavní) a `armwrestling.cz`.
 2. Subreg DNS: `@` A → `75.2.60.5`; `www` smazat A, přidat CNAME → `armwrestling-web.netlify.app`.
-3. SPF → `v=spf1 include:_spf.google.com ~all`; `_dmarc` → `v=DMARC1; p=none; rua=mailto:info@armwrestling.cz; fo=1`.
+3. **SPF, DMARC, MX, DKIM a ověřovací záznamy Googlu při přepnutí neměnit** (web na Netlify poštu neposílá). Případnou úpravu SPF/DMARC řešit až samostatně později, po dohodě.
 4. **MX, DKIM (`google._domainkey`), google-site-verification beze změny.** Wildcard `*` zatím nechat.
 5. Ověřit certifikát (https bez www i s www), přesměrování starých adres, zkušební e-mail tam a zpět.
 6. Den po přepnutí: HSTS do `_headers` s `max-age=86400`; po týdnu bez potíží `max-age=31536000`.
-7. Po týdnu: vypnout starý hosting (DIRECTIVE), smazat wildcard `*`, postupně zpřísnit DMARC.
+7. Po týdnu: vypnout starý hosting (DIRECTIVE), smazat wildcard `*`.
 
 ## Hotovo
 - 16. 12. 2026: Ochrana osobních údajů (údaje z evidence, odběr novinek); odběr novinek e-mailem (Netlify Forms); vlastní stránka 404; Challenger – řádek o Nejlepším klubu roku a „Pravidla série“ na novém webu; Antidoping – zveřejněné tresty decentně (tabulka na konci stránky).
