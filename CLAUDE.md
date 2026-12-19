@@ -39,6 +39,7 @@ Po každé změně spusť build a **všech pět kontrol – vždy, i před každ
 | `fonts_src/` | Teko (OFL). Inter se bere ze systému `/usr/share/fonts/opentype/inter/` – pokud chybí, nainstalovat `fonts-inter`. |
 
 ## Jak udělat běžné změny
+- **Denní kontrola** (naplánovaná úloha, každý den 6:35): jasné opravy (proběhlé akce, chyby z kontrol, zastaralé údaje) **zveřejní sama** spolu s celou frontou, ale jen když projdou všechny kontroly; když není co opravit, nezveřejňuje (přání ČAWA 19. 12. 2026). Ostatní změny se zveřejňují na pokyn „zveřejni“.
 - **Nejdřív se podívej do `UPRAVY.md`** – seznam úprav, které čekají na zveřejnění. Zveřejňuj je spolu s novou změnou, ať se šetří kredity Netlify (15 kreditů za zveřejnění). Změny mimo složku `site/` zveřejnění nespouštějí.
 - **Nový článek / novinka:** přidat záznam do seznamu článků v `build_site.py` (vzor: článek „Členské příspěvky 2027“, který se vkládá jako kopie článku 2026 s úpravami). Text v HTML, štítek (Výsledky, Reprezentace, Antidoping, Vzdělávání…), datum, autor. Objeví se v Novinkách, na úvodní stránce a dostane vlastní stránku `clanek-<slug>.html`.
 - **Nová soutěž v kalendáři:** upravit `const EVENTS` v šabloně (odpočet na úvodní stránce), kartu v sekci SOUTĚŽE (`<article class="ev">`) a `EV_FULL` ve `features.py` (soubory .ics a data pro Google). Plakát do `posters/` a do seznamu kopírovaných obrázků na začátku `build_site.py`.
