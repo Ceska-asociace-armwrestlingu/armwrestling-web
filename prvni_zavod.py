@@ -131,6 +131,7 @@ function calc(){
     out.sort((p,q)=>p[2]-q[2]);
     rh.textContent='Na soutěži '+ev.n+' můžete startovat v '+(out.length===1?'kategorii':'kategoriích')+':';
     if(!out.length)note='Pro váš věk tato soutěž kategorii nemá. Podívejte se na další soutěže v kalendáři.';
+    if(nov&&a>=16&&!C.some(c=>c.k==='n'&&c.sx===sx))note='Tato soutěž nemá kategorii Nováčci – můžete startovat v kategoriích výše.';
   }else{
     const lab=ju?(sx==='m'?'Junioři U':'Juniorky U')+ju:(a>=40&&sx==='m'?'Masters':(sx==='m'?'Muži':'Ženy'));
     out.push([lab,'podle propozic']);if(a>=16&&ju)out.push([sx==='m'?'Muži':'Ženy','podle propozic']);

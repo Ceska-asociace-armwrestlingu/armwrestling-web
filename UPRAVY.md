@@ -4,6 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
+- [ ] **Golemova ruka 2027 – karta akce:** doplněn řádek Kategorie podle plakátu (pro „Kde budu startovat?“ po Podivínu); z Prize money odstraněno „kategorie viz plakát“. Při zaškrtnutém nováčkovi na soutěži bez Nováčků se ukáže poznámka.
 - [ ] **Můj první závod – „Kde budu startovat?“:** podle roku narození, váhy a zaškrtnutí „Závodím méně než rok“ ukáže všechny kategorie nejbližší soutěže i se správnou váhovou kategorií (kategorie se berou z řádku „Kategorie“ na kartě akce). U Podivína ověřeno proti plakátu.
 
 ## Zveřejněno 19. 12. 2026
