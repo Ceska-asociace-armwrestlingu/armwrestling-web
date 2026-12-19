@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-_(nic)_
+- [ ] **Skrytá stránka Typografie:** ukázky písma na 360 px už nepřetékají šířku (o 2 px, hlásila `qa/gfx.py`) – `.tg-fam` ve `features.py` (denní kontrola 19. 12. 2026).
 
 ## Zveřejněno 17. 12. 2026
 - [x] **Výsledkové tabulky:** u klubu se zobrazoval rozbitý okraj řádku (na stránky výsledků prosakoval styl karty klubu) – opraveno na všech stránkách výsledků.

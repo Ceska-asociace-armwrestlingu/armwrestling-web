@@ -424,7 +424,8 @@ TG_CSS = """
   .tg-meta span{font-size:12px;color:var(--muted)}
   .tg-sample{overflow-wrap:anywhere}
   .tg-rules{display:grid;gap:8px;margin-top:12px;padding-left:20px}
-  @media (max-width:700px){.tg-fam{grid-template-columns:1fr}.tg-row{grid-template-columns:1fr;gap:6px}}
+  @media (max-width:700px){.tg-fam{grid-template-columns:minmax(0,1fr)}.tg-row{grid-template-columns:1fr;gap:6px}}
+  @media (max-width:420px){.tg-fam>div{padding:20px}.tg-fam .big{font-size:60px!important}}
   body{font-synthesis:none}
 """
 TG_BODY = (f'<section class="on-white"><div class="wrap">'
