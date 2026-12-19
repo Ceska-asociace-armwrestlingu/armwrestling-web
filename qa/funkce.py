@@ -47,11 +47,16 @@ with sync_playwright() as p:
     print('novinky: článků',a,'roky',opts)
     # Můj první závod
     pg.goto(site('prvni-zavod.html')); pg.wait_for_timeout(300)
-    for y,w,exp in [('2012','40','U15'),('2009','70','U18'),('2000','90','Muži'),('1980','100','Masters')]:
-        pg.fill('#pzYr',y); pg.fill('#pzWt',w); pg.wait_for_timeout(80)
-        if pg.inner_text('#pzCat')!=exp: P.append(f'první závod {y}: {pg.inner_text("#pzCat")} != {exp}')
+    cats=lambda: pg.inner_text('#pzRes').upper()
+    for y,w,must,never in [('2012','40',['U15'],['MUŽI\n']),('2009','70',['U18','MUŽI'],['U23','U15']),('2000','90',['MUŽI'],['JUNIO','NOVÁČCI']),('1980','100',['MASTERS'],['JUNIO'])]:
+        pg.fill('#pzYr',y); pg.fill('#pzWt',w); pg.wait_for_timeout(80); c=cats()
+        for s in must:
+            if s not in c: P.append(f'první závod {y}: chybí {s} ({c!r})')
+        for s in never:
+            if s in c: P.append(f'první závod {y}: navíc {s} ({c!r})')
+    pg.click('#pzNov'); pg.fill('#pzYr','2000'); pg.wait_for_timeout(80)
     pg.locator('#pzSx button[data-v=z]').click(); pg.fill('#pzYr','1980'); pg.wait_for_timeout(80)
-    if pg.inner_text('#pzCat')!='Ženy': P.append('první závod žena 1980: '+pg.inner_text('#pzCat'))
+    if 'ŽENY' not in cats(): P.append('první závod žena 1980: '+cats())
     # Úvod: odpočet, mobilní menu
     pg.goto(site('index.html')); pg.wait_for_timeout(500)
     if not re.search(r'\d',pg.locator('#nextEv').inner_text()): P.append('odpočet prázdný')

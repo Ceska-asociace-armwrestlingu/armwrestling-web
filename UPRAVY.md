@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-_(nic)_
+- [ ] **Můj první závod – „Kde budu startovat?“:** podle roku narození, váhy a zaškrtnutí „Závodím méně než rok“ ukáže všechny kategorie nejbližší soutěže i se správnou váhovou kategorií (kategorie se berou z řádku „Kategorie“ na kartě akce). U Podivína ověřeno proti plakátu.
 
 ## Zveřejněno 19. 12. 2026
 - [x] **Skrytá stránka Typografie:** ukázky písma na 360 px už nepřetékají šířku (o 2 px, hlásila `qa/gfx.py`) – `.tg-fam` ve `features.py` (denní kontrola 19. 12. 2026).

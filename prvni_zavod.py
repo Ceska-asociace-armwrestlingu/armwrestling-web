@@ -11,7 +11,30 @@ def _events_from_template():
         out.append({'n': g('n'), 'p': g('p'), 'd': g('d'), 'ch': 'ch:1' in o})
     return out
 
-_PZ_EVENTS = json.dumps([e for e in _events_from_template() if not re.search(r'seminář|kurz|soustředění', e['n'], re.I)], ensure_ascii=False)  # jen soutěže
+def _cats_from_cards():
+    """Kategorie z řádku „Kategorie“ na kartě akce v šabloně (název karty = n v EVENTS).
+    Formát: „Ženy 60, +60 · Muži 75, 85 · Masters muži 90, +90 · Junioři U23 85, +85 · U18 75, +75 · U15 open · Juniorky U18 60, +60 · Nováčci muži 85, +85 · Nováčci ženy open“."""
+    out = {}
+    for art in re.findall(r'<article class="ev[^"]*">(.*?)</article>', T, re.S):
+        t = re.search(r'<h3 class="t">([^<]+)</h3>', art); k = re.search(r'<li><b>Kategorie</b>([^<]+)</li>', art)
+        if not (t and k): continue
+        cats, jsx = [], 'm'
+        for seg in [s.strip() for s in k.group(1).split('·') if s.strip()]:
+            m = re.match(r'^(Nováčci muži|Nováčci ženy|Masters muži|Masters ženy|Junioři|Juniorky|Muži|Ženy)?\s*(U\d\d)?\s*(.*)$', seg)
+            g, u, ws = m.group(1) or '', m.group(2), m.group(3).strip()
+            if g in ('Junioři', 'Juniorky'): jsx = 'm' if g == 'Junioři' else 'z'
+            if u: kind, sx, lab = 'j', (jsx if not g or g in ('Junioři', 'Juniorky') else jsx), ('Junioři ' if jsx == 'm' else 'Juniorky ') + u
+            elif g.startswith('Nováčci'): kind, sx, lab = 'n', 'm' if 'muži' in g else 'z', g
+            elif g.startswith('Masters'): kind, sx, lab = 'x', 'm' if 'muži' in g else 'z', g
+            elif g in ('Muži', 'Ženy'): kind, sx, lab = 's', 'm' if g == 'Muži' else 'z', g
+            else: continue
+            w = [] if ws.lower() == 'open' else [x.strip().replace(' ', '') for x in ws.split(',') if x.strip()]
+            cats.append({'k': kind, 'sx': sx, 'u': int(u[1:]) if u else 0, 'l': lab, 'w': w})
+        out[t.group(1).strip()] = cats
+    return out
+
+_PZ_CATS = _cats_from_cards()
+_PZ_EVENTS = json.dumps([e for e in [dict(x, c=_PZ_CATS.get(x['n'], [])) for x in _events_from_template()] if not re.search(r'seminář|kurz|soustředění', e['n'], re.I)], ensure_ascii=False)  # jen soutěže
 
 _PZ_CSS = '''<style>
 .pz-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 18px 40px rgba(18,19,23,.06)}
@@ -23,7 +46,10 @@ _PZ_CSS = '''<style>
 .pz-seg button{flex:1;border:0;background:none;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;color:var(--muted)}
 .pz-seg button.on{background:var(--blue);color:#fff}
 .pz-err{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
-.pz-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.pz-nov{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;cursor:pointer;width:max-content;max-width:100%}
+.pz-nov input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.pz-res-h{margin:6px 0 0;font-weight:600}
+.pz-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
 .pz-res div{background:var(--paper);border-radius:12px;padding:16px 18px}
 .pz-res span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .pz-res b{display:block;font-family:var(--head);font-size:34px;line-height:1.05;font-weight:600;margin-top:4px}
@@ -51,14 +77,13 @@ _PZ_FINDER = '''<div class="pz-card" id="kategorie">
     <div><label for="pzYr">Rok narození</label><input id="pzYr" type="number" inputmode="numeric" placeholder="2001" min="1930" max="2025"></div>
     <div><label for="pzWt">Váha (kg)</label><input id="pzWt" type="number" inputmode="decimal" placeholder="82" min="25" max="250"></div>
   </div>
+  <label class="pz-nov"><input type="checkbox" id="pzNov"> Závodím méně než rok (nováček)</label>
   <p class="pz-err" id="pzErr" aria-live="polite"></p>
-  <div class="pz-res" id="pzRes" hidden>
-    <div><span>Věková kategorie</span><b id="pzCat">–</b><small id="pzCat2"></small></div>
-    <div><span>Váhová kategorie</span><b id="pzW">–</b><small>podle propozic soutěže</small></div>
-  </div>
+  <p class="pz-res-h" id="pzResH" hidden></p>
+  <div class="pz-res" id="pzRes" hidden></div>
   <p class="pz-note" id="pzNote"></p>
   <div class="pz-next" id="pzNext" hidden></div>
-  <p class="pz-note" style="font-size:13px">Věk se počítá podle roku narození. Váhové kategorie a startovné vždy uvádějí propozice soutěže.</p>
+  <p class="pz-note" style="font-size:13px">Věk se počítá jako rok soutěže mínus rok narození. Kategorie bereme z propozic nejbližší soutěže – pořadatel může kategorie s malým počtem závodníků sloučit.</p>
 </div>'''
 
 _PZ_STEPS = '''<ol class="pz-steps">
@@ -88,22 +113,36 @@ const $=id=>document.getElementById(id);
 function seg(id,set){document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');set(b.dataset.v);calc();}));}
 seg('pzSx',v=>sx=v);
 function next(){const now=Date.now();return EV.find(e=>new Date(e.d).getTime()>now);}
+function wcls(c,w){if(!c.w.length)return'open';for(const x of c.w){if(x[0]==='+')return x+' kg';if(w<=+x)return x+' kg';}return c.w[c.w.length-1]+' kg';}
 function calc(){
-  const yv=$('pzYr').value,wv=$('pzWt').value,y=+yv,w=+wv,err=$('pzErr');
-  if(!yv&&!wv){$('pzRes').hidden=true;err.textContent='';return;}
-  if(!y||y<1930||y>2025){err.textContent='Zadejte rok narození, například 2001.';$('pzRes').hidden=true;return;}
-  if(!w||w<25||w>250){err.textContent='Zadejte svou váhu v kilogramech.';$('pzRes').hidden=true;return;}
+  const yv=$('pzYr').value,wv=$('pzWt').value,y=+yv,w=+wv,err=$('pzErr'),res=$('pzRes'),rh=$('pzResH');
+  const hide=()=>{res.hidden=true;rh.hidden=true;$('pzNext').hidden=true;$('pzNote').textContent='';};
+  if(!yv&&!wv){hide();err.textContent='';return;}
+  if(!y||y<1930||y>2025){err.textContent='Zadejte rok narození, například 2001.';hide();return;}
+  if(!w||w<25||w>250){err.textContent='Zadejte svou váhu v kilogramech.';hide();return;}
   err.textContent='';
-  const ev=next(),season=ev?new Date(ev.d).getFullYear():new Date().getFullYear(),a=season-y;
-  let c,c2='',note='';
-  if(a<=15){c='U15';c2='nejmladší kategorie';note='Potřebujete písemný souhlas zákonného zástupce.';}
-  else if(a<=18){c='U18';c2='junioři';note='Junior může startovat i mezi dospělými, pokud to propozice dovolí.';}
-  else if(a>=40&&sx==='m'){c='Masters';c2='nebo muži';note='Masters může startovat i v kategorii mužů.';}
-  else{c=sx==='m'?'Muži':'Ženy';c2='senioři';}
-  $('pzCat').textContent=c;$('pzCat2').textContent=c2+' · v sezóně '+season+' vám bude '+a;
-  $('pzW').textContent=(Math.round(w*10)/10).toLocaleString('cs-CZ')+' kg';
+  const ev=next(),season=ev?new Date(ev.d).getFullYear():new Date().getFullYear(),a=season-y,nov=$('pzNov').checked;
+  const ju=a<=15?15:a<=18?18:a<=23?23:0;   // jen jedna juniorská kategorie
+  let out=[],note='';
+  const C=(ev&&ev.c)||[];
+  if(C.length){
+    for(const c of C){if(c.sx!==sx)continue;
+      if((c.k==='j'&&c.u===ju)||(c.k==='s'&&a>=16)||(c.k==='x'&&a>=40)||(c.k==='n'&&nov&&a>=16))out.push([c.l,wcls(c,w),'jsxn'.indexOf(c.k)]);}
+    out.sort((p,q)=>p[2]-q[2]);
+    rh.textContent='Na soutěži '+ev.n+' můžete startovat v '+(out.length===1?'kategorii':'kategoriích')+':';
+    if(!out.length)note='Pro váš věk tato soutěž kategorii nemá. Podívejte se na další soutěže v kalendáři.';
+  }else{
+    const lab=ju?(sx==='m'?'Junioři U':'Juniorky U')+ju:(a>=40&&sx==='m'?'Masters':(sx==='m'?'Muži':'Ženy'));
+    out.push([lab,'podle propozic']);if(a>=16&&ju)out.push([sx==='m'?'Muži':'Ženy','podle propozic']);
+    rh.textContent='Věkové kategorie (váhy uvádějí propozice soutěže):';
+  }
+  if(a<=15)note='Potřebujete písemný souhlas zákonného zástupce.';
+  res.innerHTML='';
+  for(const [l,wc] of out){const d=document.createElement('div');const s=document.createElement('span');s.textContent=l;const b=document.createElement('b');b.textContent=wc;d.append(s,b);res.appendChild(d);}
+  const sm=document.createElement('small');sm.style.gridColumn='1/-1';sm.textContent='V sezóně '+season+' vám bude '+a+' let · vaše váha '+(Math.round(w*10)/10).toLocaleString('cs-CZ')+' kg';
+  res.appendChild(sm);
+  rh.hidden=false;res.hidden=false;
   $('pzNote').textContent=note;
-  $('pzRes').hidden=false;
   if(ev){const d=new Date(ev.d);const nx=$('pzNext');nx.hidden=false;nx.innerHTML='';
     const dd=document.createElement('div');dd.className='d';dd.textContent=d.getDate();const sm=document.createElement('small');sm.textContent=MON[d.getMonth()];dd.appendChild(sm);
     const tx=document.createElement('div');const h=document.createElement('h3');h.textContent='Nejbližší soutěž: '+ev.n;
@@ -112,7 +151,7 @@ function calc(){
     const a2=document.createElement('a');a2.className='btn btn-red';a2.href='souteze.html';a2.textContent='Propozice a podrobnosti →';
     nx.append(dd,tx,a2);}
 }
-$('pzYr').addEventListener('input',calc);$('pzWt').addEventListener('input',calc);calc();
+$('pzYr').addEventListener('input',calc);$('pzWt').addEventListener('input',calc);$('pzNov').addEventListener('change',calc);calc();
 })();
 '''
 
