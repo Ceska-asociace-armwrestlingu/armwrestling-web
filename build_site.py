@@ -213,7 +213,7 @@ POSTS.insert(0, dict(slug='reprezentacni-podminky-pro-sezonu-2026-27', t='Reprez
          '<h3>Masters</h3><ol><li>Účast a medaile ze soutěže mimo ČR</li><li>Účast a medaile z MČR</li><li>Účast na reprezentačních soustředěních před mistrovstvím Evropy a mistrovstvím světa</li></ol>'
          '<h3>Masters nad 60 let</h3><ol><li>Účast na reprezentačních soustředěních před mistrovstvím Evropy a mistrovstvím světa</li><li>Nominaci schvaluje výkonný výbor a reprezentační trenér</li></ol>'
          '<p><b>Výjimku mají medailisté z mistrovství Evropy a mistrovství světa 2026.</b></p>'
-         '<h3>Rozdělení do skupin</h3><ul><li><b>Tým A</b> – medailisté z předchozí sezóny</li><li><b>Tým B</b> – umístění do 6. místa z předchozí sezóny</li><li><b>Tým C</b> – bez předchozích výsledků / nováčci</li></ul>'
+         '<h3>Rozdělení do skupin</h3><ul><li><b>Tým A</b> – medailisté z předchozí sezóny</li><li><b>Tým B</b> – umístění do 5. místa z předchozí sezóny</li><li><b>Tým C</b> – bez předchozích výsledků / nováčci</li></ul>'
          '<p>Reprezentační trenér: <b>Martin Minarovič</b><br>Juniorský reprezentační trenér: <b>Jaroslav Sládek</b></p>'))
 # Silná ruka škol – oznámení připravovaného projektu (stránka: silna_ruka_skol.py)
 POSTS.insert(0, dict(slug='silna-ruka-skol', t='Připravujeme projekt Silná ruka škol', d='10. 12. 2026', iso='2026-12-10T18:00:00', tag='Asociace',
