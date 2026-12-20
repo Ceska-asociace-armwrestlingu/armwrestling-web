@@ -58,7 +58,6 @@
 
   // ===== Nejbližší akce s odpočtem =====
   const EVENTS=[
-    {n:"Seminář armwrestlingu pro ženy",p:"ČASPV, Praha 5 · 19. 12. 2026",d:"2026-12-19T10:00:00+01:00",img:1},
     {n:"Velká cena Podivína v páce",p:"Sportovní hala Podivín · 16. 1. 2027",d:"2027-01-16T09:30:00+01:00",img:3,ch:1},
     {n:"Golemova ruka 2027",p:"Orea Congress Hotel, Brno · 13. 2. 2027",d:"2027-02-13T11:30:00+01:00",img:2,ch:1},
     {n:"Visegrad GP",p:"Bük, Maďarsko · 20. 3. 2027",d:"2027-03-20T10:00:00+01:00",img:null},

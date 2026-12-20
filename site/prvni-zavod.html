@@ -57,7 +57,10 @@
 .pz-seg button{flex:1;border:0;background:none;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;color:var(--muted)}
 .pz-seg button.on{background:var(--blue);color:#fff}
 .pz-err{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
-.pz-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.pz-nov{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;cursor:pointer;width:max-content;max-width:100%}
+.pz-nov input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.pz-res-h{margin:6px 0 0;font-weight:600}
+.pz-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
 .pz-res div{background:var(--paper);border-radius:12px;padding:16px 18px}
 .pz-res span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .pz-res b{display:block;font-family:var(--head);font-size:34px;line-height:1.05;font-weight:600;margin-top:4px}
@@ -83,14 +86,13 @@
     <div><label for="pzYr">Rok narození</label><input id="pzYr" type="number" inputmode="numeric" placeholder="2001" min="1930" max="2025"></div>
     <div><label for="pzWt">Váha (kg)</label><input id="pzWt" type="number" inputmode="decimal" placeholder="82" min="25" max="250"></div>
   </div>
+  <label class="pz-nov"><input type="checkbox" id="pzNov"> Závodím méně než rok (nováček)</label>
   <p class="pz-err" id="pzErr" aria-live="polite"></p>
-  <div class="pz-res" id="pzRes" hidden>
-    <div><span>Věková kategorie</span><b id="pzCat">–</b><small id="pzCat2"></small></div>
-    <div><span>Váhová kategorie</span><b id="pzW">–</b><small>podle propozic soutěže</small></div>
-  </div>
+  <p class="pz-res-h" id="pzResH" hidden></p>
+  <div class="pz-res" id="pzRes" hidden></div>
   <p class="pz-note" id="pzNote"></p>
   <div class="pz-next" id="pzNext" hidden></div>
-  <p class="pz-note" style="font-size:13px">Věk se počítá podle roku narození. Váhové kategorie a startovné vždy uvádějí propozice soutěže.</p>
+  <p class="pz-note" style="font-size:13px">Věk se počítá jako rok soutěže mínus rok narození. Kategorie bereme z propozic nejbližší soutěže – pořadatel může kategorie s malým počtem závodníků sloučit.</p>
 </div></div></section><section class=""><div class="wrap"><div class="sec-head"><div class="sec-title"><h2>Jak závod probíhá</h2></div></div><ol class="pz-steps">
   <li><div><h3>Registrace</h3><p>U většiny soutěží se registrujete až na místě, v čase uvedeném v propozicích. Některé soutěže chtějí přihlášku předem – vždy se podívejte do propozic. Kdo závodí poprvé, může zvolit kategorii Nováčci.</p></div></li>
   <li><div><h3>Vážení</h3><p>Vážení probíhá před soutěží, s dokladem totožnosti. Vážíte se ve sportovním oblečení bez bot. Limit kategorie nesmíte překročit ani o desetinu kila. Do konce vážení se můžete převážit, jinak vás přeřadí do vyšší kategorie.</p></div></li>

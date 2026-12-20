@@ -264,7 +264,6 @@ AT_JS = r'''
 
 # ---------- 2) kalendář (.ics) ----------
 EV_FULL = [  # název, start ISO, konec ISO, místo, popis, slug
- ('Seminář armwrestlingu pro ženy', '2026-12-19T10:00:00+01:00', '2026-12-19T15:00:00+01:00', 'ČASPV, Ohradské náměstí 1628/7, Praha 5', 'Lektorka Ester Poláková. Pořádá ČAWA s Českou asociací Sport pro všechny.', 'seminar-zeny-2026'),
  ('Velká cena Podivína v páce', '2027-01-16T09:30:00+01:00', '2027-01-16T18:00:00+01:00', 'Sportovní hala Podivín', 'ČAWA Challenger Series. Registrace a vážení 9:30–11:30, finále 16:30–18:00.', 'podivin-2027'),
  ('Golemova ruka 2027', '2027-02-13T11:30:00+01:00', '2027-02-13T19:00:00+01:00', 'Orea Congress Hotel, Křižanovského 458, Brno', "26. Golem's Hand, presented by King of the Table. ČAWA Challenger Series. Vážení pá 12. 2. 17–20 a so 13. 2. 8–10, start 11:30, finále seniorů 17:00.", 'golemova-ruka-2027'),
  ('Visegrad GP', '2027-03-20T10:00:00+01:00', '2027-03-20T18:00:00+01:00', 'Bük, Maďarsko', 'Mezinárodní soutěž.', 'visegrad-gp-2027'),

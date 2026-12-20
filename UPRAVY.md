@@ -4,8 +4,12 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Golemova ruka 2027 – karta akce:** doplněn řádek Kategorie podle plakátu (pro „Kde budu startovat?“ po Podivínu); z Prize money odstraněno „kategorie viz plakát“. Při zaškrtnutém nováčkovi na soutěži bez Nováčků se ukáže poznámka.
-- [ ] **Můj první závod – „Kde budu startovat?“:** podle roku narození, váhy a zaškrtnutí „Závodím méně než rok“ ukáže všechny kategorie nejbližší soutěže i se správnou váhovou kategorií (kategorie se berou z řádku „Kategorie“ na kartě akce). U Podivína ověřeno proti plakátu.
+_(nic)_
+
+## Zveřejněno 20. 12. 2026
+- [x] **Kalendář:** odebrán proběhlý Seminář armwrestlingu pro ženy (19. 12. 2026) – karta akce, odpočet na úvodu (teď míří na Podivín 16. 1. 2027) i data pro kalendář a Google (denní kontrola 20. 12. 2026).
+- [x] **Golemova ruka 2027 – karta akce:** doplněn řádek Kategorie podle plakátu (pro „Kde budu startovat?“ po Podivínu); z Prize money odstraněno „kategorie viz plakát“. Při zaškrtnutém nováčkovi na soutěži bez Nováčků se ukáže poznámka.
+- [x] **Můj první závod – „Kde budu startovat?“:** podle roku narození, váhy a zaškrtnutí „Závodím méně než rok“ ukáže všechny kategorie nejbližší soutěže i se správnou váhovou kategorií (kategorie se berou z řádku „Kategorie“ na kartě akce). U Podivína ověřeno proti plakátu.
 
 ## Zveřejněno 19. 12. 2026
 - [x] **Skrytá stránka Typografie:** ukázky písma na 360 px už nepřetékají šířku (o 2 px, hlásila `qa/gfx.py`) – `.tg-fam` ve `features.py` (denní kontrola 19. 12. 2026).
