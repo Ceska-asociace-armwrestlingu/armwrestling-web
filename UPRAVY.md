@@ -4,10 +4,11 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Vyhledávání na celém webu** (`hledat.html`, lupa v hlavičce vedle Facebooku): stránky, články, výsledky, kluby, závodníci a dokumenty ke stažení; hlavička v kompaktním rozložení až do 1440 px, aby se lupa vešla.
-- [ ] **Novinka „Reprezentační podmínky pro sezónu 2026/27“** (20. 12. 2026): podmínky pro juniory, seniory, masters a masters nad 60 let, členství v ČAWA a klubu do 31. 1. 2027, výjimka pro medailisty ME a MS 2026, týmy A/B/C, trenéři.
+_(nic)_
 
 ## Zveřejněno 20. 12. 2026
+- [x] **Vyhledávání na celém webu** (`hledat.html`, lupa v hlavičce vedle Facebooku): stránky, články, výsledky, kluby, závodníci a dokumenty ke stažení; hlavička v kompaktním rozložení až do 1440 px, aby se lupa vešla.
+- [x] **Novinka „Reprezentační podmínky pro sezónu 2026/27“** (20. 12. 2026): podmínky pro juniory, seniory, masters a masters nad 60 let, členství v ČAWA a klubu do 31. 1. 2027, výjimka pro medailisty ME a MS 2026, týmy A/B/C, trenéři.
 - [x] **Kalendář:** odebrán proběhlý Seminář armwrestlingu pro ženy (19. 12. 2026) – karta akce, odpočet na úvodu (teď míří na Podivín 16. 1. 2027) i data pro kalendář a Google (denní kontrola 20. 12. 2026).
 - [x] **Golemova ruka 2027 – karta akce:** doplněn řádek Kategorie podle plakátu (pro „Kde budu startovat?“ po Podivínu); z Prize money odstraněno „kategorie viz plakát“. Při zaškrtnutém nováčkovi na soutěži bez Nováčků se ukáže poznámka.
 - [x] **Můj první závod – „Kde budu startovat?“:** podle roku narození, váhy a zaškrtnutí „Závodím méně než rok“ ukáže všechny kategorie nejbližší soutěže i se správnou váhovou kategorií (kategorie se berou z řádku „Kategorie“ na kartě akce). U Podivína ověřeno proti plakátu.
