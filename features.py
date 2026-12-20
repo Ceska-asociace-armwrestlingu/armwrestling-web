@@ -142,6 +142,7 @@ AT_CSS = '''
   .soc{display:flex;gap:6px}
   .soc a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--paper);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s,transform .2s}
   .soc a:hover{transform:translateY(-2px);color:#fff}
+  .soc a.srch:hover{background:var(--blue);border-color:var(--blue)}
   .soc a[aria-label*="Facebook"]:hover{background:#1877f2;border-color:#1877f2}
   .soc a[aria-label*="Instagram"]:hover{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);border-color:#dd2a7b}
   .soc a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -153,7 +154,7 @@ AT_CSS = '''
   .kicker a:hover{color:#fff}
   @media (min-width:1081px) and (max-width:1199px){.fed{display:none}}
   @media (max-width:560px){.fed{display:none}}
-  @media (min-width:1081px) and (max-width:1300px){.nav{gap:10px}nav>ul{gap:0}nav>ul>li>a{padding:8px 7px;font-size:19px}.nav-right{gap:8px}.nav-right .btn{padding:10px 14px}.brand small{font-size:10px}}
+  @media (min-width:1081px) and (max-width:1440px){.nav{gap:10px}nav>ul{gap:0}nav>ul>li>a{padding:8px 7px;font-size:19px}.nav-right{gap:8px}.nav-right .btn{padding:10px 14px}.brand small{font-size:10px}}
   @media (max-width:1080px){.nav-right .btn-red{display:none}.nav-right{gap:8px}}
   @media (max-width:400px){.soc a{width:32px;height:32px}}@media (max-width:620px){.brand small{display:none}}
 
@@ -621,7 +622,7 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     if 'property="og:title"' not in h:
         h = h.replace('<link rel="icon"', og + '<link rel="icon"', 1)
     open(path, 'w', encoding='utf-8').write(h)
-    if fn in ('typografie.html', 'dekujeme-odber.html', '404.html'): continue
+    if fn in ('typografie.html', 'dekujeme-odber.html', '404.html', 'hledat.html'): continue
     pri = '1.0' if fn == 'index.html' else '0.8' if not fn.startswith(('clanek-', 'vysledky-', 'klub-')) else '0.6'
     SITEMAP.append(f'  <url><loc>{url}</loc><lastmod>{TODAY}</lastmod><priority>{pri}</priority></url>')
 # ---------- přesměrování starých adres WordPressu (soubor _redirects pro Netlify) ----------
@@ -661,4 +662,5 @@ open(f'{OUT}/_headers', 'w', encoding='utf-8').write(
     f'  Content-Security-Policy: {_CSP}\n')
 open(f'{OUT}/sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(SITEMAP) + '\n</urlset>\n')
 open(f'{OUT}/robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+N_HL = _hl_index()   # index vyhledávání (hledani.py) z hotových stránek
 print('webp úspora KB:', WEBP_SAVED // 1024); print('features ok:', N_ATH, 'závodníků,', N_RES, 'výsledků,', len(SITEMAP), 'stránek v sitemap')

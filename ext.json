@@ -23,6 +23,7 @@
 "clanek-nove-podminky-reprezentace-pro-sezonu-2024-25.html",
 "clanek-reprezentacni-meeting-16-11-2024.html",
 "clanek-reprezentacni-podminky-pro-sezonu-2025-26.html",
+"clanek-reprezentacni-podminky-pro-sezonu-2026-27.html",
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
@@ -45,6 +46,7 @@
 "clenstvi.html",
 "dekujeme-odber.html",
 "golems-hand.html",
+"hledat.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -107,6 +109,7 @@
 "clanek-nove-podminky-reprezentace-pro-sezonu-2024-25.html",
 "clanek-reprezentacni-meeting-16-11-2024.html",
 "clanek-reprezentacni-podminky-pro-sezonu-2025-26.html",
+"clanek-reprezentacni-podminky-pro-sezonu-2026-27.html",
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
@@ -129,6 +132,7 @@
 "clenstvi.html",
 "dekujeme-odber.html",
 "golems-hand.html",
+"hledat.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -191,6 +195,7 @@
 "clanek-nove-podminky-reprezentace-pro-sezonu-2024-25.html",
 "clanek-reprezentacni-meeting-16-11-2024.html",
 "clanek-reprezentacni-podminky-pro-sezonu-2025-26.html",
+"clanek-reprezentacni-podminky-pro-sezonu-2026-27.html",
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
@@ -213,6 +218,7 @@
 "clenstvi.html",
 "dekujeme-odber.html",
 "golems-hand.html",
+"hledat.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -275,6 +281,7 @@
 "clanek-nove-podminky-reprezentace-pro-sezonu-2024-25.html",
 "clanek-reprezentacni-meeting-16-11-2024.html",
 "clanek-reprezentacni-podminky-pro-sezonu-2025-26.html",
+"clanek-reprezentacni-podminky-pro-sezonu-2026-27.html",
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
@@ -297,6 +304,7 @@
 "clenstvi.html",
 "dekujeme-odber.html",
 "golems-hand.html",
+"hledat.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -359,6 +367,7 @@
 "clanek-nove-podminky-reprezentace-pro-sezonu-2024-25.html",
 "clanek-reprezentacni-meeting-16-11-2024.html",
 "clanek-reprezentacni-podminky-pro-sezonu-2025-26.html",
+"clanek-reprezentacni-podminky-pro-sezonu-2026-27.html",
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
@@ -381,6 +390,7 @@
 "clenstvi.html",
 "dekujeme-odber.html",
 "golems-hand.html",
+"hledat.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -443,6 +453,7 @@
 "clanek-nove-podminky-reprezentace-pro-sezonu-2024-25.html",
 "clanek-reprezentacni-meeting-16-11-2024.html",
 "clanek-reprezentacni-podminky-pro-sezonu-2025-26.html",
+"clanek-reprezentacni-podminky-pro-sezonu-2026-27.html",
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html",
 "clanek-reprezentacni-soustredeni-05-04-2025.html",
 "clanek-reprezentacni-soustredeni-11-04-2026.html",
@@ -465,6 +476,7 @@
 "clenstvi.html",
 "dekujeme-odber.html",
 "golems-hand.html",
+"hledat.html",
 "index.html",
 "ke-stazeni.html",
 "klub-armwrestling-novy-jicin.html",
@@ -654,6 +666,9 @@
 "https://www.armwrestling.cz/clanek-reprezentacni-podminky-pro-sezonu-2025-26.html": [
 "clanek-reprezentacni-podminky-pro-sezonu-2025-26.html"
 ],
+"https://www.armwrestling.cz/clanek-reprezentacni-podminky-pro-sezonu-2026-27.html": [
+"clanek-reprezentacni-podminky-pro-sezonu-2026-27.html"
+],
 "https://www.armwrestling.cz/clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html": [
 "clanek-reprezentacni-soustredeni-02-08-2025-a-nominace-na-ms.html"
 ],
@@ -769,6 +784,9 @@
 "golems-hand.html",
 "index.html",
 "souteze.html"
+],
+"https://www.armwrestling.cz/hledat.html": [
+"hledat.html"
 ],
 "https://www.armwrestling.cz/": [
 "index.html"

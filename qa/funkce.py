@@ -57,6 +57,14 @@ with sync_playwright() as p:
     pg.click('#pzNov'); pg.fill('#pzYr','2000'); pg.wait_for_timeout(80)
     pg.locator('#pzSx button[data-v=z]').click(); pg.fill('#pzYr','1980'); pg.wait_for_timeout(80)
     if 'ŽENY' not in cats(): P.append('první závod žena 1980: '+cats())
+    # Vyhledávání na webu
+    import subprocess as _sp, time as _tm   # fetch() indexu nejde přes file:// – krátce lokální server
+    _srv=_sp.Popen(['python3','-m','http.server','8831','-d','site'],stdout=_sp.DEVNULL,stderr=_sp.DEVNULL); _tm.sleep(1)
+    try:
+        for term,must in [('podivin','Podivín'),('vaculovic','Vaculovič'),('soutezni rad','Soutěžní řád')]:
+            pg.goto('http://localhost:8831/hledat.html?q='+term); pg.wait_for_timeout(500)
+            if must not in pg.inner_text('#hlRes'): P.append(f'hledání {term}: chybí {must}')
+    finally: _srv.terminate()
     # Úvod: odpočet, mobilní menu
     pg.goto(site('index.html')); pg.wait_for_timeout(500)
     if not re.search(r'\d',pg.locator('#nextEv').inner_text()): P.append('odpočet prázdný')

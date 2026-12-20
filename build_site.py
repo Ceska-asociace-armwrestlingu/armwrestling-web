@@ -201,6 +201,20 @@ _h = re.sub(r'https://view\.officeapps\.live\.com/op/view\.aspx\?src=[^"]+', 'ht
 POSTS.insert(0, dict(slug='clenske-prispevky-2027', t='Členské příspěvky 2027', d='4. 12. 2026', iso='2026-12-04T08:00:00', tag='Asociace',
     ex='Předpis pro výběr členských příspěvků na rok 2027: dospělí 2 000 Kč, junioři do 18 let 500 Kč, splatnost do 31. 1. 2027.',
     author=_p26['author'], link='', cats=[1], res_id=None, kind='prose', html=posts_lib.clean_prose(_h)))
+# Reprezentační podmínky 2026/27 (ČAWA 20. 12. 2026 – text z 2025/26 + úpravy po kategoriích od reprezentačního trenéra)
+_p2526 = next(p for p in POSTS if p['slug'] == 'reprezentacni-podminky-pro-sezonu-2025-26')
+POSTS.insert(0, dict(slug='reprezentacni-podminky-pro-sezonu-2026-27', t='Reprezentační podmínky pro sezónu 2026/27', d='20. 12. 2026', iso='2026-12-20T19:00:00', tag='Reprezentace',
+    ex='Co je potřeba pro nominaci na mistrovství Evropy a světa v sezóně 2026/27 – podmínky pro juniory, seniory a masters.',
+    author=_p2526['author'], link='', cats=_p2526.get('cats', [1]), res_id=None, kind='prose',
+    html='<p>Pro nominaci na mistrovství Evropy a mistrovství světa v sezóně 2026/27 je potřeba splnit tyto podmínky:</p>'
+         '<p><b>Závodník musí být členem ČAWA a klubu nejpozději do 31. 1. 2027.</b></p>'
+         '<h3>Junioři</h3><ol><li>Účast a medaile na Visegrad Grand Prix</li><li>Účast a medaile na MČR</li><li>Účast na reprezentačním soustředění před mistrovstvím Evropy nebo mistrovstvím světa</li></ol>'
+         '<h3>Senioři</h3><ol><li>Účast a medaile ze soutěže mimo ČR</li><li>Účast a medaile z MČR</li><li>Účast na reprezentačních soustředěních před mistrovstvím Evropy a mistrovstvím světa</li></ol>'
+         '<h3>Masters</h3><ol><li>Účast a medaile ze soutěže mimo ČR</li><li>Účast a medaile z MČR</li><li>Účast na reprezentačních soustředěních před mistrovstvím Evropy a mistrovstvím světa</li></ol>'
+         '<h3>Masters nad 60 let</h3><ol><li>Účast na reprezentačních soustředěních před mistrovstvím Evropy a mistrovstvím světa</li><li>Nominaci schvaluje výkonný výbor a reprezentační trenér</li></ol>'
+         '<p><b>Výjimku mají medailisté z mistrovství Evropy a mistrovství světa 2026.</b></p>'
+         '<h3>Rozdělení do skupin</h3><ul><li><b>Tým A</b> – medailisté z předchozí sezóny</li><li><b>Tým B</b> – umístění do 6. místa z předchozí sezóny</li><li><b>Tým C</b> – bez předchozích výsledků / nováčci</li></ul>'
+         '<p>Reprezentační trenér: <b>Martin Minarovič</b><br>Juniorský reprezentační trenér: <b>Jaroslav Sládek</b></p>'))
 # Silná ruka škol – oznámení připravovaného projektu (stránka: silna_ruka_skol.py)
 POSTS.insert(0, dict(slug='silna-ruka-skol', t='Připravujeme projekt Silná ruka škol', d='10. 12. 2026', iso='2026-12-10T18:00:00', tag='Asociace',
     ex='ČAWA a ČASPV chystají společný projekt, který přinese armwrestling do škol. Školy, které mají zájem, se mohou ozvat Jakubu Dulawovi.',
@@ -242,6 +256,7 @@ def header(active):
     <div class="nav-right">
       <div class="fed"><a href="https://www.eaf-armwrestling.com/" target="_blank" rel="noopener" title="Evropská armwrestlingová federace">EAF</a><a href="https://www.waf-armwrestling.com/" target="_blank" rel="noopener" title="Světová armwrestlingová federace">WAF</a></div>
       <div class="soc">
+        <a href="hledat.html" class="srch" aria-label="Hledat na webu" title="Hledat"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></a>
         <a href="https://www.facebook.com/czecharmwrestling" target="_blank" rel="noopener" aria-label="ČAWA na Facebooku" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
         <a href="https://www.instagram.com/czech_armwrestling_association/" target="_blank" rel="noopener" aria-label="ČAWA na Instagramu" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
       </div>
@@ -531,6 +546,7 @@ exec(open('silna_ruka_skol.py', encoding='utf-8').read())
 exec(open('ochrana_udaju.py', encoding='utf-8').read())
 exec(open('novinky_odber.py', encoding='utf-8').read())
 exec(open('stranka_404.py', encoding='utf-8').read())
+exec(open('hledani.py', encoding='utf-8').read())
 with open(f'{OUT}/assets/style.css', 'a', encoding='utf-8') as f: f.write(AD_CSS)
 with open(f'{OUT}/assets/app.js', 'a', encoding='utf-8') as f: f.write(AD_JS)
 page('antidoping.html', 'Antidoping', 'antidoping.html',
