@@ -4,7 +4,10 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-- [ ] **Rozhodčí:** Ester Poláková má licenci ČR Junior (ne Senior) – oprava chybného údaje, zveřejnit ráno 21. 12. 2026 (přání ČAWA).
+_(nic)_
+
+## Zveřejněno 21. 12. 2026
+- [x] **Rozhodčí:** Ester Poláková má licenci ČR Junior (ne Senior) – oprava chybného údaje (přání ČAWA, zveřejněno při denní kontrole).
 
 ## Zveřejněno 20. 12. 2026
 - [x] **Reprezentační podmínky 2026/27:** tým B = umístění do 5. místa z předchozí sezóny (oprava, zveřejněno hned).
