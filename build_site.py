@@ -222,6 +222,7 @@ POSTS.insert(0, dict(slug='silna-ruka-skol', t='Připravujeme projekt Silná ruk
     html='<p>Česká asociace armwrestlingu a Česká asociace Sport pro všechny (ČASPV) připravují společný projekt <b>Silná ruka škol</b>. Jeho cílem je přiblížit armwrestling žákům a studentům a dát školám možnost tento sport vyzkoušet.</p>'
          '<p>Podrobnosti o projektu zveřejníme na stránce <a href="silna-ruka-skol.html">Silná ruka škol</a>.</p>'
          '<p>Školy, které mají o projekt zájem, mohou již nyní kontaktovat Jakuba Dulawu na <a href="mailto:jakub.dulawa@seznam.cz?subject=Siln%C3%A1%20ruka%20%C5%A1kol">jakub.dulawa@seznam.cz</a>.</p>'))
+POSTS.sort(key=lambda p: p.get('iso') or '', reverse=True)   # novinky vždy od nejnovější (podle data článku)
 for _p in POSTS:
     if _p['kind'] == 'structured':
         _r = next(r for r in R if r['id'] == _p['res_id'])

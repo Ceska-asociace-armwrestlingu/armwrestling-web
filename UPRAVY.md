@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-_(nic)_
+- [ ] **Novinky seřazené podle data** (od nejnovější; dřív byla Silná ruka škol z 10. 12. nad Reprezentačními podmínkami z 20. 12.) – zveřejnit s denní kontrolou 22. 12. 2026 (přání ČAWA).
 
 ## Zveřejněno 21. 12. 2026
 - [x] **Rozhodčí:** Ester Poláková má licenci ČR Junior (ne Senior) – oprava chybného údaje (přání ČAWA, zveřejněno při denní kontrole).
