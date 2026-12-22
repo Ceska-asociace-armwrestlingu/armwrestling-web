@@ -4,7 +4,7 @@ Drobné úpravy se sbírají sem a zveřejňují se **najednou** (každé zveře
 Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
-_(nic)_
+- **SEO (22. 12. 2026):** nové názvy a popisky stránek pro Google (`seo.py`): úvod, Soutěže, Kluby, Výsledky, Členství, Rozhodčí, Trenéři, Kontakty, O asociaci, Ke stažení, Novinky; všech 12 klubů (název + město); všech 12 výsledků (datum, počet kategorií a závodníků); 4 články se stejnými popisky. Žádný duplicitní popisek. Kontroly OK.
 
 ## Zveřejněno 22. 12. 2026
 - [x] **Novinky seřazené podle data** (od nejnovější; dřív byla Silná ruka škol z 10. 12. nad Reprezentačními podmínkami z 20. 12.) – zveřejněno s denní kontrolou 22. 12. 2026 (přání ČAWA); kalendář, odpočet i tresty aktuální, všech pět kontrol bez chyb.

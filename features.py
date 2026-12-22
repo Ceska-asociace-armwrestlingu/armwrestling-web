@@ -369,6 +369,7 @@ _zp = open(f'{OUT}/zavodnici.html', encoding='utf-8').read().replace('<script sr
 open(f'{OUT}/zavodnici.html', 'w', encoding='utf-8').write(_zp)
 
 exec(open('clubs_partners.py', encoding='utf-8').read())
+exec(open('seo.py', encoding='utf-8').read())   # názvy a popisky pro vyhledávače
 
 # ---------- 5b) obrázky ve formátu WebP (menší přenos dat) ----------
 def _webp():
@@ -602,6 +603,9 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
             h = re.sub(r'<article id="ev-[^"]+" class="ev[^"]*">.*?</article>', _compact, h, flags=re.S)
         if fn == 'souteze.html' and 'cal-season' not in h:
             h = h.replace('</ol>', '</ol><div class="cal-season"><p>Celou sezónu ČAWA si přidejte do kalendáře v mobilu jedním kliknutím.</p><a class="cal-btn" href="assets/kalendar/souteze-cawa.ics" download>' + CAL_IC + 'Všechny soutěže (.ics)</a></div>', 1)
+    _st, _sd = _seo(fn, html.unescape(re.search(r'<title>(.*?)</title>', h, re.S).group(1)), html.unescape(re.search(r'<meta name="description" content="([^"]*)"', h).group(1)))   # seo.py
+    if _st: h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{esc(_st)}</title>', h, count=1, flags=re.S)
+    if _sd: h = re.sub(r'<meta name="description" content="[^"]*"', lambda m: f'<meta name="description" content="{esc(_sd)}"', h, count=1)
     # meta: OG, Twitter, canonical, JSON-LD
     title = html.unescape(re.search(r'<title>(.*?)</title>', h).group(1))
     desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
