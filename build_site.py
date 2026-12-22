@@ -13,12 +13,12 @@ os.makedirs(f'{OUT}/assets/img')
 # ---------- assets ----------
 for src, dst in [('logo/cawa-logo.png', 'logo.png'), ('data/caspv.jpg', 'caspv.jpg'),
                  ('logo/stegram.png', 'stegram.png'), ('posters/vanocni.jpg', 'vanocni.jpg'),
-                 ('posters/seminar.jpg', 'seminar.jpg'), ('posters/golem.jpg', 'golem.jpg'), ('posters/podivin.jpg', 'podivin.jpg'), ('posters/golem-ubytovani.jpg', 'golem-ubytovani.jpg')]:
+                 ('posters/seminar.jpg', 'seminar.jpg'), ('posters/golem.jpg', 'golem.jpg'), ('posters/podivin.jpg', 'podivin.jpg'), ('posters/golem-ubytovani.jpg', 'golem-ubytovani.jpg'), ('posters/mcr.jpg', 'mcr.jpg')]:
     shutil.copy(src, f'{OUT}/assets/img/{dst}')
 # dokumenty ČAWA (PDF) -> site/dokumenty/
 shutil.copytree('dokumenty', f'{OUT}/dokumenty')
 IMG = {'{{LOGO}}': 'assets/img/logo.png', '{{CASPV}}': 'assets/img/caspv.jpg', '{{STEGRAM}}': 'assets/img/stegram.png',
-       '{{P_VANOCNI}}': 'assets/img/vanocni.jpg', '{{P_SEMINAR}}': 'assets/img/seminar.jpg', '{{P_GOLEM}}': 'assets/img/golem.jpg', '{{P_PODIVIN}}': 'assets/img/podivin.jpg'}
+       '{{P_VANOCNI}}': 'assets/img/vanocni.jpg', '{{P_SEMINAR}}': 'assets/img/seminar.jpg', '{{P_GOLEM}}': 'assets/img/golem.jpg', '{{P_PODIVIN}}': 'assets/img/podivin.jpg', '{{P_MCR}}': 'assets/img/mcr.jpg'}
 def fill(s):
     for k, v in IMG.items(): s = s.replace(k, v)
     return s
@@ -317,7 +317,7 @@ assert 'vysledky-${r.id}.html' in results_js
 rest = script[rs_b:]
 rest = rest.replace("const lb=document.getElementById('lb');\n  document.querySelectorAll", "const lb=document.getElementById('lb');\n  if(lb){document.querySelectorAll")
 rest = rest.replace("document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});", "document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});}")
-rest = rest.replace("img.src=document.querySelectorAll('.poster img')[ev.img].src;", "img.src=['assets/img/vanocni.jpg','assets/img/seminar.jpg','assets/img/golem.jpg','assets/img/podivin.jpg'][ev.img];")
+rest = rest.replace("img.src=document.querySelectorAll('.poster img')[ev.img].src;", "img.src=['assets/img/vanocni.jpg','assets/img/seminar.jpg','assets/img/golem.jpg','assets/img/podivin.jpg','assets/img/mcr.jpg'][ev.img];")
 rest = rest.replace("    const box=document.getElementById('nextEv'); if(!ev){box.style.display='none';return;}", "    const box=document.getElementById('nextEv'); if(!box) return; if(!ev){box.style.display='none';return;}")
 app = '''(function(){
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

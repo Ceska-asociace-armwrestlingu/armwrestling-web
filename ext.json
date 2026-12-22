@@ -795,6 +795,10 @@
 "index.html",
 "souteze.html"
 ],
+"https://www.google.com/maps/search/?api=1&query=Kino%20Dlaba%C4%8Dov%2C%20B%C4%9Blohorsk%C3%A1%2024%2C%20Praha%206": [
+"index.html",
+"souteze.html"
+],
 "https://www.armwrestling.cz/ke-stazeni.html": [
 "ke-stazeni.html"
 ],
@@ -873,13 +877,13 @@
 "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Golemova%20ruka%202027&dates=20270213T103000Z/20270213T180000Z&location=Orea%20Congress%20Hotel%2C%20K%C5%99i%C5%BEanovsk%C3%A9ho%20458%2C%20Brno&details=26.%20Golem%27s%20Hand%2C%20presented%20by%20King%20of%20the%20Table.%20%C4%8CAWA%20Challenger%20Series.%20V%C3%A1%C5%BEen%C3%AD%20p%C3%A1%2012.%202.%2017%E2%80%9320%20a%20so%2013.%202.%208%E2%80%9310%2C%20start%2011%3A30%2C%20fin%C3%A1le%20senior%C5%AF%2017%3A00.": [
 "souteze.html"
 ],
+"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mistrovstv%C3%AD%20%C4%8Cesk%C3%A9%20republiky%20v%20armwrestlingu&dates=20270403T080000Z/20270403T160000Z&location=Kino%20Dlaba%C4%8Dov%2C%20B%C4%9Blohorsk%C3%A1%2024%2C%20Praha%206&details=Mistrovstv%C3%AD%20%C4%8CR%202027.%20%C4%8CAWA%20Challenger%20Series.": [
+"souteze.html"
+],
 "https://www.google.com/maps/search/?api=1&query=Orea%20Congress%20Hotel%2C%20Brno": [
 "souteze.html"
 ],
 "https://www.google.com/maps/search/?api=1&query=B%C3%BCk%2C%20Ma%C4%8Farsko": [
-"souteze.html"
-],
-"https://www.google.com/maps/search/?api=1&query=Kino%20Dlaba%C4%8Dov%2C%20B%C4%9Blohorsk%C3%A1%2024%2C%20Praha%206": [
 "souteze.html"
 ],
 "https://www.armwrestling.cz/treneri.html": [

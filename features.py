@@ -375,16 +375,16 @@ exec(open('seo.py', encoding='utf-8').read())   # názvy a popisky pro vyhledáv
 def _webp():
     from PIL import Image
     saved = 0
-    for name, q in [('vanocni.jpg', 65), ('seminar.jpg', 65), ('golem.jpg', 65), ('podivin.jpg', 65), ('logo.png', 88)]:
+    for name, q in [('vanocni.jpg', 65), ('seminar.jpg', 65), ('golem.jpg', 65), ('podivin.jpg', 65), ('mcr.jpg', 65), ('logo.png', 88)]:
         src = f'{OUT}/assets/img/{name}'; dst = src.rsplit('.', 1)[0] + '.webp'
         im = Image.open(src)
         im.save(dst, 'WEBP', quality=q, method=6)
         saved += os.path.getsize(src) - os.path.getsize(dst)
     return saved
 WEBP_SAVED = _webp()
-WEBP_RE = re.compile(r'((?:src|data-full)=")assets/img/(vanocni|seminar|golem|podivin|logo)\.(?:jpg|png)"')
+WEBP_RE = re.compile(r'((?:src|data-full)=")assets/img/(vanocni|seminar|golem|podivin|mcr|logo)\.(?:jpg|png)"')
 with open(f'{OUT}/assets/app.js', encoding='utf-8') as f: _a = f.read()
-_a = re.sub(r"assets/img/(vanocni|seminar|golem|podivin)\.jpg", r"assets/img/\1.webp", _a)
+_a = re.sub(r"assets/img/(vanocni|seminar|golem|podivin|mcr)\.jpg", r"assets/img/\1.webp", _a)
 open(f'{OUT}/assets/app.js', 'w', encoding='utf-8').write(_a)
 
 
@@ -482,7 +482,7 @@ for e in EV_FULL:
           'location': {'@type': 'Place', 'name': e[3].split(',')[0], 'address': e[3]},
           'organizer': {'@type': 'SportsOrganization', 'name': 'Česká asociace armwrestlingu', 'url': BASE}, 'url': BASE + 'souteze.html'}
     EV_LD.append(ld)
-POSTER = {'vanocni-paka-2026': 'vanocni.jpg', 'seminar-zeny-2026': 'seminar.jpg', 'podivin-2027': 'podivin.jpg', 'golemova-ruka-2027': 'golem.jpg'}
+POSTER = {'vanocni-paka-2026': 'vanocni.jpg', 'seminar-zeny-2026': 'seminar.jpg', 'podivin-2027': 'podivin.jpg', 'golemova-ruka-2027': 'golem.jpg', 'mcr-2027': 'mcr.jpg'}
 for ld, e in zip(EV_LD, EV_FULL):
     if e[5] in POSTER: ld['image'] = BASE + 'assets/img/' + POSTER[e[5]]
 ORG_LD = {'@context': 'https://schema.org', '@type': 'SportsOrganization', 'name': 'Česká asociace armwrestlingu', 'alternateName': 'ČAWA', 'url': BASE,
@@ -577,13 +577,13 @@ for path in sorted(glob.glob(f'{OUT}/*.html')):
     if fn in ('souteze.html', 'index.html'):
         def _ev(m):
             block = m.group(0); t = re.search(r'<h3 class="t">([^<]+)</h3>', block)
-            e = next((x for x in EV_FULL if t and html.unescape(t.group(1)) == x[0]), None)
+            e = next((x for x in EV_FULL if t and (html.unescape(t.group(1)) == x[0] or x[0].startswith(html.unescape(t.group(1)) + ' v '))), None)
             return re.sub(r'</ul>(\s*</div>\s*</article>)$', '</ul>' + cal_btns(e) + r'\1', block, count=1) if e and 'cal-add' not in block else block
         h = re.sub(r'<article class="ev[^"]*">.*?</article>', _ev, h, flags=re.S)
         # kotvy pro odkazy „Podrobnosti“
         def _evid(m):
             block = m.group(0); t = re.search(r'<h3 class="t">([^<]+)</h3>', block)
-            e = next((x for x in EV_FULL if t and html.unescape(t.group(1)) == x[0]), None)
+            e = next((x for x in EV_FULL if t and (html.unescape(t.group(1)) == x[0] or x[0].startswith(html.unescape(t.group(1)) + ' v '))), None)
             return block.replace('<article class="ev', f'<article id="ev-{e[5]}" class="ev', 1) if e and 'id="ev-' not in block else block
         h = re.sub(r'<article class="ev[^"]*">.*?</article>', _evid, h, flags=re.S)
         if fn == 'souteze.html':

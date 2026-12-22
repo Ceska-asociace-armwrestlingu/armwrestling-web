@@ -5,6 +5,7 @@ Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 
 ## Čeká na zveřejnění
 - **SEO (22. 12. 2026):** nové názvy a popisky stránek pro Google (`seo.py`): úvod, Soutěže, Kluby, Výsledky, Členství, Rozhodčí, Trenéři, Kontakty, O asociaci, Ke stažení, Novinky; všech 12 klubů (název + město); všech 12 výsledků (datum, počet kategorií a závodníků); 4 články se stejnými popisky. Žádný duplicitní popisek. Kontroly OK.
+- **MČR 2027 (22. 12. 2026):** nový plakát (30. ročník, 2.–3. 4. 2027, Kino Dlabačov; `posters/mcr.jpg`) a karta MČR v kalendáři (Soutěže + úvod, „Do kalendáře“, plakát v odpočtu na úvodu, obrázek pro Google). Datum na kartě zůstává 3. 4. (rozmezí 2.–3. 4. jen na plakátu, přání ČAWA). Kategorie, program a startovné doplnit po zveřejnění propozic.
 
 ## Zveřejněno 22. 12. 2026
 - [x] **Novinky seřazené podle data** (od nejnovější; dřív byla Silná ruka škol z 10. 12. nad Reprezentačními podmínkami z 20. 12.) – zveřejněno s denní kontrolou 22. 12. 2026 (přání ČAWA); kalendář, odpočet i tresty aktuální, všech pět kontrol bez chyb.
