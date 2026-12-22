@@ -766,7 +766,7 @@
   /* ===== Karty soutěží: úvod (kompaktní) a stránka Soutěže (široké) ===== */
   .upcoming.compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
   .upcoming.compact .ev{display:flex;flex-direction:column}
-  .upcoming.compact .poster{aspect-ratio:3/4;width:100%}
+  .upcoming.compact .poster{aspect-ratio:210/297;width:100%}   /* poměr A: celý plakát (Podivín, MČR) */
   .upcoming.compact .poster img{object-fit:cover;object-position:top}
   .upcoming.compact .ev-body{display:flex;flex-direction:column;padding:18px 18px 16px}
   .upcoming.compact .ev-date b{font-size:36px}

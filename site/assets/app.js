@@ -61,7 +61,7 @@
     {n:"Velká cena Podivína v páce",p:"Sportovní hala Podivín · 16. 1. 2027",d:"2027-01-16T09:30:00+01:00",img:3,ch:1},
     {n:"Golemova ruka 2027",p:"Orea Congress Hotel, Brno · 13. 2. 2027",d:"2027-02-13T11:30:00+01:00",img:2,ch:1},
     {n:"Visegrad GP",p:"Bük, Maďarsko · 20. 3. 2027",d:"2027-03-20T10:00:00+01:00",img:null},
-    {n:"Mistrovství České republiky",p:"Kino Dlabačov, Praha 6 · 3. 4. 2027",d:"2027-04-03T10:00:00+02:00",img:null,ch:1},
+    {n:"Mistrovství České republiky",p:"Kino Dlabačov, Praha 6 · 3. 4. 2027",d:"2027-04-03T10:00:00+02:00",img:4,ch:1},
     {n:"Břeclavská páka",p:"12. 6. 2027",d:"2027-06-12T10:00:00+02:00",img:null,ch:1}
   ];
   function nextEvent(){
@@ -70,7 +70,7 @@
     document.getElementById('neName').textContent=ev.n;
     document.getElementById('nePlace').innerHTML=ev.p+(ev.ch?' <span class="nm-ch">ČAWA Challenger Series</span>':'');
     const img=document.getElementById('neImg'), pw=img.parentElement;
-    if(ev.img!==null){img.src=['assets/img/vanocni.webp','assets/img/seminar.webp','assets/img/golem.webp','assets/img/podivin.webp'][ev.img];img.alt='Plakát '+ev.n;pw.style.display='';} else pw.style.display='none';
+    if(ev.img!==null){img.src=['assets/img/vanocni.webp','assets/img/seminar.webp','assets/img/golem.webp','assets/img/podivin.webp','assets/img/mcr.webp'][ev.img];img.alt='Plakát '+ev.n;pw.style.display='';} else pw.style.display='none';
     const diff=Math.max(0,new Date(ev.d).getTime()-now);
     const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);  // český tvar: 1 den, 2–4 dny, 5+ dní
     const dd=Math.floor(diff/864e5), hh=Math.floor(diff/36e5)%24, mm=Math.floor(diff/6e4)%60;
