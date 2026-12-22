@@ -7,6 +7,8 @@ Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 _(nic)_
 
 ## Zveřejněno 22. 12. 2026
+- [x] **SEO (22. 12. 2026):** nové názvy a popisky stránek pro Google (`seo.py`): úvod, Soutěže, Kluby, Výsledky, Členství, Rozhodčí, Trenéři, Kontakty, O asociaci, Ke stažení, Novinky; všech 12 klubů (název + město); všech 12 výsledků (datum, počet kategorií a závodníků); 4 články se stejnými popisky. Žádný duplicitní popisek. Kontroly OK.
+- [x] **MČR 2027 (22. 12. 2026):** nový plakát (30. ročník, 2.–3. 4. 2027, Kino Dlabačov; `posters/mcr.jpg`) a karta MČR v kalendáři (Soutěže + úvod, „Do kalendáře“, plakát v odpočtu na úvodu, obrázek pro Google). Datum na kartě zůstává 3. 4. (rozmezí 2.–3. 4. jen na plakátu, přání ČAWA). Kategorie, program a startovné doplnit po zveřejnění propozic. Na úvodu se plakáty v kartách ukazují celé (poměr A místo 3:4). – zveřejněno 22. 12. 2026 na pokyn „zveřejni“, všech pět kontrol bez chyb.
 - [x] **Novinky seřazené podle data** (od nejnovější; dřív byla Silná ruka škol z 10. 12. nad Reprezentačními podmínkami z 20. 12.) – zveřejněno s denní kontrolou 22. 12. 2026 (přání ČAWA); kalendář, odpočet i tresty aktuální, všech pět kontrol bez chyb.
 
 ## Zveřejněno 21. 12. 2026
@@ -89,7 +91,3 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - 6. 12. 2026: soutěžní řád 2027 (pravidla zápasu = WAF, starý PDF 2024 zrušen), koncepce trenérů 2027, technický ředitel Jakub Dulawa ve vedení (Číp jen DR), nové kluby AWK Český Těšín a AWK JMK (12 klubů), převzaté dokumenty ze starého webu (Stanovy, Evidence členů, Informace pro pořadatele, Pravidla MČR, pořadí Golem 2026), Břeclavská páka 12. 6. 2027, MČR 2027 v Challengeru, štítky kalendáře na mobilu.
 - 4. 12. 2026 (2): klidnější karta antidopingového trestu, Pravidla WAF 2026 a nová Koncepce vzdělávání rozhodčích (2027) v `dokumenty/`, technický ředitel Jakub Dulawa, 7 nových rozhodčích (23 celkem).
 - 4. 12. 2026: jednotná typografie, nové karty soutěží, EAF/WAF a sociální sítě v liště, obrázky WebP.
-
-## Zveřejněno 22. 12. 2026
-- **SEO (22. 12. 2026):** nové názvy a popisky stránek pro Google (`seo.py`): úvod, Soutěže, Kluby, Výsledky, Členství, Rozhodčí, Trenéři, Kontakty, O asociaci, Ke stažení, Novinky; všech 12 klubů (název + město); všech 12 výsledků (datum, počet kategorií a závodníků); 4 články se stejnými popisky. Žádný duplicitní popisek. Kontroly OK.
-- **MČR 2027 (22. 12. 2026):** nový plakát (30. ročník, 2.–3. 4. 2027, Kino Dlabačov; `posters/mcr.jpg`) a karta MČR v kalendáři (Soutěže + úvod, „Do kalendáře“, plakát v odpočtu na úvodu, obrázek pro Google). Datum na kartě zůstává 3. 4. (rozmezí 2.–3. 4. jen na plakátu, přání ČAWA). Kategorie, program a startovné doplnit po zveřejnění propozic. Na úvodu se plakáty v kartách ukazují celé (poměr A místo 3:4).
