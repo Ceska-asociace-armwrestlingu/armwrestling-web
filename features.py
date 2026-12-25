@@ -651,14 +651,14 @@ open(f'{OUT}/_redirects', 'w', encoding='utf-8').write('# Staré adresy WordPres
     ''.join(f'{old:<75} /{new}  301\n' for old, new in _rd))
 # ---------- bezpečnostní hlavičky pro Netlify (soubor _headers) ----------
 # Zákaz vkládání webu do cizích stránek, neprozrazovat přesnou adresu při odchodu na jiný web, bez kamery/mikrofonu/polohy.
-# HSTS (jen https): doména přepnuta 18. 12. 2026 – zatím max-age 1 den, po týdnu bez potíží zvýšit na 31536000 (bez includeSubDomains).
+# HSTS (jen https): doména přepnuta 18. 12. 2026, od 25. 12. 2026 max-age 1 rok (bez includeSubDomains, bez preload).
 # CSP: jen vlastní skripty (žádné inline <script> ani onclick – vše v assets/*.js), výjimky pro vložená videa YouTube a Google Mapy (ČAWA 11. 12. 2026).
 _CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.armwrestling.cz; font-src 'self'; "
         "connect-src 'self'; media-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; "
         "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'")
 open(f'{OUT}/_headers', 'w', encoding='utf-8').write(
     '/*\n'
-    '  Strict-Transport-Security: max-age=86400\n'
+    '  Strict-Transport-Security: max-age=31536000\n'
     '  X-Frame-Options: DENY\n'
     '  X-Content-Type-Options: nosniff\n'
     '  Referrer-Policy: strict-origin-when-cross-origin\n'

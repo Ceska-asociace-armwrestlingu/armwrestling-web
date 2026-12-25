@@ -6,6 +6,9 @@ Po zveřejnění úpravu přesunout do části „Hotovo“ s datem.
 ## Čeká na zveřejnění
 _(nic)_
 
+## Zveřejněno 25. 12. 2026
+- [x] **HSTS na 1 rok** (`max-age=31536000`, bez includeSubDomains) – týden po přepnutí domény bez potíží, na pokyn ČAWA; všech pět kontrol bez chyb.
+
 ## Zveřejněno 22. 12. 2026
 - [x] **SEO (22. 12. 2026):** nové názvy a popisky stránek pro Google (`seo.py`): úvod, Soutěže, Kluby, Výsledky, Členství, Rozhodčí, Trenéři, Kontakty, O asociaci, Ke stažení, Novinky; všech 12 klubů (název + město); všech 12 výsledků (datum, počet kategorií a závodníků); 4 články se stejnými popisky. Žádný duplicitní popisek. Kontroly OK.
 - [x] **MČR 2027 (22. 12. 2026):** nový plakát (30. ročník, 2.–3. 4. 2027, Kino Dlabačov; `posters/mcr.jpg`) a karta MČR v kalendáři (Soutěže + úvod, „Do kalendáře“, plakát v odpočtu na úvodu, obrázek pro Google). Datum na kartě zůstává 3. 4. (rozmezí 2.–3. 4. jen na plakátu, přání ČAWA). Kategorie, program a startovné doplnit po zveřejnění propozic. Na úvodu se plakáty v kartách ukazují celé (poměr A místo 3:4). – zveřejněno 22. 12. 2026 na pokyn „zveřejni“, všech pět kontrol bez chyb.
@@ -64,7 +67,7 @@ Stáhnout do `dokumenty/` (PDF, xlsx) nebo `assets/img/` (obrázky) a přepsat o
 - Staré odběratele z WordPressu **neexportujeme** (rozhodnutí ČAWA 16. 12. 2026).
 
 ## Přepnutí domény na Netlify (technický postup)
-**Hotovo 18. 12. 2026:** web běží na https://www.armwrestling.cz (A `@` → 75.2.60.5, CNAME `www` → armwrestling-web.netlify.app, certifikát vystaven, hlavní adresa www, produkce veřejná, náhledy soukromé). HSTS `max-age=86400` zveřejněno 18. 12. večer. Zbývá: Search Console, po týdnu HSTS na 31536000, po týdnu vypnout starý hosting a smazat wildcard `*`.
+**Hotovo 18. 12. 2026:** web běží na https://www.armwrestling.cz (A `@` → 75.2.60.5, CNAME `www` → armwrestling-web.netlify.app, certifikát vystaven, hlavní adresa www, produkce veřejná, náhledy soukromé). HSTS `max-age=86400` zveřejněno 18. 12. večer. Search Console hotovo, HSTS na 31536000 zveřejněno 25. 12. Zbývá: vypnout starý hosting a smazat wildcard `*` (ČAWA, 25. 12. večer).
 1. Netlify → Domain management: přidat `www.armwrestling.cz` (hlavní) a `armwrestling.cz`.
 2. Subreg DNS: `@` A → `75.2.60.5`; `www` smazat A, přidat CNAME → `armwrestling-web.netlify.app`.
 3. **SPF, DMARC, MX, DKIM a ověřovací záznamy Googlu při přepnutí neměnit** (web na Netlify poštu neposílá). Případnou úpravu SPF/DMARC řešit až samostatně později, po dohodě.
